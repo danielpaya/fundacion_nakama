@@ -1,0 +1,29 @@
+/* Estilos específicos de haz-parte.html. Compartidos: css/layout.css. */
+
+.tarjetas-vinculo {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.tarjeta-vinculo {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fondo);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.tarjeta-vinculo h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.tarjeta-vinculo p {
+  color: var(--color-texto);
+  margin-bottom: var(--space-md);
+}
+
+@media (min-width: 1024px) {
+  .tarjetas-vinculo {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

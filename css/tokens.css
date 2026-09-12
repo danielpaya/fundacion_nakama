@@ -1,0 +1,154 @@
+/* ==========================================================================
+   TOKENS — Fundación Nakama Colombia
+   Única fuente de verdad para color, tipografía, espaciado, radios, sombras
+   y breakpoints. Ningún otro archivo CSS/JS debe usar un valor "mágico":
+   todo color, tamaño o espacio sale de una variable definida aquí.
+   Ver docs/ESPECIFICACIONES.txt sección A para el detalle y el cálculo de
+   contraste de cada color.
+   ========================================================================== */
+
+:root {
+
+  /* --------------------------------------------------------------------
+     1. COLOR — paleta de marca
+     Los 6 colores base vienen del INPUT del cliente. Se agregan --lila y
+     --teal para completar las 8 áreas de impacto (Cultural y Recreativa),
+     manteniendo la misma familia de saturación/luminosidad que el resto
+     de la paleta para que se sientan parte del mismo sistema.
+     -------------------------------------------------------------------- */
+  --color-verde:     #3EA76A; /* Salud */
+  --color-morado:    #9B4BA8; /* Social */
+  --color-rosa:      #E5A3CE; /* Familiar */
+  --color-azul:      #0A4CA1; /* Económica */
+  --color-amarillo:  #EDE84A; /* Productiva */
+  --color-rojo:      #CB4A4A; /* Deportiva */
+  --color-lila:      #A87FD1; /* Cultural (color añadido, ver ESPECIFICACIONES.txt A.1) */
+  --color-teal:      #2AA9A0; /* Recreativa (color añadido, ver ESPECIFICACIONES.txt A.1) */
+
+  /* Variantes oscurecidas para USO COMO TEXTO/enlace sobre fondo claro.
+     verde, rosa, amarillo, lila y teal NO cumplen 4.5:1 en su tono base
+     (ver docs/ESPECIFICACIONES.txt A.2) — usar siempre estas variantes
+     cuando el color vaya sobre texto, nunca el color base. Morado, azul,
+     rojo y gris-texto sí cumplen en su tono base y no necesitan variante. */
+  --color-verde-texto:    #2E7D4F; /* ~5.0:1 sobre blanco */
+  --color-rosa-texto:     #8B3A73; /* ~7.1:1 sobre blanco */
+  --color-amarillo-texto: #7A6600; /* ~5.3:1 sobre blanco — dorado oscuro, no "amarillo" puro */
+  --color-lila-texto:     #7A4A96; /* ~6.5:1 sobre blanco */
+  --color-teal-texto:     #1F7A70; /* ~5.2:1 sobre blanco */
+
+  /* Neutrales */
+  --color-texto:          #575757; /* texto de cuerpo, 7.2:1 sobre blanco */
+  --color-texto-oscuro:   #2C2C2C; /* titulares, mayor jerarquía */
+  --color-gris-suave:     #DDE3DE; /* bordes, divisores */
+  --color-gris-claro:     #EFF2EF; /* fondos de tarjetas neutras, disabled */
+
+  /* Fondos */
+  --color-fondo:          #FFFFFF;
+  --color-fondo-alt:      #F7F9F7; /* franjas "cebra" */
+  --color-fondo-oscuro:   #23303A; /* footer y bloques oscuros (responsabilidad social) */
+  --color-texto-claro:    #FFFFFF; /* texto sobre fondo oscuro */
+  --color-texto-claro-alt:#C6CDD3; /* texto secundario sobre fondo oscuro */
+
+  /* Estado / feedback (reutilizan la paleta de marca, no colores nuevos) */
+  --color-exito:   var(--color-verde-texto);
+  --color-error:   var(--color-rojo);
+  --color-info:    var(--color-azul);
+
+  /* --------------------------------------------------------------------
+     2. TIPOGRAFÍA
+     Poppins (titulares): geométrica, cálida, con pesos Light/Bold que
+     replican el contraste "FUNDACIÓN" (light) / "NAKAMA COLOMBIA" (bold)
+     del logo — coherencia visual directa con la marca existente.
+     Mulish (cuerpo): humanista, muy legible en tamaños pequeños, terminales
+     redondeadas que mantienen la calidez sin sacrificar lectura larga.
+     Se cargan vía Google Fonts (<link> en el <head> de cada página, ver
+     README.md). Fallback a fuentes de sistema si la carga falla o tarda.
+     -------------------------------------------------------------------- */
+  --font-titulos: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-cuerpo:  'Mulish', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --fw-light:     300;
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+
+  --lh-tight:   1.15;
+  --lh-snug:    1.3;
+  --lh-normal:  1.55;
+  --lh-relaxed: 1.7;
+
+  /* Escala fluida con clamp() — crece entre 360px y 1280px de viewport */
+  --fs-xs:  clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+  --fs-sm:  clamp(0.875rem, 0.83rem + 0.2vw, 0.9375rem);
+  --fs-base:clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+  --fs-md:  clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --fs-lg:  clamp(1.375rem, 1.25rem + 0.6vw, 1.625rem);
+  --fs-xl:  clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+  --fs-2xl: clamp(2.25rem, 1.85rem + 1.8vw, 3rem);
+  --fs-3xl: clamp(2.75rem, 2.1rem + 2.8vw, 4rem);
+
+  /* --------------------------------------------------------------------
+     3. ESPACIADO — escala base 8px (con un paso fino de 4px)
+     -------------------------------------------------------------------- */
+  --space-3xs: 0.25rem;  /* 4px */
+  --space-2xs: 0.5rem;   /* 8px */
+  --space-xs:  0.75rem;  /* 12px */
+  --space-sm:  1rem;     /* 16px */
+  --space-md:  1.5rem;   /* 24px */
+  --space-lg:  2rem;     /* 32px */
+  --space-xl:  3rem;     /* 48px */
+  --space-2xl: 4rem;     /* 64px */
+  --space-3xl: 6rem;     /* 96px */
+  --space-4xl: 8rem;     /* 128px */
+
+  /* --------------------------------------------------------------------
+     4. RADIOS
+     -------------------------------------------------------------------- */
+  --radius-sm:     0.375rem; /* 6px  — inputs, chips pequeños */
+  --radius-md:     0.75rem;  /* 12px — tarjetas, botones */
+  --radius-lg:     1.25rem;  /* 20px — bloques grandes, imágenes destacadas */
+  --radius-xl:     2rem;     /* 32px — secciones tipo "mancha" */
+  --radius-pill:   999px;    /* botones/badges en píldora */
+  --radius-circle: 50%;      /* avatares, iconos circulares */
+
+  /* --------------------------------------------------------------------
+     5. SOMBRAS — tono cálido (no negro puro), para mantener la sensación
+     luminosa pedida por el cliente.
+     -------------------------------------------------------------------- */
+  --shadow-sm: 0 1px 3px rgba(35, 48, 39, 0.08), 0 1px 2px rgba(35, 48, 39, 0.05);
+  --shadow-md: 0 4px 12px rgba(35, 48, 39, 0.10), 0 2px 4px rgba(35, 48, 39, 0.06);
+  --shadow-lg: 0 12px 28px rgba(35, 48, 39, 0.14), 0 4px 8px rgba(35, 48, 39, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(10, 76, 161, 0.35); /* anillo de foco, azul */
+
+  /* --------------------------------------------------------------------
+     6. LAYOUT
+     -------------------------------------------------------------------- */
+  --container-max:     1280px;
+  --container-padding: clamp(1rem, 4vw, 2.5rem);
+
+  /* --------------------------------------------------------------------
+     7. TRANSICIONES
+     -------------------------------------------------------------------- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* --------------------------------------------------------------------
+     8. Z-INDEX
+     -------------------------------------------------------------------- */
+  --z-header:   100;
+  --z-overlay:  200;
+  --z-lightbox: 300;
+  --z-toast:    400;
+}
+
+/* --------------------------------------------------------------------
+   9. BREAKPOINTS
+   Documentados aquí como referencia única (no se pueden leer variables
+   CSS dentro de una condición @media): 480 / 768 / 1024 / 1280 px.
+   Cada vez que se escriba un @media en components.css, layout.css o
+   css/pages/*.css, usar exactamente estos valores. También se exponen
+   como constantes en js/core/config.js para JS (matchMedia, etc.).
+   -------------------------------------------------------------------- */

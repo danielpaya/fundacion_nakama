@@ -1,0 +1,519 @@
+=== ESPECIFICACIONES TÉCNICAS ===
+Última actualización: 2026-09-12 (Sesión 1 — Fase 6 cerrada. A, B, D, F completas y
+parte de G implementadas. E se sigue en la práctica. C ver nota al final de esa
+sección. Solo falta Fase 7 — docs/FORMULARIOS.md).
+
+A. DISEÑO
+
+   A.1 Paleta (hex y uso previsto)
+   --color-verde     #3EA76A  Color primario. CTAs, iconos "Salud", acentos de marca,
+                               franja "Nuestras áreas de impacto".
+   --color-morado    #9B4BA8  Icono "Social", acentos secundarios.
+   --color-rosa      #E5A3CE  Icono "Familiar", fondos decorativos suaves, mariposas.
+   --color-azul      #0A4CA1  Icono "Económica", franja "Responsabilidad social", enlaces.
+   --color-amarillo  #EDE84A  Icono "Productiva", acentos de atención, subrayados.
+   --color-rojo      #CB4A4A  Icono "Deportiva", alertas suaves, acentos.
+   --color-gris-texto #575757 Texto de cuerpo por defecto.
+   --color-fondo     #FFFFFF  Fondo principal.
+   --color-fondo-alt #F7F9F7  Fondo alterno (secciones "zebra").
+
+   Ampliación aprobada por el cliente en Sesión 1 (respuesta a las preguntas de Fase 0):
+   se agregan 2 colores para completar las 8 áreas de impacto sin repetir tonos,
+   manteniendo la misma familia de saturación/luminosidad que los 6 del INPUT:
+   --color-lila      #A87FD1  Icono "Cultural".
+   --color-teal      #2AA9A0  Icono "Recreativa".
+   Implementado en css/tokens.css (Fase 1).
+
+   A.2 Variantes accesibles (contraste WCAG 2.1 AA, calculado sobre fondo blanco #FFFFFF,
+       fórmula de luminancia relativa sRGB estándar; objetivo texto normal ≥4.5:1, texto
+       grande/UI ≥3:1):
+
+   Color base      Contraste vs blanco   Uso como TEXTO normal   Variante de texto (tokens.css)
+   --------------  --------------------  ----------------------  ---------------------------
+   verde #3EA76A   3.03:1                NO cumple (min. 4.5:1)  --color-verde-texto #2E7D4F
+                                                                  (~5.0:1). El verde base sigue
+                                                                  sirviendo para fondos, iconos,
+                                                                  botones con texto blanco y UI
+                                                                  (cumple el mínimo de 3:1 ahí).
+   amarillo        1.29:1                NO cumple (ni siquiera  --color-amarillo-texto #7A6600
+   #EDE84A                               el mínimo de UI 3:1)    (~5.3:1, dorado oscuro). El
+                                                                  amarillo base NO debe usarse
+                                                                  como texto ni icono lineal
+                                                                  sobre blanco; solo como fondo/
+                                                                  mancha detrás de texto oscuro
+                                                                  o icono blanco.
+   rosa #E5A3CE    2.01:1                NO cumple (ni siquiera  --color-rosa-texto #8B3A73
+                                          el mínimo de UI 3:1)    (~7.1:1). El rosa base es solo
+                                                                  decorativo/fondo, nunca texto.
+   lila #A87FD1    ~2.7:1                NO cumple                --color-lila-texto #7A4A96
+                                                                  (~6.5:1).
+   teal #2AA9A0    ~3.0:1 (al límite)    NO cumple para texto     --color-teal-texto #1F7A70
+                                          normal, roza el UI 3:1   (~5.2:1).
+   morado #9B4BA8  5.30:1                Sí cumple               Usable directamente como texto.
+   azul #0A4CA1    8.20:1                Sí cumple               Usable directamente como texto
+                                                                  y enlaces.
+   rojo #CB4A4A    4.55:1                Sí cumple (al límite)   Usable como texto; evitar
+                                                                  aclararlo más.
+   gris #575757    7.23:1                Sí cumple               Color de texto por defecto
+                                                                  (--color-texto).
+
+   Regla de uso: cualquier texto (párrafo, enlace, label) que use uno de los 5 colores
+   que no cumplen, debe usar SIEMPRE su variante `-texto`, nunca el color base. El color
+   base queda reservado para fondos, iconos rellenos, ilustraciones, botones con texto
+   blanco encima y elementos decorativos. Implementado en css/tokens.css (Fase 1).
+
+   A.3 Tipografía — IMPLEMENTADA (Fase 1)
+   El INPUT no especificaba familia tipográfica; se eligió una pareja acorde al tono
+   "cálido, luminoso, humano" y coherente con el logo existente:
+   - Titulares: Poppins (geométrica, pesos Light 300 y Bold 700 disponibles, replica el
+     contraste de peso que ya tiene el logo "FUNDACIÓN" light / "NAKAMA COLOMBIA" bold).
+   - Cuerpo: Mulish (humanista, alta legibilidad en tamaños pequeños, terminales
+     redondeadas cálidas, buen soporte de diacríticos en español).
+   Ambas cargadas vía Google Fonts (pendiente agregar el <link> en el <head> de cada
+   página en Fase 5/6 — ver nota en css/tokens.css). Fallback a fuentes de sistema
+   (Segoe UI / system-ui) si la carga externa falla.
+   Pesos: --fw-light 300 · --fw-regular 400 · --fw-medium 500 · --fw-semibold 600 ·
+   --fw-bold 700 · --fw-extrabold 800.
+   Interlineado: --lh-tight 1.15 (titulares) · --lh-snug 1.3 · --lh-normal 1.55 (cuerpo) ·
+   --lh-relaxed 1.7.
+   Escala fluida (clamp, crece entre 360px y 1280px de viewport):
+   --fs-xs 0.75→0.8125rem · --fs-sm 0.875→0.9375rem · --fs-base 1→1.0625rem ·
+   --fs-md 1.125→1.25rem · --fs-lg 1.375→1.625rem · --fs-xl 1.75→2.25rem ·
+   --fs-2xl 2.25→3rem · --fs-3xl 2.75→4rem.
+   Mapeo en base.css: h1=--fs-3xl/bold, h2=--fs-2xl/bold, h3=--fs-xl/semibold,
+   h4=--fs-lg/semibold, h5=--fs-md/medium, h6=--fs-base/medium, body=--fs-base/regular.
+
+   A.4 Espaciado, radios, sombras, breakpoints — IMPLEMENTADOS (Fase 1)
+   Espaciado (escala base 8px + paso fino 4px):
+   --space-3xs 4px · --space-2xs 8px · --space-xs 12px · --space-sm 16px ·
+   --space-md 24px · --space-lg 32px · --space-xl 48px · --space-2xl 64px ·
+   --space-3xl 96px · --space-4xl 128px.
+   Radios: --radius-sm 6px (inputs/chips) · --radius-md 12px (tarjetas/botones) ·
+   --radius-lg 20px (bloques grandes) · --radius-xl 32px (secciones tipo mancha) ·
+   --radius-pill 999px · --radius-circle 50%.
+   Sombras (tono cálido rgba(35,48,39,·), no negro puro): --shadow-sm, --shadow-md,
+   --shadow-lg, y --shadow-focus (anillo de foco en azul, rgba(10,76,161,0.35)).
+   Layout: --container-max 1280px, --container-padding clamp(1rem,4vw,2.5rem).
+   Transiciones: --transition-fast 150ms · --transition-base 250ms · --transition-slow
+   400ms. Z-index: --z-header 100 · --z-overlay 200 · --z-lightbox 300 · --z-toast 400.
+   Breakpoints fijos (no son variables CSS usables en @media, se documentan aquí como
+   referencia única y se repiten literal en cada @media): 480 / 768 / 1024 / 1280 px.
+
+   A.5 Recurso gráfico de marca — IMPLEMENTADO (Fase 6, ajustado dos veces después)
+   Trazos tipo pincel (brush strokes) como fondo decorativo detrás de bloques/íconos, y
+   siluetas de mariposas multicolor como elemento recurrente (confirmado en el mockup de
+   referencia: mariposas en el header junto al logo, en la sección "¿Quiénes somos?" y en
+   la franja de "Responsabilidad social"). Implementado como símbolos SVG inline
+   reutilizados con <use> y coloreados por CSS (fill/color: var(--color-x)), siempre
+   aria-hidden="true" (decorativos, nunca contenido informativo).
+   Un solo diseño de mariposa: <symbol id="icono-mariposa-decorativa"> (alas abiertas).
+   Se probó una segunda pose ("posada", alas plegadas) pero el cliente reportó que no
+   se leía como mariposa a los tamaños usados; se retiró por completo en vez de seguir
+   ajustándola (ver BITACORA.txt). "Volando" vs "quieta" se logra solo con la clase
+   `.mariposa--vuela` (animación de flotado/rotación sutil e infinita, duración
+   variable vía `--duracion-vuelo` por instancia) — las que no la llevan quedan
+   quietas, mismo dibujo en los dos casos. Respeta prefers-reduced-motion por la regla
+   global de reset.css (Fase 1), sin código extra.
+   El símbolo está DUPLICADO en el <head>/sprite de cada una de las 10 páginas (no hay
+   un partial de defs compartido — <use href="#id"> solo resuelve dentro del mismo
+   documento HTML, la misma limitación ya documentada para el logo del header en
+   Fase 3). Si se edita el símbolo, hay que editarlo en las 10 páginas (o volver a
+   correr un script de reemplazo como el usado para retirar la pose "posada").
+   Presencia: mancha de pincel solo en el hero de index.html
+   (.hero__mancha--1/2 en css/pages/index.css); mariposas en las 10 páginas — varias
+   en el hero/secciones intermedias de index.html y quienes-somos.html, 2 por página en
+   el pagina-hero (o pagina-404) de las otras 8. proyecto.html es la única página SIN
+   mariposas (su contenido se inyecta dinámicamente y se vacía en cada carga — ver
+   DECISIONES en CONTEXTO.txt).
+
+   A.6 Enriquecimiento visual — IMPLEMENTADO (Fase 6 + 2 rondas de ajuste, a pedido
+   explícito del cliente: primero "se siente muy plano, que se resalten más los
+   colores vivos", luego "aún no siento que sea lo suficientemente vivido... colores
+   tipo acuarela... más mariposas... sé más creativo", y por último "varias mariposas
+   no se formaron bien... quiero ver más manchas en las secciones, sin pasarse")
+   - "Acuarela" de fondo en .hero y .pagina-hero (css/layout.css, `::before`): 7
+     radial-gradient pequeños (radio ~20-27%) + `filter: blur(45px)` +
+     `background-blend-mode: multiply` — se ven como VARIAS manchas de color
+     separadas que se mezclan donde se tocan (pintura sobre papel), no una sola
+     mezcla difusa. (La primera versión usaba solo 5 manchas grandes con blur(70px)
+     y sí se veía como una única mezcla; se ajustó tras el feedback del cliente.)
+     Aplica a las 10 páginas con un solo cambio de CSS, sin HTML nuevo.
+   - La misma acuarela, más sutil (3 manchas, blur(55px), opacity 0.28 en vez de
+     0.46-0.55), en `.seccion--alt` — la clase "cebra" ya usada en varias secciones
+     intermedias de index.html (¿quiénes somos?, proyectos destacados, aliados) y de
+     quienes-somos.html (principios). A propósito NO está en las secciones de fondo
+     blanco (cifras, testimonios): "varias manchas, sin pasarse" — ver DECISIONES.
+   - Acento de color: barra degradada de 5px bajo .seccion__titulo y
+     .pagina-hero__titulo (linear-gradient verde→amarillo o verde→morado).
+   - Sistema "color por área" centralizado en una variable CSS --color-area (una sola
+     definición por [data-area='...'] en css/layout.css), usada por insignia-area,
+     tarjeta-proyecto (borde superior) y area-impacto (borde superior + fondo de
+     ícono) — ver sección D para el detalle técnico.
+   - Bordes de color rotativos (4 colores de marca, ciclo por nth-child) en tarjetas
+     sin área propia: tarjeta-cifra, tarjeta-testimonio, tarjeta-noticia,
+     fila-documento.
+   - Franja degradada de 5 colores en la parte superior de banner-responsabilidad.
+   - Ola divisoria (`.ola-divisoria`, SVG) entre el hero y la siguiente sección en
+     index.html, en vez de un corte recto.
+   - Mariposas (un solo diseño, volando o quietas según animación) repartidas por
+     varias secciones — ver A.5.
+   Ninguno de estos cambios afecta el contraste de texto: son fondos/bordes/manchas
+   decorativos de baja opacidad o detrás/debajo de elementos de texto (con z-index
+   explícito para garantizarlo — ver E, convención de capas de decoración), no color
+   de texto en sí.
+
+B. PÁGINAS (IMPLEMENTADAS, Fase 5)
+   Todas cargan css/reset.css, tokens.css, base.css, components.css, layout.css (+ su
+   css/pages/*.css si tiene uno) y los scripts js/ui/header.js +
+   js/render/site-config-render.js al final del <body>. Título: "{Página} | Fundación
+   Nakama Colombia"; index.html usa el tagline en vez de "Home".
+
+   - index.html          Estático: hero (título/CTAs; texto_hero/subtexto_hero también
+                          llevan data-config para que la hoja `config` los pueda
+                          sobreescribir), 8 áreas de impacto (íconos Feather inline),
+                          resumen "¿Quiénes somos?" con enlace a quienes-somos.html,
+                          banner de responsabilidad social.
+                          Dinámico: cifras (`cifras`), proyectos destacados
+                          (`proyectos`, filtrados por destacado=SI, con fallback a los
+                          3 primeros si ninguno está marcado), testimonios
+                          (`testimonios`), aliados (`aliados`). js/pages/index.js.
+   - quienes-somos.html  100% estático: misión, visión, objetivo (3 tarjetas),
+                          7 principios y valores (con íconos), responsabilidad social.
+                          Contenido textual completo, tomado literal del INPUT/brief.
+                          Sin js/pages propio (solo header.js + site-config-render.js).
+   - proyectos.html      Dinámico: listado filtrable por área (`proyectos`, filtro
+                          estático con las 8 áreas + "Todos"). js/pages/proyectos.js.
+   - proyecto.html       Dinámico: detalle de un proyecto vía ?id= (`proyectos`).
+                          Sin id o id inexistente/no publicado → estado de error con
+                          reintento (mensaje explica que puede no estar publicado).
+                          js/pages/proyecto.js.
+   - galeria.html        Dinámico: fotos publicadas (`galeria`) con lightbox propio,
+                          filtro por categoría (los botones se generan según las
+                          categorías que existan en los datos, no son fijos).
+                          js/pages/galeria.js + js/ui/lightbox.js.
+   - documentos.html     Dinámico: lista de documentos descargables (`documentos`).
+                          js/pages/documentos.js.
+   - noticias.html       Dinámico: listado de noticias (`noticias`); cada tarjeta
+                          expande el contenido completo con <details>/<summary> nativo
+                          (accesible sin JS adicional). js/pages/noticias.js.
+   - haz-parte.html      Mayormente estático: 3 tarjetas (Dona/Sé voluntario/Sé
+                          aliado), todas apuntan a contacto.html por ahora (TODO: medio
+                          de donación y proceso de voluntariado reales, pendientes del
+                          cliente). Sin js/pages propio.
+   - contacto.html       Estático + `data-config`: email, teléfono, WhatsApp,
+                          dirección, horario desde la hoja `config`. Sin formulario
+                          (no hay backend en el stack): enlaces mailto:/tel:/wa.me.
+                          js/pages/contacto.js arma el enlace de WhatsApp (necesita
+                          limpiar el número). Mapa: placeholder, TODO dirección exacta.
+   - 404.html            100% estático, `<meta name="robots" content="noindex">`.
+                          Sin js/pages propio.
+
+C. DATOS
+   Endpoint por hoja: https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={NOMBRE_HOJA}
+   SHEET_ID: TODO — pendiente de que el cliente comparta el Google Sheet y se publique.
+
+   config       clave | valor
+                Claves mínimas: email, telefono, whatsapp, direccion, ciudad, facebook,
+                instagram, youtube, texto_hero, subtexto_hero, nit, horario_atencion.
+                Todas de tipo texto libre. Sin datos reales todavía (TODO).
+                NOTA (Fase 4): a diferencia de las otras 7 hojas, esta NO tiene columnas
+                orden/publicado y no es una lista de registros — es una tabla de
+                configuración. Por eso js/data/site-config-data.js devuelve un objeto
+                plano {clave: valor} en vez de un arreglo. Ver sección D.
+
+   proyectos    id | nombre | area | estado | ubicacion | fecha | descripcion_corta |
+                descripcion_larga | imagen_url | galeria_urls | beneficiarios | aliados |
+                destacado | orden | publicado
+                `area` esperado: una de las 8 dimensiones (Salud/Social/Familiar/
+                Económica/Productiva/Deportiva/Cultural/Recreativa) — TODO: confirmar con
+                cliente si `estado` es un catálogo cerrado (p.ej. "En curso"/"Finalizado"/
+                "Planeado") o texto libre; se definirá en docs/FORMULARIOS.md (Fase 7).
+
+   galeria      id | titulo | descripcion | categoria | fecha | imagen_url | proyecto_id |
+                orden | publicado
+
+   documentos   id | titulo | tipo | anio | descripcion | archivo_url | orden | publicado
+                TODO: confirmar catálogo cerrado de `tipo` (p.ej. Informe/Estatutos/
+                Certificación/Balance) en Fase 7.
+
+   cifras       metrica | valor | sufijo | icono | orden | publicado
+                `valor` numérico, `sufijo` texto libre (p.ej. "+", "familias").
+
+   aliados      nombre | logo_url | sitio_web | orden | publicado
+
+   testimonios  nombre | rol | comunidad | testimonio | foto_url | orden | publicado
+
+   noticias     id | titulo | fecha | resumen | contenido | imagen_url | orden | publicado
+
+   Convenciones:
+   - `publicado` y `destacado`: valores exactos "SI" / "NO" (mayúsculas, sin tilde).
+   - `orden`: entero ascendente; filas sin `orden` válido se envían al final.
+   - Fechas: DD/MM/AAAA (también se tolera D/M/AA y DD-MM-AAAA vía parseFechaES).
+   - `galeria_urls`: URLs separadas por coma, se hace trim() de cada una.
+   - Imágenes: se aceptan enlaces de Google Drive (cualquier formato), URLs directas
+     lh3.googleusercontent.com, o URLs http(s) directas a un archivo de imagen.
+   - Filas incompletas (sin id/campos obligatorios) se descartan silenciosamente en la
+     capa data (no rompen el render de las demás filas).
+
+D. MÓDULOS JS (se completa fila a fila conforme se implementa cada uno)
+   js/core/utils.js        IMPLEMENTADO (Fase 2). Utilidades compartidas: clean,
+                            parseRobustCSV, extractDriveFileId, driveToDirectImageUrl,
+                            resolverImagenUrl (resolución tolerante de imágenes: Drive,
+                            lh3.googleusercontent.com o URL directa http(s)),
+                            withCacheBuster, parseFechaES. No depende de nada.
+                            Probado contra casos borde con un script Node.js temporal
+                            (no versionado): comas y comillas escapadas dentro de
+                            celdas, saltos de línea internos, filas completamente
+                            vacías, los 3 formatos de enlace de Drive, fechas
+                            inválidas/inexistentes. Todas las aserciones pasaron.
+   js/core/config.js       IMPLEMENTADO (Fase 2). Constantes SHEET_ID (vacío, con TODO),
+                            HOJAS (8 nombres de pestaña), CACHE_TTL_MS (10 min, para
+                            Fase 4) y BREAKPOINTS (480/768/1024/1280, espejo de
+                            css/tokens.css). Sin lógica.
+   js/core/dom.js          IMPLEMENTADO (Fase 2). qs, qsa (devuelve array real),
+                            crearElemento (clase/texto/atributos/dataset/hijos, usa
+                            textContent nunca innerHTML), limpiarContenedor
+                            (replaceChildren). No depende de nada.
+   js/core/state.js        IMPLEMENTADO (Fase 4). obtenerDeCache, guardarEnCache: caché
+                            genérica en sessionStorage con TTL. No sabe nada de ningún
+                            dominio. Depende de nada.
+   js/data/{dominio}-config.js   IMPLEMENTADO (Fase 4) para los 8 dominios: proyectos,
+                            galeria, documentos, cifras, aliados, testimonios,
+                            noticias, site-config. Cada uno exporta obtenerUrl*(),
+                            COLUMNAS (índices) y CLAVE_CACHE. Depende de core/config.js
+                            y core/utils.js (withCacheBuster). Sin lógica de negocio.
+   js/data/{dominio}-data.js     IMPLEMENTADO (Fase 4) para los 8 dominios. Cada uno
+                            exporta obtenerX({forzarRecarga}) — fetch + parseRobustCSV
+                            + normaliza fila a fila (descarta incompletas/no
+                            publicadas) + ordena por `orden` + cachea con
+                            core/state.js. Depende de core/utils.js, core/state.js,
+                            core/config.js y su {dominio}-config.js. NO toca el DOM.
+                            Casos particulares (ver también DECISIONES en
+                            CONTEXTO.txt): proyectos-data.js y noticias-data.js además
+                            exportan obtener*PorId(id); galeria-data.js además exporta
+                            obtenerGaleriaPorProyecto(proyectoId); documentos-data.js
+                            NO usa resolverImagenUrl() de utils.js para archivo_url
+                            (tiene su propia resolverEnlaceDocumento(), porque un PDF
+                            no se embebe como imagen); site-config-data.js es distinto
+                            a los demás — la hoja `config` es clave/valor, así que
+                            obtenerConfig() devuelve un objeto plano {clave: valor},
+                            no un arreglo, y además expone
+                            obtenerValorConfig(clave, porDefecto).
+   js/data/fallback.js     IMPLEMENTADO (Fase 4). Exporta FALLBACK_PROYECTOS,
+                            FALLBACK_GALERIA, FALLBACK_DOCUMENTOS, FALLBACK_CIFRAS,
+                            FALLBACK_ALIADOS, FALLBACK_TESTIMONIOS, FALLBACK_NOTICIAS
+                            (arreglos, misma forma que su *-data.js) y FALLBACK_CONFIG
+                            (objeto plano). Todo el contenido está marcado TODO/
+                            "Ejemplo" — no es contenido institucional real. Las páginas
+                            (Fase 5) deciden cuándo usarlo, típicamente en el catch de
+                            obtenerX().
+   js/render/{dominio}-render.js IMPLEMENTADO (Fase 5) para 8 dominios: proyectos
+                            (crearTarjetaProyecto, renderizarListaProyectos,
+                            renderizarDetalleProyecto), galeria (marca cada miniatura
+                            con data-lightbox para que lightbox.js la abra),
+                            documentos, cifras, aliados, testimonios, noticias
+                            (usa <details>/<summary> nativo para el contenido
+                            completo), site-config (distinto: rellena [data-config] /
+                            [data-config-href] del DOM en vez de construir tarjetas;
+                            exporta `listoConfig`, espera `listo` de header.js).
+                            Todos dependen de core/dom.js (incluida
+                            crearImagenOPlaceholder). Ninguno hace fetch.
+   js/ui/header.js         IMPLEMENTADO (Fase 3). Exporta: inyectarPartial,
+                            marcarEnlaceActivo, activarHamburguesa, actualizarAnioPie,
+                            iniciarEncabezadoYPie y `listo` (promesa que resuelve
+                            cuando header+footer ya están inyectados y activados —
+                            úsala en vez de adivinar un tiempo de espera). Depende de
+                            core/dom.js. No hace fetch de datos, solo de los .html de
+                            /partials/.
+   js/ui/lightbox.js       IMPLEMENTADO (Fase 5, ampliado en Fase 6). Exporta
+                            abrirLightbox, cerrarLightbox. Por delegación de eventos
+                            sobre `document` ([data-lightbox] + data-lightbox-src/-alt),
+                            funciona con contenido agregado al DOM después de cargar la
+                            página (como las fotos que vienen del CSV). Cierra con clic
+                            fuera, botón "×" o Escape; devuelve el foco a donde estaba.
+                            Fase 6: mientras está abierto, marca `inert` a todo
+                            `body > *` excepto el propio lightbox (focus-trap +
+                            oculto del árbol de accesibilidad).
+   js/ui/animaciones.js    IMPLEMENTADO (Fase 6). Inicializa AOS (cargado por CDN en
+                            el <head> de cada página) con duration:500, once:true,
+                            offset:60, disable si prefers-reduced-motion. Si
+                            `window.AOS` no existe (el .js del CDN falló a cargar pero
+                            su .css sí — se comprobó que pasa y deja todo [data-aos]
+                            en opacity:0 para siempre sin error visible), quita el
+                            atributo data-aos de todo el documento en vez de arriesgar
+                            contenido invisible. Se autoejecuta al importarse.
+   js/ui/filters.js        IMPLEMENTADO (Fase 5). Exporta crearBotonesFiltro (arma
+                            botones a partir de valores únicos, para catálogos abiertos
+                            como `categoria` en galería) e inicializarFiltros (activa
+                            un grupo de [data-filtro] existente contra los hijos
+                            directos de un contenedor, comparando un data-* dado).
+                            No sabe nada de ningún dominio.
+   js/ui/skeleton.js       IMPLEMENTADO (Fase 5). Exporta mostrarCargando,
+                            mostrarVacio, mostrarError y, sobre todo, cargarSeccion —
+                            orquesta el ciclo completo (skeleton → contenido/vacío/
+                            error con reintento) para que cada página no reimplemente
+                            los 3 estados obligatorios. NO usa js/data/fallback.js
+                            automáticamente (ver DECISIONES en CONTEXTO.txt): el estado
+                            de error real es lo que ve un visitante.
+   js/pages/{pagina}.js    IMPLEMENTADO (Fase 5) para las 7 páginas con contenido
+                            dinámico: index, proyectos, proyecto, galeria, documentos,
+                            noticias, contacto (este último solo arma el enlace de
+                            WhatsApp; el resto de `config` ya lo llena
+                            site-config-render.js). quienes-somos.html, haz-parte.html
+                            y 404.html son 100% estáticas, no tienen js/pages propio.
+
+E. CONVENCIONES DE CÓDIGO
+   - Nombres de archivo en kebab-case; nombres de dominio en español, en singular donde
+     el INPUT lo usa en singular (config) y en plural donde el INPUT lo usa en plural
+     (proyectos, galeria, documentos, cifras, aliados, testimonios, noticias) — coincide
+     exactamente con el nombre de la hoja de Sheets.
+   - Tres capas estrictas por dominio: config (sin lógica) → data (fetch/parseo/orden,
+     sin DOM) → render (DOM, sin fetch). Ningún archivo mezcla capas; si una necesidad
+     obliga a romperlo, se declara aquí antes de hacerlo, no se hace en silencio.
+   - Cada loader async lanza Error con mensaje en español + estado HTTP si el fetch
+     falla; descarta filas incompletas devolviendo null desde una función de
+     normalización de fila y filtra con .filter(Boolean); ordena antes de devolver.
+   - Índices de columna siempre nombrados en el {dominio}-config.js correspondiente,
+     nunca números mágicos sueltos en data/render.
+   - JSDoc en español sobre toda función exportada (qué hace, @param, @returns, casos
+     borde relevantes).
+   - Sin dependencias externas salvo AOS (CDN, solo animación al scroll) y las dos
+     tipografías de Google Fonts (Poppins/Mulish).
+   - Contrato de partials (Fase 3): cada página HTML debe tener exactamente un
+     `<div data-partial="header"></div>` y un `<div data-partial="footer"></div>` en
+     el lugar donde deben aparecer, más `<script type="module" src="js/ui/header.js">`
+     al final del `<body>`. No hace falta llamar nada manualmente: el módulo se
+     autoejecuta al importarse.
+   - Íconos (Fase 5): se usan los paths de Feather Icons (MIT license) como sprite SVG
+     inline (<symbol>+<use>) al inicio de cada página que los necesita — no hay
+     librería de íconos por CDN. Si el cliente entrega iconografía de marca propia,
+     reemplazar los <symbol> correspondientes en index.html (8 áreas) y
+     quienes-somos.html (7 principios) sin tocar el HTML que los usa (<use href="#id">).
+   - Imágenes dinámicas (Fase 5): todo contenedor/elemento de imagen que dependa de una
+     URL de una hoja (proyecto, testimonio, noticia, galería, detalle de proyecto)
+     lleva `background-color: var(--color-gris-claro)` además de
+     crearImagenOPlaceholder() para el caso "sin URL": si la URL existe pero la imagen
+     falla al cargar (enlace de Drive roto/sin permisos), no debe quedar un hueco
+     blanco invisible en el layout.
+   - Convención de capas de decoración (ronda extra post-Fase 6): cualquier elemento
+     puramente decorativo (mancha de acuarela, mariposa) que conviva con contenido
+     real en la misma sección debe ir en un contenedor `.decoracion` (position:
+     absolute; inset:0; z-index:0; pointer-events:none — definido una vez en
+     css/layout.css) como hermano ANTERIOR del contenido real, y el contenido real
+     debe tener `position:relative; z-index:1` explícito (ya cubierto globalmente
+     para `.seccion__cabecera`, `.grid-tarjetas`, `.banner-responsabilidad__grid`, y
+     puntualmente para clases propias de una página como `.seccion-quienes-somos` o
+     `.lista-principios`). Sin este z-index explícito, el contenido en flujo normal
+     PINTA POR DEBAJO de un hermano posicionado con z-index:0 (orden de pintado CSS:
+     los bloques en flujo no posicionados van antes que los posicionados con
+     z-index:0), así que el texto quedaría oculto detrás de la decoración. Ver
+     BITACORA.txt de esta ronda para el caso real donde esto se pasó por alto.
+   - Contrato de `data-config` (Fase 4/5, IMPLEMENTADO — js/render/site-config-render.js,
+     usado en partials/footer.html, contacto.html e index.html): un elemento con
+     `data-config="clave"` recibe su `textContent` desde la hoja `config`
+     (site-config-render.js espera primero `import { listo } from './ui/header.js'`);
+     un elemento con `data-config-href="clave"` recibe su `href` (con prefijo
+     `mailto:`/`tel:` cuando la clave sea `email`/`telefono`). IMPORTANTE: el
+     `textContent` se REEMPLAZA por completo con el valor real — si el elemento
+     necesita una etiqueta visible (p.ej. "NIT: "), esa etiqueta debe ir como texto
+     estático FUERA del `<span data-config="...">`, nunca adentro (se descubrió este
+     error en Fase 5 con el NIT del footer, ver BITACORA sesión 1).
+
+F. ACCESIBILIDAD Y SEO (checklist — CERRADO en Fase 6, todo verificado con Playwright)
+   [x] Landmarks semánticos (header, nav, main, footer) en todas las páginas. No hay
+       <aside> porque ninguna página tiene contenido lateral complementario real.
+   [x] Skip-link "Saltar al contenido" visible al enfocar, primero en el DOM (Fase 1/3).
+   [x] Navegación completa por teclado: hamburguesa (Fase 3), lightbox (abre con
+       Enter/Espacio por ser un <button>, cierra con Escape, y desde Fase 6 queda con
+       foco atrapado — ver más abajo).
+   [x] Foco visible (:focus-visible + box-shadow, base.css, Fase 1) en todos los
+       elementos interactivos.
+   [x] Contraste AA verificado (sección A.2: cálculo real de luminancia relativa para
+       los 8 colores, Fase 1) + insignia-area migrada a las variantes -texto en Fase 6.
+   [x] Todas las imágenes con alt descriptivo (nombre/título asociado) o alt="" cuando
+       la información ya está en un texto visible justo al lado (evita duplicar el
+       mismo dato dos veces para lectores de pantalla) y loading="lazy" en todas las
+       imágenes dinámicas (crearImagenOPlaceholder y los <img> de aliados/galería lo
+       fijan siempre). La del hero es un placeholder decorativo (aria-hidden), no
+       aplica loading="lazy" ahí.
+   [x] width/height explícitos: resuelto vía `aspect-ratio` en CSS en cada contenedor
+       de imagen dinámica (mismo efecto contra layout shift; las URLs de Drive no
+       traen dimensiones conocidas de antemano para poner en el HTML). Ver DECISIONES
+       en CONTEXTO.txt.
+   [x] Formularios: NO APLICA — el sitio no tiene ningún formulario que envíe datos
+       (ver Fase 5, contacto.html/haz-parte.html usan mailto:/tel:/wa.me en su lugar).
+   [x] prefers-reduced-motion respetado: reset.css (Fase 1) fuerza duración casi nula
+       en transiciones/animaciones CSS propias; AOS se inicializa con
+       `disable: () => matchMedia('(prefers-reduced-motion: reduce)').matches`
+       (js/ui/animaciones.js, Fase 6) — con reduced-motion, AOS no agrega
+       .aos-animate, pero el contenido sigue siendo visible (no depende de la clase
+       para mostrarse, solo para animar la transición).
+   [x] Título y meta description únicos por página (Fase 5).
+   [x] Open Graph (og:type/title/description/url/image/locale) + twitter:card en las
+       10 páginas (Fase 6). og:image apunta a assets/img/og-default.jpg — TODO: subir
+       una imagen real (1200x630) cuando exista; mientras tanto el link no resuelve.
+   [x] JSON-LD tipo NGO en index.html (Fase 6): nombre, slogan, descripción, sameAs
+       (redes sociales, con TODO), address (solo addressCountry: CO, sin más datos
+       reales todavía). No se replicó Organization en cada página: NGO en la home basta
+       para la identidad del sitio completo, un schema por página sería redundante.
+   [x] sitemap.xml (9 páginas; excluye proyecto.html por depender de ?id= variable, y
+       404.html por llevar noindex) y robots.txt (permite todo, bloquea /docs/ y
+       /referenia/) — Fase 6.
+   [x] CSS crítico del hero inline en <head> de index.html (Fase 6): resumen mínimo
+       manual, no generado — si el layout del hero cambia en layout.css/tokens.css,
+       hay que actualizar este bloque a mano también (queda advertido en un comentario
+       ahí mismo).
+   [x] Cero scroll horizontal verificado en 360 / 768 / 1280 / 1920 px (Fase 6,
+       Playwright, sobre index.html; ya se había verificado el header/footer en esos
+       mismos anchos desde Fase 3).
+
+   Hallazgo adicional de Fase 6 (no estaba en la lista original, se agregó al
+   encontrarlo): el lightbox no atrapaba el foco — Tab podía salir hacia contenido de
+   fondo tapado visualmente por el overlay. Corregido con el atributo `inert` nativo
+   sobre todo `body > *` excepto el propio lightbox mientras está abierto (ver
+   js/ui/lightbox.js). Verificado: el foco nunca llega a un elemento interactivo real
+   de fondo (alterna entre el botón de cerrar y `<body>`, que no es interactivo).
+
+G. DESPLIEGUE
+   Repositorio: git local (rama `main`), raíz en c:\Users\danie\Documents\nakama,
+   inicializado en Fase 1. Sin remoto todavía — el cliente lo sube a GitHub cuando esté
+   listo. No se hacen commits salvo pedido explícito (regla fija, ver ESPECIFICACIONES
+   / BITACORA sesión 1).
+   Hosting: GitHub Pages. Al activarlo (Settings → Pages del repo en GitHub), publicar
+   desde la rama `main`, carpeta "/ (root)" — NO desde la opción "/docs", porque esa
+   carpeta ya se usa en este proyecto para la documentación viva
+   (CONTEXTO/BITACORA/ESPECIFICACIONES/FORMULARIOS), no para el sitio público.
+   Dominio propio: TODO — se conecta sobre GitHub Pages (registro CNAME/A según indique
+   GitHub) cuando el cliente lo defina. Requiere crear un archivo `CNAME` en la raíz del
+   repo con el dominio exacto una vez se sepa cuál es. El mismo dominio real hay que
+   reemplazarlo también en robots.txt (línea Sitemap:), sitemap.xml (las 9 <loc>) y en
+   cada <meta property="og:url">/<meta property="og:image"> y el JSON-LD de index.html
+   — todos quedaron con el placeholder `https://TODO-dominio-de-la-fundacion.org`
+   (Fase 6), fácil de buscar y reemplazar en todo el proyecto de una sola vez.
+   Cómo publicar una hoja de Google Sheets como CSV (guía para el administrador,
+   se ampliará con capturas en el README.md de Fase 1 y en docs/FORMULARIOS.md de Fase 7):
+   1. Archivo → Compartir → Publicar en la Web.
+   2. Elegir la hoja específica (no "Todo el documento") y formato CSV.
+   3. Copiar el SHEET_ID (el tramo largo entre /d/ y /edit en la URL del Sheet) y
+      pegarlo en js/core/config.js.
+   4. Repetir "Publicar en la Web" cada vez que se agregue una hoja nueva.
+   Cómo probar en local: NO abrir los .html con doble clic (file://). Servir la carpeta
+   con un servidor HTTP simple (por ejemplo la extensión "Live Server" de VS Code, o
+   `python -m http.server`) porque los módulos ES6 y el fetch de partials/CSV lo exigen.
+
+   Verificación visual (para quien desarrolla, no para el cliente): Playwright +
+   Chromium están instalados de forma persistente FUERA de este repo, en
+   C:\Users\danie\.claude-tools\playwright-runner (con su propio package.json/
+   node_modules — no toca el "sin build step" del proyecto). El navegador está
+   cacheado en C:\Users\danie\AppData\Local\ms-playwright y no hay que reinstalarlo.
+   Para usarlo: servir el sitio (`python -m http.server <puerto>` desde la raíz del
+   proyecto), luego desde esa carpeta de herramientas escribir un script .mjs que
+   haga `import { chromium } from 'playwright'`, navegue a `http://localhost:<puerto>/
+   pagina.html` y llame a `page.screenshot()`. Útil sobre todo desde Fase 5 en
+   adelante (páginas con contenido visual real).
+   Para simular los datos sin depender de un SHEET_ID real, se usa
+   `page.route('**docs.google.com/spreadsheets/**', ...)` interceptando la petición y
+   devolviendo un CSV de ejemplo con `route.fulfill()`. Queda un script de referencia
+   reutilizable en C:\Users\danie\.claude-tools\playwright-runner\verificar-fase5.mjs
+   (31 aserciones sobre las 10 páginas) — se puede copiar como base para verificar
+   fases futuras en vez de empezar desde cero.

@@ -1,0 +1,123 @@
+/* Estilos específicos de index.html. Compartidos: css/layout.css. */
+
+/* Decoración del hero: mancha de pincel + mariposas (ver ESPECIFICACIONES.txt A.5) */
+.hero__mancha--1 {
+  bottom: -3rem;
+  left: -3rem;
+  width: 17rem;
+  fill: var(--color-verde);
+  opacity: 0.16;
+  transform: rotate(-8deg);
+}
+
+.hero__mancha--2 {
+  top: -2.5rem;
+  right: -3.5rem;
+  width: 14rem;
+  fill: var(--color-amarillo);
+  opacity: 0.22;
+  transform: rotate(12deg);
+}
+
+.hero__mariposa--1 {
+  top: 6%;
+  right: 6%;
+  color: var(--color-rosa);
+  fill: var(--color-rosa);
+}
+
+.hero__mariposa--2 {
+  top: 24%;
+  right: 22%;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--color-morado);
+  fill: var(--color-morado);
+}
+
+.hero__mariposa--3 {
+  bottom: 10%;
+  left: 4%;
+  color: var(--color-azul);
+  fill: var(--color-azul);
+}
+
+.hero__mariposa--4 {
+  bottom: 11%;
+  left: 44%;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: var(--color-teal);
+  fill: var(--color-teal);
+}
+
+.hero__mariposa--5 {
+  top: 4%;
+  left: 38%;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-amarillo-texto);
+  fill: var(--color-amarillo-texto);
+}
+
+.areas-impacto {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.area-impacto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  text-align: center;
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fondo);
+  border-top: 4px solid var(--color-area, var(--color-verde));
+  box-shadow: var(--shadow-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-texto-oscuro);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.area-impacto:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.area-impacto__icono {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-circle);
+  color: var(--color-texto-claro);
+  background-color: var(--color-area, var(--color-verde));
+}
+
+@media (min-width: 768px) {
+  .areas-impacto {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.seccion-quienes-somos {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.seccion-quienes-somos__imagen {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+}
+
+@media (min-width: 1024px) {
+  .seccion-quienes-somos {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+

@@ -1,0 +1,80 @@
+/* Estilos específicos de quienes-somos.html. Compartidos: css/layout.css. */
+
+.tarjetas-institucionales {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.tarjeta-institucional {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fondo-alt);
+  border-top: 4px solid var(--color-verde);
+}
+
+.tarjeta-institucional--morado {
+  border-top-color: var(--color-morado);
+}
+
+.tarjeta-institucional--azul {
+  border-top-color: var(--color-azul);
+}
+
+.tarjeta-institucional h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.tarjeta-institucional p {
+  color: var(--color-texto);
+}
+
+@media (min-width: 1024px) {
+  .tarjetas-institucionales {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.lista-principios {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.principio {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: flex-start;
+}
+
+.principio__icono {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: var(--space-2xs);
+  border-radius: var(--radius-circle);
+  background-color: var(--color-verde);
+  color: var(--color-texto-claro);
+}
+
+.principio h3 {
+  font-size: var(--fs-base);
+  margin-bottom: var(--space-3xs);
+}
+
+.principio p {
+  color: var(--color-texto);
+  font-size: var(--fs-sm);
+}
+
+@media (min-width: 768px) {
+  .lista-principios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lista-principios {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,118 @@
+/* ==========================================================================
+   BASE — Fundación Nakama Colombia
+   Estilos de elementos HTML base usando los tokens de tokens.css. Cargar
+   después de reset.css y tokens.css. No contiene componentes (eso vive en
+   components.css, Fase 5/6) ni layout de página (layout.css).
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  /* Red de seguridad: las animaciones AOS fade-left/fade-right desplazan el
+     elemento horizontalmente antes de animar (ver docs/BITACORA.txt Fase 6);
+     esto evita que cualquier despiste futuro con ese desplazamiento genere
+     scroll horizontal en toda la página. */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-titulos);
+  color: var(--color-texto-oscuro);
+  line-height: var(--lh-tight);
+}
+
+h1 { font-size: var(--fs-3xl); font-weight: var(--fw-bold); }
+h2 { font-size: var(--fs-2xl); font-weight: var(--fw-bold); }
+h3 { font-size: var(--fs-xl);  font-weight: var(--fw-semibold); }
+h4 { font-size: var(--fs-lg);  font-weight: var(--fw-semibold); }
+h5 { font-size: var(--fs-md);  font-weight: var(--fw-medium); }
+h6 { font-size: var(--fs-base); font-weight: var(--fw-medium); }
+
+p {
+  max-width: 70ch;
+}
+
+a {
+  color: var(--color-azul);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.15em;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+strong, b {
+  font-weight: var(--fw-bold);
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+::selection {
+  background-color: var(--color-verde);
+  color: var(--color-texto-claro);
+}
+
+/* Foco visible obligatorio (WCAG 2.1 AA) — nunca quitar sin reemplazo.
+   Se usa :focus-visible para no mostrar el anillo en clic de mouse, solo
+   en navegación por teclado. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+/* --------------------------------------------------------------------
+   Skip-link — primer elemento enfocable del DOM en cada página.
+   Ver docs/ESPECIFICACIONES.txt sección F.
+   -------------------------------------------------------------------- */
+.saltar-al-contenido {
+  position: absolute;
+  top: -100%;
+  left: var(--space-sm);
+  z-index: var(--z-toast);
+  padding: var(--space-2xs) var(--space-sm);
+  background-color: var(--color-azul);
+  color: var(--color-texto-claro);
+  font-family: var(--font-cuerpo);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--radius-sm);
+  transition: top var(--transition-fast);
+}
+
+.saltar-al-contenido:focus {
+  top: var(--space-sm);
+}
+
+/* --------------------------------------------------------------------
+   Utilidades base
+   -------------------------------------------------------------------- */
+.contenedor {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

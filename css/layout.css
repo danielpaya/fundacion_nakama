@@ -1,0 +1,828 @@
+/* ==========================================================================
+   LAYOUT — Fundación Nakama Colombia
+   Patrones compartidos entre páginas (Fase 5): secciones, hero, grillas de
+   tarjetas, los 8 componentes de tarjeta por dominio, los 3 estados
+   (cargando/vacío/error), filtros y lightbox. Lo específico de una sola
+   página vive en css/pages/*.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------
+   Sección genérica
+   -------------------------------------------------------------------- */
+main {
+  display: block;
+}
+
+.seccion {
+  position: relative;
+  padding-block: var(--space-2xl);
+}
+
+.seccion--alt {
+  background-color: var(--color-fondo-alt);
+}
+
+.seccion__cabecera {
+  max-width: 60ch;
+  margin-bottom: var(--space-xl);
+}
+
+.seccion__etiqueta {
+  display: inline-block;
+  color: var(--color-verde-texto);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3xs);
+}
+
+.seccion__titulo {
+  margin-bottom: var(--space-sm);
+}
+
+/* Acento de color bajo los títulos de sección — el toque vivo que pedía el
+   cliente en vez de un h2 plano. Solo se aplica dentro de .seccion__cabecera
+   (no a los h2 sueltos de tarjeta-institucional, que ya tienen su propio
+   borde de color). */
+.seccion__cabecera .seccion__titulo::after {
+  content: '';
+  display: block;
+  width: 3.5rem;
+  height: 5px;
+  margin-top: var(--space-sm);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-verde), var(--color-amarillo));
+}
+
+.seccion__descripcion {
+  color: var(--color-texto);
+  font-size: var(--fs-md);
+}
+
+/* --------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding-block: var(--space-2xl) var(--space-3xl);
+  overflow: hidden;
+  background-color: var(--color-fondo);
+}
+
+/* --------------------------------------------------------------------
+   "Acuarela" de fondo: VARIAS manchas de color desenfocadas (blur) que se
+   MEZCLAN entre sí donde se tocan (background-blend-mode: multiply), como
+   pintura sobre papel. Se ven como manchas separadas (no un solo degradado
+   difuso): radios pequeños + blur moderado, en vez de radios enormes y
+   blur muy fuerte. Un solo pseudo-elemento por sección, cero HTML extra:
+   se aplica igual en .hero (index.html), .pagina-hero (las otras 9
+   páginas) y, más sutil, en .seccion--alt (varias secciones intermedias
+   de cada página, para que la acuarela no viva solo arriba del todo). El
+   contenido real va en z-index:1 encima, sin verse afectado por el blur.
+   -------------------------------------------------------------------- */
+.hero::before,
+.pagina-hero::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(45px);
+  background-blend-mode: multiply, multiply, multiply, multiply, multiply, multiply, multiply;
+}
+
+.hero::before {
+  background-image:
+    radial-gradient(circle at 8% 18%, var(--color-verde) 0%, transparent 27%),
+    radial-gradient(circle at 30% 78%, var(--color-azul) 0%, transparent 24%),
+    radial-gradient(circle at 52% 15%, var(--color-amarillo) 0%, transparent 25%),
+    radial-gradient(circle at 76% 55%, var(--color-rosa) 0%, transparent 27%),
+    radial-gradient(circle at 93% 10%, var(--color-morado) 0%, transparent 22%),
+    radial-gradient(circle at 18% 48%, var(--color-teal) 0%, transparent 23%),
+    radial-gradient(circle at 64% 92%, var(--color-rojo) 0%, transparent 22%);
+  opacity: 0.55;
+}
+
+.pagina-hero::before {
+  background-image:
+    radial-gradient(circle at 10% 20%, var(--color-morado) 0%, transparent 26%),
+    radial-gradient(circle at 34% 80%, var(--color-verde) 0%, transparent 23%),
+    radial-gradient(circle at 58% 25%, var(--color-teal) 0%, transparent 25%),
+    radial-gradient(circle at 80% 65%, var(--color-azul) 0%, transparent 26%),
+    radial-gradient(circle at 92% 15%, var(--color-amarillo) 0%, transparent 22%),
+    radial-gradient(circle at 22% 50%, var(--color-rosa) 0%, transparent 23%),
+    radial-gradient(circle at 68% 95%, var(--color-rojo) 0%, transparent 20%);
+  opacity: 0.46;
+}
+
+/* Versión más sutil para secciones intermedias (no solo el hero de cada
+   página): menos opacidad, blur un poco mayor (manchas más suaves, no
+   protagonistas), y solo 3 manchas para no saturar. */
+.seccion--alt {
+  position: relative;
+  overflow: hidden;
+}
+
+.seccion--alt::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(55px);
+  background-blend-mode: multiply, multiply, multiply;
+  background-image:
+    radial-gradient(circle at 12% 20%, var(--color-verde) 0%, transparent 24%),
+    radial-gradient(circle at 85% 15%, var(--color-rosa) 0%, transparent 22%),
+    radial-gradient(circle at 70% 85%, var(--color-azul) 0%, transparent 24%);
+  opacity: 0.28;
+}
+
+.seccion--alt > .contenedor {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__decoracion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__mancha {
+  position: absolute;
+  width: 14rem;
+  height: auto;
+}
+
+.hero__mariposa,
+.decoracion__mariposa {
+  position: absolute;
+  width: 2.75rem;
+  height: 2.75rem;
+  opacity: 0.85;
+}
+
+/* Mariposas "volando": un aleteo/flotado sutil e infinito. Las que no
+   llevan esta clase quedan "quietas" (posadas), que es la otra mitad del
+   pedido del cliente ("mariposas volando y quietas"). Respeta
+   prefers-reduced-motion por la regla global de reset.css (Fase 1), que
+   ya deja animation-duration:0.01ms a *cualquier* animación del sitio. */
+.mariposa--vuela {
+  animation: mariposa-vuelo var(--duracion-vuelo, 5s) ease-in-out infinite;
+}
+
+@keyframes mariposa-vuelo {
+  0%, 100% { transform: translateY(0) rotate(var(--rotacion-base, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--rotacion-base, 0deg) + 6deg)); }
+}
+
+/* Contenedor decorativo genérico reutilizable fuera del hero (secciones
+   intermedias, banner oscuro, etc.): igual que .hero__decoracion pero sin
+   atarlo al nombre de un componente en particular. */
+.decoracion {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__texto,
+.hero__imagen-envoltura {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.hero__titulo {
+  font-size: var(--fs-3xl);
+  margin-bottom: var(--space-sm);
+}
+
+.hero__titulo em {
+  font-style: normal;
+  color: var(--color-verde-texto);
+}
+
+.hero__subtitulo {
+  font-size: var(--fs-md);
+  max-width: 55ch;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.hero__imagen-envoltura {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__imagen {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pagina-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-xl);
+  text-align: center;
+  background-color: var(--color-fondo-alt);
+}
+
+.pagina-hero > .contenedor {
+  position: relative;
+  z-index: 1;
+}
+
+.pagina-hero__titulo {
+  margin-bottom: var(--space-2xs);
+}
+
+.pagina-hero__titulo::after {
+  content: '';
+  display: block;
+  width: 4rem;
+  height: 5px;
+  margin: var(--space-sm) auto var(--space-md);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-verde), var(--color-morado));
+}
+
+.pagina-hero__subtitulo {
+  color: var(--color-texto);
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------
+   Grillas de tarjetas (compartidas por proyectos/galería/noticias/
+   testimonios/aliados/documentos/cifras)
+   -------------------------------------------------------------------- */
+.grid-tarjetas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .grid-tarjetas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid-tarjetas--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .grid-tarjetas--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------
+   Insignia de área (8 colores de marca, ver tokens.css)
+   -------------------------------------------------------------------- */
+/* Color por área: una sola variable --color-area, reutilizada por
+   insignia-area, tarjeta-proyecto (borde superior) y area-impacto (borde
+   superior + fondo del ícono, en css/pages/index.css). Si algún día se
+   agrega una 9ª área, solo hay que tocar este bloque. */
+[data-area='Salud'] { --color-area: var(--color-verde-texto); }
+[data-area='Social'] { --color-area: var(--color-morado); }
+[data-area='Familiar'] { --color-area: var(--color-rosa-texto); }
+[data-area='Económica'] { --color-area: var(--color-azul); }
+[data-area='Productiva'] { --color-area: var(--color-amarillo-texto); }
+[data-area='Deportiva'] { --color-area: var(--color-rojo); }
+[data-area='Cultural'] { --color-area: var(--color-lila-texto); }
+[data-area='Recreativa'] { --color-area: var(--color-teal-texto); }
+
+.insignia-area {
+  display: inline-block;
+  padding: var(--space-3xs) var(--space-xs);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-texto-claro);
+  background-color: var(--color-area, var(--color-verde-texto));
+  margin-bottom: var(--space-xs);
+}
+
+/* --------------------------------------------------------------------
+   Placeholder de imagen (cuando la fila no trae imagen_url/foto_url/logo_url)
+   -------------------------------------------------------------------- */
+.imagen-placeholder {
+  background: linear-gradient(135deg, var(--color-gris-claro), var(--color-gris-suave));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10rem;
+}
+
+.imagen-placeholder::after {
+  content: '';
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--color-texto-oscuro);
+  opacity: 0.25;
+}
+
+/* --------------------------------------------------------------------
+   Tarjeta de proyecto
+   -------------------------------------------------------------------- */
+.tarjeta-proyecto {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-fondo);
+  border-top: 4px solid var(--color-area, var(--color-verde));
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.tarjeta-proyecto:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.tarjeta-proyecto__imagen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background-color: var(--color-gris-claro);
+}
+
+.tarjeta-proyecto__cuerpo {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  flex: 1;
+}
+
+.tarjeta-proyecto__nombre {
+  font-size: var(--fs-md);
+}
+
+.tarjeta-proyecto__descripcion {
+  color: var(--color-texto);
+  flex: 1;
+}
+
+.tarjeta-proyecto__enlace {
+  align-self: flex-start;
+  color: var(--color-verde-texto);
+  font-weight: var(--fw-semibold);
+  margin-top: var(--space-2xs);
+}
+
+/* --------------------------------------------------------------------
+   Tarjeta de cifra
+   -------------------------------------------------------------------- */
+.tarjeta-cifra {
+  text-align: center;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fondo);
+  border-top: 4px solid var(--color-verde);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Colores rotativos: como las cifras no tienen un área asociada, se turnan
+   4 colores de marca en vez de dejar todas las tarjetas con el mismo borde. */
+.tarjeta-cifra:nth-child(4n+2) { border-top-color: var(--color-morado); }
+.tarjeta-cifra:nth-child(4n+3) { border-top-color: var(--color-azul); }
+.tarjeta-cifra:nth-child(4n+4) { border-top-color: var(--color-rojo); }
+
+.tarjeta-cifra__valor {
+  font-family: var(--font-titulos);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--color-verde-texto);
+}
+
+.tarjeta-cifra__metrica {
+  color: var(--color-texto);
+  font-size: var(--fs-sm);
+}
+
+/* --------------------------------------------------------------------
+   Tarjeta de testimonio
+   -------------------------------------------------------------------- */
+.tarjeta-testimonio {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-fondo);
+  border-top: 4px solid var(--color-morado);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.tarjeta-testimonio:nth-child(4n+2) { border-top-color: var(--color-azul); }
+.tarjeta-testimonio:nth-child(4n+3) { border-top-color: var(--color-rojo); }
+.tarjeta-testimonio:nth-child(4n+4) { border-top-color: var(--color-verde); }
+
+.tarjeta-testimonio__foto {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-circle);
+  object-fit: cover;
+  background-color: var(--color-gris-claro);
+  margin-inline: auto;
+  margin-bottom: var(--space-sm);
+}
+
+.tarjeta-testimonio__foto.imagen-placeholder {
+  min-height: 0;
+}
+
+.tarjeta-testimonio__texto {
+  font-style: italic;
+  margin-bottom: var(--space-sm);
+}
+
+.tarjeta-testimonio__nombre {
+  font-weight: var(--fw-semibold);
+  color: var(--color-texto-oscuro);
+}
+
+.tarjeta-testimonio__rol {
+  font-size: var(--fs-sm);
+  color: var(--color-texto);
+}
+
+/* --------------------------------------------------------------------
+   Tarjeta de aliado
+   -------------------------------------------------------------------- */
+.tarjeta-aliado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-fondo);
+  box-shadow: var(--shadow-sm);
+  min-height: 6rem;
+  filter: grayscale(100%);
+  opacity: 0.75;
+  transition: filter var(--transition-base), opacity var(--transition-base);
+}
+
+.tarjeta-aliado:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.tarjeta-aliado__logo {
+  max-height: 3rem;
+  width: auto;
+}
+
+/* --------------------------------------------------------------------
+   Tarjeta de galería (miniatura clicable -> lightbox)
+   -------------------------------------------------------------------- */
+.tarjeta-galeria {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  /* Fondo visible incluso si la imagen tarda en cargar o falla (URL de
+     Drive rota, sin conexión): evita un hueco blanco invisible en el grid. */
+  background-color: var(--color-gris-claro);
+}
+
+.tarjeta-galeria__imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.tarjeta-galeria:hover .tarjeta-galeria__imagen {
+  transform: scale(1.05);
+}
+
+.tarjeta-galeria__titulo {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--space-xs);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  color: var(--color-texto-claro);
+  font-size: var(--fs-sm);
+  text-align: left;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.tarjeta-galeria:hover .tarjeta-galeria__titulo,
+.tarjeta-galeria:focus-visible .tarjeta-galeria__titulo {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------
+   Tarjeta de noticia
+   -------------------------------------------------------------------- */
+.tarjeta-noticia {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-fondo);
+  border-top: 4px solid var(--color-azul);
+  box-shadow: var(--shadow-sm);
+}
+
+.tarjeta-noticia:nth-child(4n+2) { border-top-color: var(--color-rojo); }
+.tarjeta-noticia:nth-child(4n+3) { border-top-color: var(--color-verde); }
+.tarjeta-noticia:nth-child(4n+4) { border-top-color: var(--color-morado); }
+
+.tarjeta-noticia__imagen {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background-color: var(--color-gris-claro);
+}
+
+.tarjeta-noticia__cuerpo {
+  padding: var(--space-md);
+}
+
+.tarjeta-noticia__fecha {
+  color: var(--color-verde-texto);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tarjeta-noticia__resumen-boton {
+  cursor: pointer;
+  color: var(--color-azul);
+  font-weight: var(--fw-semibold);
+  margin-top: var(--space-2xs);
+}
+
+.tarjeta-noticia__contenido {
+  margin-top: var(--space-2xs);
+  color: var(--color-texto);
+}
+
+/* --------------------------------------------------------------------
+   Fila de documento
+   -------------------------------------------------------------------- */
+.lista-documentos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.fila-documento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-fondo);
+  border-left: 4px solid var(--color-verde);
+  box-shadow: var(--shadow-sm);
+}
+
+.fila-documento:nth-child(4n+2) { border-left-color: var(--color-morado); }
+.fila-documento:nth-child(4n+3) { border-left-color: var(--color-azul); }
+.fila-documento:nth-child(4n+4) { border-left-color: var(--color-rojo); }
+
+.fila-documento__titulo {
+  font-weight: var(--fw-semibold);
+  color: var(--color-texto-oscuro);
+}
+
+.fila-documento__meta {
+  font-size: var(--fs-sm);
+  color: var(--color-verde-texto);
+}
+
+.fila-documento__descripcion {
+  color: var(--color-texto);
+  font-size: var(--fs-sm);
+}
+
+/* --------------------------------------------------------------------
+   Banner de responsabilidad social (usado en index.html Y quienes-somos.html)
+   -------------------------------------------------------------------- */
+.banner-responsabilidad {
+  position: relative;
+  padding-block: var(--space-2xl);
+  background-color: var(--color-fondo-oscuro);
+  color: var(--color-texto-claro-alt);
+}
+
+.banner-responsabilidad::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--color-verde),
+    var(--color-amarillo),
+    var(--color-rosa),
+    var(--color-azul),
+    var(--color-morado)
+  );
+}
+
+.banner-responsabilidad h2 {
+  color: var(--color-texto-claro);
+}
+
+.banner-responsabilidad__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Contenedores de contenido que pueden convivir con un .decoracion
+   hermano (mariposas, manchas) dentro de la misma sección, sin importar
+   si la sección envuelve o no un .contenedor aparte. */
+.seccion__cabecera,
+.grid-tarjetas {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------
+   Ola divisoria: transición orgánica entre el hero y la sección
+   siguiente, en vez de un corte recto. Decorativa (aria-hidden en el
+   HTML). El color de relleno lo define quien la usa (fill: currentColor
+   más una clase de color, o inline).
+   -------------------------------------------------------------------- */
+.ola-divisoria {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3.5rem;
+  z-index: 1;
+  color: var(--color-fondo);
+}
+
+@media (min-width: 1024px) {
+  .banner-responsabilidad__grid {
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+  }
+}
+
+/* --------------------------------------------------------------------
+   Estados: cargando / vacío / error
+   -------------------------------------------------------------------- */
+.skeleton-bloque {
+  min-height: 14rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, var(--color-gris-claro) 25%, var(--color-gris-suave) 37%, var(--color-gris-claro) 63%);
+  background-size: 400% 100%;
+  animation: skeleton-brillo 1.4s ease infinite;
+}
+
+@keyframes skeleton-brillo {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bloque {
+    animation: none;
+  }
+}
+
+.estado-vacio,
+.estado-error {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-texto);
+}
+
+.estado-error__mensaje {
+  margin-bottom: var(--space-sm);
+  color: var(--color-rojo);
+}
+
+/* --------------------------------------------------------------------
+   Filtros
+   -------------------------------------------------------------------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-lg);
+}
+
+.filtro-boton {
+  padding: var(--space-3xs) var(--space-sm);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--color-gris-suave);
+  color: var(--color-texto);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.filtro-boton:hover {
+  border-color: var(--color-verde);
+}
+
+.filtro-boton.is-activo {
+  background-color: var(--color-verde);
+  border-color: var(--color-verde);
+  color: var(--color-texto-claro);
+}
+
+/* --------------------------------------------------------------------
+   Lightbox
+   -------------------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-lg);
+  background-color: rgba(20, 24, 22, 0.85);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__contenido {
+  position: relative;
+  max-width: min(90vw, 1100px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox__imagen {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox__leyenda {
+  color: var(--color-texto-claro);
+  margin-top: var(--space-sm);
+  text-align: center;
+}
+
+.lightbox__cerrar {
+  position: absolute;
+  top: -2.75rem;
+  right: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-circle);
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--color-texto-claro);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.lightbox__cerrar:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+body.lightbox-abierto {
+  overflow: hidden;
+}

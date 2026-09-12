@@ -1,0 +1,570 @@
+--------------------------------------------------
+SESIÓN 1 — 2026-09-11
+OBJETIVO      Arrancar el proyecto: crear el sistema de documentación viva (Fase 0) y,
+              tras resolver las dudas abiertas con el cliente, construir las
+              fundaciones del sitio (Fase 1).
+HECHO         Fase 0:
+              - Inspección del directorio de trabajo (c:\Users\danie\Documents\nakama):
+                solo existía la carpeta /referenia/ con material entregado por el
+                cliente.
+              - Extracción y lectura del brief institucional
+                "FUNDACIÓN NAKAMA COLOMBIA.docx" (confirma textualmente misión, visión,
+                objetivo, principios y valores del INPUT; no aporta datos nuevos).
+              - Revisión de 3 imágenes de referencia: logo (mariposas + wordmark),
+                mockup de homepage (confirma tagline, hero, nav, orden de secciones,
+                iconografía de las 8 áreas de impacto y de los 7 principios/valores,
+                footer con redes sociales) y swatch de paleta de 6 colores.
+              - Detección de un problema estructural: el repositorio git existente
+                (`git rev-parse --show-toplevel`) tenía su raíz en C:/Users/danie
+                (todo el directorio de usuario de Windows). Se consultó al cliente antes
+                de tocar nada de git.
+              - Creación de docs/CONTEXTO.txt, docs/BITACORA.txt (este archivo) y
+                docs/ESPECIFICACIONES.txt.
+              - Cálculo de contraste WCAG (fórmula de luminancia relativa sRGB) de los
+                6 colores del INPUT sobre fondo blanco, para detectar cuáles sirven
+                como color de texto y cuáles necesitan una variante oscurecida.
+              Fase 1 (tras respuesta del cliente a las 5 preguntas abiertas):
+              - `git init` en c:\Users\danie\Documents\nakama (repo separado del de
+                C:/Users/danie) y rama renombrada a `main`. Sin remoto, sin commits:
+                el cliente subirá a GitHub cuando esté listo.
+              - Elegida la tipografía: Poppins (titulares) + Mulish (cuerpo), vía
+                Google Fonts — justificación en DECISIONES.
+              - Ampliada la paleta de 6 a 8 colores (se agregan lila y teal para
+                Cultural y Recreativa) con cálculo de contraste para cada uno.
+              - Creada la estructura completa de carpetas del proyecto (con .gitkeep en
+                las que aún están vacías).
+              - Creados css/tokens.css, css/reset.css, css/base.css y README.md (no
+                técnico, explica cómo publicar hojas de Sheets, cómo servir el sitio en
+                local y dónde se va a hospedar).
+              - Agregado .gitignore básico (OS/editor).
+              Fase 2 (núcleo JS):
+              - Creado js/core/utils.js con las 6 utilidades pedidas en el INPUT más
+                una séptima (`resolverImagenUrl`) que implementa la "resolución de
+                imágenes tolerante" descrita en prosa en el punto 6 del INPUT.
+              - Creado js/core/config.js: SHEET_ID vacío y comentado, HOJAS con los 8
+                nombres exactos de pestaña, CACHE_TTL_MS (10 min, para Fase 4) y
+                BREAKPOINTS (mismos valores que css/tokens.css).
+              - Creado js/core/dom.js: qs, qsa, crearElemento (usa textContent, nunca
+                innerHTML, para no exponer el sitio a contenido inyectado desde las
+                hojas), limpiarContenedor.
+              - Verificación real (no solo mental) de utils.js: se escribió un script
+                Node.js temporal (no versionado) que importó el módulo y corrió 27
+                aserciones contra los casos borde pedidos — todas pasaron. Se borró el
+                script al terminar.
+              - `node --check` sobre los 3 archivos nuevos: sin errores de sintaxis.
+              Fase 3 (componentes compartidos):
+              - Creados partials/header.html y partials/footer.html. Logo recreado
+                como SVG (mariposas) + texto real, NO como <img>, porque el único
+                material del cliente es una captura PNG sin transparencia ni vector
+                (ver DECISIONES).
+              - Creado js/ui/header.js: inyecta ambos partials, marca el enlace de nav
+                activo según la página actual, activa el menú hamburguesa (clic,
+                cierre al elegir enlace, cierre con Escape devolviendo el foco),
+                escribe el año vigente en el footer. Exporta `listo` (promesa) además
+                de las funciones individuales.
+              - Creado css/components.css con los estilos de header y footer
+                (mobile-first, nav horizontal desde 1024px, botón genérico .boton).
+              - Verificación real, no solo mental: se sirvió el proyecto con
+                `python -m http.server`, se montó un script Node.js + jsdom (en un
+                directorio temporal fuera del repo, con su propio node_modules
+                descartable) que importa js/ui/header.js contra un DOM simulado
+                apuntando al servidor local, y corrió 19 aserciones (inyección de
+                partials, 8 enlaces de nav, estado activo correcto en /proyectos.html
+                y en "/", apertura/cierre de la hamburguesa por clic y por Escape,
+                año del footer, placeholders de contacto). Primera corrida encontró 2
+                problemas reales que se corrigieron (ver PROBLEMAS). Segunda corrida:
+                19/19 OK. También se confirmó con curl que todos los assets (CSS, JS,
+                partials) responden 200. Todo el material de prueba (servidor,
+                archivo de página temporal, script jsdom) se descartó al terminar.
+              - Se preguntó al usuario si instalar Playwright para verificación visual
+                real; respondió que sí. Se instaló Playwright + Chromium de forma
+                persistente FUERA del repo (C:\Users\danie\.claude-tools\playwright-runner,
+                navegador cacheado en AppData\Local\ms-playwright) y se confirmó que
+                funciona con una captura de humo. Con eso, se rehizo la verificación
+                del header/footer con capturas reales en 360/768/1024/1280/1920px:
+                sin scroll horizontal, sin errores de consola, hamburguesa funcionando
+                (captura con menú abierto y con ícono transformado en "X"). La revisión
+                encontró un bug real de layout: a 768px el footer (grid de 4 bloques en
+                3 columnas) dejaba "redes sociales" descolgado en una fila aparte; se
+                corrigió a 2 columnas en ese breakpoint y se verificó de nuevo con
+                captura. También se investigó un tono azulado que aparecía en el texto
+                al hacer zoom en las capturas: se confirmó por color computado real
+                (rgb(87,87,87), el gris correcto) que era un artefacto de antialiasing
+                de subpíxeles de la captura, no un bug de CSS.
+              Fase 4 (capa de datos):
+              - Creado js/core/state.js: caché genérica en sessionStorage con TTL
+                (obtenerDeCache/guardarEnCache), compartida por las 8 capas de datos.
+              - Creados los 8 pares {dominio}-config.js + {dominio}-data.js: proyectos,
+                galeria, documentos, cifras, aliados, testimonios, noticias y
+                site-config. Cada -data.js hace fetch + parseRobustCSV + normaliza fila
+                a fila (descarta incompletas/no publicadas con .filter(Boolean)) +
+                ordena por `orden` + cachea. site-config es distinto (clave/valor ->
+                objeto plano, no arreglo). documentos-data.js resuelve archivo_url con
+                una función propia (enlace "ver documento" de Drive), no con
+                resolverImagenUrl() de utils.js (esa es solo para imágenes embebibles).
+              - Creado js/data/fallback.js: contenido mínimo de respaldo por dominio,
+                todo marcado TODO/"Ejemplo" para no inventar contenido institucional.
+              - Verificación real: script Node.js con mocks de `fetch` (CSV de ejemplo
+                por hoja, incluyendo celdas con comas y comillas) y `sessionStorage`
+                (polyfill en memoria), 30 aserciones cubriendo las 8 hojas: filtrado de
+                filas no publicadas/incompletas, orden correcto (incluida una fila sin
+                `orden` que debe ir al final), resolución de imágenes de Drive vs.
+                resolución de documentos de Drive, comportamiento de la caché (segunda
+                llamada no repite el fetch), y manejo de errores HTTP (mensaje en
+                español con el estado). Las 30 pasaron. `node --check` sin errores en
+                los 18 archivos nuevos. Todo el material de prueba se descartó.
+ARCHIVOS      docs/CONTEXTO.txt         — creado, actualizado al cerrar Fases 1-4.
+              docs/BITACORA.txt         — creado, esta entrada.
+              docs/ESPECIFICACIONES.txt — creado, actualizado al cerrar Fases 1-4.
+              css/tokens.css            — creado. Paleta (8 colores + variantes de
+                                          texto), tipografía fluida, espaciado, radios,
+                                          sombras, transiciones, z-index, breakpoints.
+              css/reset.css             — creado. Reset moderno + prefers-reduced-motion.
+              css/base.css              — creado. Estilos de elementos base, skip-link,
+                                          utilidades .contenedor/.solo-lectores.
+              README.md                 — creado. Guía no técnica + nota de despliegue.
+              .gitignore                — creado.
+              assets/img|logo|docs, css/pages, js/data|render|ui|pages, partials/
+                                         — creadas (vacías, con .gitkeep).
+              js/core/utils.js          — creado. parseRobustCSV, extractDriveFileId,
+                                          driveToDirectImageUrl, resolverImagenUrl,
+                                          clean, withCacheBuster, parseFechaES.
+              js/core/config.js         — creado. SHEET_ID, HOJAS, CACHE_TTL_MS,
+                                          BREAKPOINTS.
+              js/core/dom.js            — creado. qs, qsa, crearElemento,
+                                          limpiarContenedor.
+              partials/header.html      — creado. Nav responsive + logo SVG/texto.
+              partials/footer.html      — creado. Marca, nav, contacto (data-config),
+                                          redes sociales, línea legal.
+              js/ui/header.js           — creado. inyectarPartial, marcarEnlaceActivo,
+                                          activarHamburguesa, actualizarAnioPie,
+                                          iniciarEncabezadoYPie, export listo.
+              css/components.css        — creado; ajustado tras la revisión visual
+                                          (grid del footer a 2 columnas en 768px en vez
+                                          de 3). .boton, .cabecera__*, .pie__*.
+              js/core/state.js          — creado. obtenerDeCache, guardarEnCache.
+              js/data/proyectos-config.js, proyectos-data.js       — creados.
+              js/data/galeria-config.js, galeria-data.js           — creados.
+              js/data/documentos-config.js, documentos-data.js     — creados.
+              js/data/cifras-config.js, cifras-data.js             — creados.
+              js/data/aliados-config.js, aliados-data.js           — creados.
+              js/data/testimonios-config.js, testimonios-data.js   — creados.
+              js/data/noticias-config.js, noticias-data.js         — creados.
+              js/data/site-config-config.js, site-config-data.js   — creados.
+              js/data/fallback.js       — creado.
+              Fase 5 (páginas):
+              - js/core/dom.js — agregado crearImagenOPlaceholder() (imagen o
+                placeholder del mismo tamaño, sin layout shift).
+              - js/ui/skeleton.js — creado. mostrarCargando, mostrarVacio, mostrarError,
+                cargarSeccion (orquesta los 3 estados; cada página lo reutiliza en vez
+                de reimplementarlo).
+              - js/ui/filters.js — creado. crearBotonesFiltro, inicializarFiltros.
+              - js/ui/lightbox.js — creado. abrirLightbox, cerrarLightbox; por
+                delegación de eventos sobre document, funciona con contenido agregado
+                después de cargar la página.
+              - js/render/{proyectos,galeria,documentos,cifras,aliados,testimonios,
+                noticias,site-config}-render.js — creados (8 archivos). site-config-
+                render.js espera `listo` de header.js y expone `listoConfig`.
+              - css/layout.css — creado. Hero, secciones, grillas, 8 tipos de tarjeta,
+                insignia de área (8 colores), estados, filtros, lightbox.
+              - 10 páginas HTML creadas con contenido real: index, quienes-somos,
+                proyectos, proyecto, galeria, documentos, noticias, haz-parte,
+                contacto, 404. Con su css/pages/*.css donde hizo falta (7 archivos) y
+                su js/pages/*.js donde hay contenido dinámico (7 archivos; quienes-
+                somos, haz-parte y 404 son estáticas).
+              - Verificación real con Playwright: se sirvió el proyecto por HTTP y se
+                interceptaron las peticiones a docs.google.com/spreadsheets con
+                page.route() (CSV de ejemplo por hoja), sin necesitar un SHEET_ID real.
+                31 aserciones sobre las 10 páginas: renderizado de cifras/proyectos/
+                testimonios/aliados en index, filtro por área en proyectos.html, título
+                y galería en proyecto.html?id=, estado de error para un id inexistente,
+                3 fotos + filtro por categoría + apertura/cierre del lightbox (clic y
+                Escape) en galeria.html, resolución de enlaces de documentos, enlace de
+                WhatsApp y mailto: armados en contacto.html, sin errores de consola ni
+                scroll horizontal en ninguna página, estado vacío con mensaje amable, y
+                estado de error con botón de reintentar. Primera corrida: 1 "falla" que
+                resultó ser un error en la aserción de la prueba, no del código (ver
+                PROBLEMAS). Segunda corrida: 31/31 OK.
+              - Revisión visual de las capturas de pantalla: encontró 3 problemas reales
+                que el test automatizado no detectaba porque no evalúa CSS (ver
+                PROBLEMAS). Los 3 se corrigieron y se re-verificó con una tercera
+                corrida: 31/31 OK de nuevo, capturas revisadas otra vez.
+DECISIONES    - /referenia/ se trata como material fuente de solo lectura, no se copia
+                literal al sitio publicado.
+              - Repo git separado y local por ahora; commits solo cuando el usuario los
+                pida explícitamente (no se commitea automáticamente al cerrar cada fase).
+              - Hosting: GitHub Pages, publicando desde la raíz del repo (rama main,
+                "/ (root)"), no desde "/docs" — para no chocar con la carpeta de
+                documentación viva del proyecto.
+              - Tipografía Poppins + Mulish: Poppins replica el contraste de peso
+                Light/Bold del logo existente ("FUNDACIÓN" / "NAKAMA COLOMBIA"), Mulish
+                da legibilidad cálida en cuerpo de texto. Ambas con buen soporte de
+                diacríticos en español y disponibles en Google Fonts sin costo.
+              - Paleta ampliada a 8 colores (autorizado por el cliente) para que cada
+                una de las 8 áreas de impacto tenga su propio color, en vez de repetir
+                morado/azul para Cultural/Recreativa como se había planteado como
+                alternativa en la sesión anterior.
+              - Variantes -texto (verde, rosa, amarillo, lila, teal) definidas con
+                valores que superan 4.5:1 sobre blanco; se dejan como punto de partida,
+                ajustables visualmente sin tocar la arquitectura de tokens.
+              - Logo recreado como SVG+texto inline en vez de <img>: única forma de
+                tener un header funcional sin depender de un archivo vectorial que el
+                cliente todavía no entregó.
+              - `header.js` exporta `listo` (la promesa de iniciarEncabezadoYPie) para
+                que Fase 4/5 pueda esperar a que el footer exista antes de rellenar
+                sus `data-config`.
+              - site-config-data.js devuelve un objeto plano, no un arreglo: es fiel a
+                la forma real de la hoja `config` (clave/valor) en vez de forzarla al
+                mismo molde que las otras 7 hojas.
+              - documentos-data.js NO usa resolverImagenUrl() de utils.js para
+                archivo_url; tiene su propia resolverEnlaceDocumento() porque un PDF no
+                se embebe como imagen vía lh3.googleusercontent.com.
+              - index.html resume "¿Quiénes somos?" y enlaza a quienes-somos.html para
+                el contenido institucional completo, en vez de repetir todo ahí (el
+                mockup de referencia era de una sola página, pero el INPUT pide sitio
+                multipágina con una página dedicada para eso).
+              - Íconos de las 8 áreas y 7 principios: Feather Icons (MIT) inline, no una
+                librería de íconos cargada por CDN — el cliente no entregó iconografía
+                propia y el stack no permite dependencias externas más allá de AOS y
+                Google Fonts.
+              - js/ui/skeleton.js centraliza los 3 estados obligatorios
+                (cargarSeccion) para que ninguna página los reimplemente. fallback.js
+                (Fase 4) NO se conecta automáticamente al estado de error: mostrarle a
+                un visitante real "contenido de ejemplo" sería engañoso; el estado de
+                error honesto (mensaje + reintentar) es lo correcto para producción.
+              - haz-parte.html y contacto.html no tienen formulario que envíe datos
+                (no hay backend en el stack): enlaces directos mailto:/tel:/wa.me desde
+                la hoja `config`, con TODO explícitos sobre lo que falta decidir
+                (medio de donación, proceso de voluntariado, dirección para el mapa).
+              - Todas las imágenes dinámicas (proyecto, testimonio, noticia, galería)
+                llevan background-color de respaldo: si la URL existe pero la imagen no
+                carga (enlace roto), no queda un hueco blanco invisible en el layout.
+PROBLEMAS     - No hay herramienta de conversión de .docx en el entorno (unzip fallaba
+                por el nombre con tilde); se resolvió con un script Python ad-hoc usando
+                zipfile + regex sobre word/document.xml. Sin impacto en el proyecto.
+              - La primera corrida del test jsdom de header.js encontró 2 problemas:
+                (1) el propio script de prueba invocaba iniciarEncabezadoYPie() dos
+                veces (una automática al importar + una manual para poder esperarla),
+                duplicando los listeners del botón hamburguesa y haciendo que el clic
+                pareciera no hacer nada (en realidad alternaba dos veces = sin cambio
+                neto). Se corrigió exportando `listo` en vez de invocar la función de
+                nuevo. (2) El placeholder del NIT en el footer decía "NIT: TODO" en vez
+                de "TODO: NIT", inconsistente con el resto de placeholders. Corregido.
+                Ninguno de los dos era un bug de producción real (el primero era un
+                artefacto del arnés de prueba), pero ambos quedaron mejor por
+                encontrarlos: la exportación de `listo` es útil para Fase 4/5.
+              - El footer tenía un bug real de layout a 768px (grid de 3 columnas para
+                4 bloques dejaba "redes sociales" descolgado); solo se detectó con la
+                captura de pantalla real, no con el test jsdom (que no evalúa CSS/
+                layout) ni con la lectura del código. Corregido y reverificado.
+              Fase 5:
+              - Revisando la captura del footer: la línea legal mostraba "reservados.
+                900123456-1" sin la etiqueta "NIT:" — el data-config reemplaza TODO el
+                texto del elemento con el valor real, así que "TODO: NIT" (con la
+                etiqueta adentro del span) se convertía en solo el valor al cargar
+                datos reales. Corregido: "NIT:" quedó como texto estático fuera del
+                <span data-config="nit">, que ahora solo contiene el valor.
+              - Revisando galeria.html con imágenes de prueba que no cargan (Drive IDs
+                falsos): 2 de las 3 miniaturas se veían invisibles (fondo blanco de la
+                tarjeta sobre fondo blanco de la página, sin ningún indicio del espacio
+                que ocupaban). Causa: .tarjeta-galeria no tenía background-color
+                propio. Corregido agregando var(--color-gris-claro) de fondo, y se
+                extendió el mismo criterio a las demás imágenes dinámicas (proyecto,
+                testimonio, noticia, detalle de proyecto) como medida preventiva.
+              - Primera corrida del test de Playwright: 1 "FAIL" en la cantidad de
+                proyectos destacados esperados — resultó ser un error en la aserción de
+                la prueba (el CSV de ejemplo solo marca 2 como destacados, no 3, como
+                decía el comentario de la aserción); el código estaba bien. Corregido
+                el test, no el código.
+PENDIENTE     Ver sección 9 (PENDIENTES) de docs/CONTEXTO.txt: SHEET_ID, datos reales de
+              la hoja config (se dejan como placeholders a propósito), logo en formato
+              vectorial/transparente, dominio propio sobre GitHub Pages, URLs de redes
+              sociales, contenido inicial real, catálogos cerrados de `estado`/`tipo`,
+              medio de donación real para haz-parte.html, dirección exacta para el mapa
+              de contacto.html, iconografía de marca propia (se usaron íconos genéricos
+              Feather Icons mientras tanto).
+SIGUIENTE     Fase 6 — Pulido: animaciones AOS (respetando prefers-reduced-motion), SEO
+              (Open Graph, JSON-LD tipo NGO, sitemap.xml, robots.txt), checklist de
+              accesibilidad de ESPECIFICACIONES.txt sección F, y rendimiento
+              (width/height explícitos en imágenes, CSS crítico del hero inline).
+--------------------------------------------------
+SESIÓN 1 (continuación) — 2026-09-12
+OBJETIVO      Fase 6 — Pulido. El cliente pidió explícitamente, antes de entrar al
+              checklist estándar, que el sitio se sintiera menos plano y más vivo en
+              colores. Se atendió ese pedido primero y luego el resto del checklist
+              (AOS, SEO, accesibilidad, rendimiento).
+HECHO         Color/vida visual (pedido del cliente):
+              - css/layout.css: fondos con manchas de color (radial-gradient) en .hero
+                y .pagina-hero; acento de color bajo .seccion__titulo y
+                .pagina-hero__titulo; refactor "color por área" a una variable CSS
+                --color-area (una sola definición por [data-area], reutilizada por
+                insignia-area, tarjeta-proyecto y area-impacto, en vez de 3 bloques de
+                8 reglas repetidas); bordes de color en tarjeta-proyecto/area-impacto
+                (por área) y en tarjeta-cifra/tarjeta-testimonio/tarjeta-noticia/
+                fila-documento (rotando 4 colores, no tienen área propia); franja
+                degradada de 5 colores en banner-responsabilidad (ahora compartido
+                entre index.html y quienes-somos.html, antes duplicado).
+              - index.html: mancha de pincel + mariposas decorativas (símbolos SVG
+                reutilizados con <use>, coloreados por CSS) detrás del hero — el
+                recurso gráfico de marca que pedía el INPUT (A.5) y que hasta ahora
+                solo se había usado en el logo del header/footer.
+              - css/pages/index.css: posicionamiento y color de las manchas/mariposas,
+                hover en area-impacto.
+              AOS (animaciones al hacer scroll):
+              - Agregado AOS 2.3.4 por CDN (CSS+JS) en las 10 páginas, más
+                js/ui/animaciones.js (inicializa AOS con duration:500, once:true,
+                offset:60, disable si prefers-reduced-motion) y data-aos en las
+                secciones principales de cada página.
+              - Agregado css/sin-js.css (solo dentro de <noscript>) para neutralizar el
+                CSS de AOS cuando JavaScript está deshabilitado.
+              SEO:
+              - Open Graph completo (og:type/title/description/url/image/locale) +
+                twitter:card en las 10 páginas (og:image apunta a un placeholder TODO,
+                no existe la imagen real todavía).
+              - JSON-LD tipo NGO en index.html (nombre, slogan, descripción, sameAs a
+                redes sociales — todo con TODO donde falta un dato real).
+              - Creados robots.txt (permite todo, bloquea /docs/ y /referenia/, apunta
+                al sitemap) y sitemap.xml (9 páginas indexables; excluye proyecto.html,
+                que depende de ?id=, y 404.html, que ya lleva noindex).
+              Rendimiento:
+              - CSS crítico del hero inline en el <head> de index.html (evita
+                parpadeo antes de que carguen las hojas externas).
+              Accesibilidad (2 hallazgos reales corregidos, ver PROBLEMAS):
+              - js/ui/lightbox.js: agregado `inert` sobre el resto de la página
+                mientras el lightbox está abierto (focus-trap + oculto del árbol de
+                accesibilidad).
+              - js/render/proyectos-render.js: alt descriptivo en las fotos de la
+                galería del proyecto (antes alt="" genérico).
+              Verificación (Playwright, con el sitio servido por HTTP y fetch de Sheets
+              simulado con page.route(), sin SHEET_ID real):
+              - 31 aserciones: AOS carga y anima (al cargar y al hacer scroll),
+                prefers-reduced-motion mantiene el contenido visible, insignia-area usa
+                la variante de texto (no el verde base), regresión de filtros/
+                lightbox/hamburguesa, sin errores de consola ni scroll horizontal en
+                las 10 páginas. Todas OK.
+              - Verificación aparte de accesibilidad del lightbox: header/footer quedan
+                `inert` mientras está abierto, el foco inicial va al botón de cerrar,
+                tras Tab repetido el foco nunca llega a un elemento interactivo real de
+                fondo (alterna entre el botón de cerrar y `<body>`, que no es
+                interactivo), y al cerrar se quita el `inert`. Los 4 breakpoints
+                obligatorios (360/768/1280/1920px) verificados sin scroll horizontal.
+ARCHIVOS      css/layout.css             — manchas de color, acentos, --color-area,
+                                           bordes por color, franja de
+                                           banner-responsabilidad.
+              css/pages/index.css        — manchas/mariposas del hero, hover en
+                                           area-impacto.
+              css/sin-js.css             — creado. Neutraliza AOS sin JavaScript.
+              js/ui/animaciones.js       — creado. Inicializa AOS con manejo defensivo
+                                           si el .js de AOS no carga.
+              js/ui/lightbox.js          — agregado inert/focus-trap.
+              js/render/proyectos-render.js — alt descriptivo en galería del proyecto.
+              Las 10 páginas .html         — agregado: CDN de AOS, data-aos en
+                                           secciones, Open Graph + twitter:card,
+                                           script js/ui/animaciones.js. index.html
+                                           además: JSON-LD NGO, CSS crítico inline,
+                                           mancha/mariposas del hero.
+              robots.txt, sitemap.xml    — creados.
+DECISIONES    - AOS con inicialización propia (no la del snippet por defecto del CDN):
+                se comprobó que si el .js de AOS falla a cargar pero su .css sí, todo
+                el contenido data-aos queda invisible para siempre sin error visible.
+                animaciones.js comprueba window.AOS antes de inicializar y, si no
+                existe, quita data-aos de todo el documento.
+              - "Width/height explícitos" del checklist de rendimiento: se dio por
+                cumplido vía aspect-ratio en CSS, no con atributos HTML con valores
+                inventados (las imágenes de Drive no tienen dimensiones conocidas de
+                antemano).
+              - Refactor de color por área a una sola variable CSS --color-area:
+                elimina la duplicación de 3 bloques de 8 reglas por 1.
+              - insignia-area pasa a usar las variantes -texto de los colores en vez de
+                los colores base, por consistencia con el resto del sistema de color
+                (aunque el texto de la insignia es blanco, no gris, así que no había un
+                problema de contraste ahí en sí).
+PROBLEMAS     - El lightbox no tenía focus-trap (hallazgo de accesibilidad real,
+                corregido con `inert`, ver DECISIONES arriba).
+              - El servidor local (python -m http.server) se detuvo entre una corrida
+                de verificación y la siguiente dentro de esta misma fase, causando un
+                timeout de Playwright esperando el header en documentos.html. No era
+                un bug del sitio: se confirmó reiniciando el servidor y repitiendo la
+                corrida completa (31/31 OK).
+              - Una captura de pantalla de página completa mostraba secciones con
+                data-aos (p.ej. "Nuestras áreas de impacto") completamente en blanco.
+                Se investigó: NO es un bug — Playwright toma la captura sin haber
+                hecho scroll real, y AOS solo anima (agrega la clase que quita
+                opacity:0) cuando el elemento entra al viewport por un scroll de
+                verdad. Se confirmó simulando un scroll real: las 8 tarjetas de área
+                aparecen correctamente con opacity:1. Queda como nota para futuras
+                verificaciones: las capturas de página completa con AOS necesitan un
+                scroll simulado antes de la captura, o revisar por secciones.
+PENDIENTE     Ver sección 9 (PENDIENTES) de docs/CONTEXTO.txt (sin cambios nuevos en
+              esta fase: siguen pendientes SHEET_ID, datos reales de contacto, logo
+              vectorial, dominio, contenido inicial real, medio de donación, dirección
+              para el mapa, iconografía de marca propia).
+SIGUIENTE     Fase 7 — Formularios de contenido: docs/FORMULARIOS.md con un Google Form
+              por hoja (pregunta por pregunta, tipo de campo, opciones exactas,
+              obligatoriedad, texto de ayuda) y la guía paso a paso para crearlo,
+              vincularlo, publicarlo y obtener el SHEET_ID.
+--------------------------------------------------
+SESIÓN 1 (continuación) — 2026-09-12
+OBJETIVO      El cliente revisó la Fase 6 y pidió explícitamente más vida visual antes
+              de seguir a Fase 7: "aún no siento que sea lo suficientemente vivido...
+              colores tipo acuarela... más mariposas diferentes volando y quietas...
+              pon otras cosas, sé más creativo".
+HECHO         - css/layout.css: rediseñado el fondo de .hero y .pagina-hero. Antes eran
+                2-3 radial-gradient superpuestos sin mezclarse (Fase 6). Ahora:
+                `.hero::before`/`.pagina-hero::before` con 5 radial-gradient +
+                `filter: blur(70px)` + `background-blend-mode: multiply` — los colores
+                se funden entre sí como manchas de acuarela reales, no solo un
+                degradado suave. Aplica a las 10 páginas cambiando solo 2 reglas CSS.
+              - Agregada una segunda pose de mariposa ("icono-mariposa-posada": alas
+                plegadas, de perfil) además de la existente ("icono-mariposa-
+                decorativa": alas abiertas). Rediseñada 2 veces: la primera versión
+                (un solo path fino) se veía como una gota abstracta a tamaño pequeño;
+                la versión final usa 2 óvalos + antenas + contorno + tamaño mínimo de
+                ~2.5rem.
+              - Agregada `.mariposa--vuela` (animación de flotado/rotación sutil e
+                infinita, css/layout.css) para las mariposas "volando"; las que no
+                llevan esa clase quedan "posadas"/quietas. Respeta
+                prefers-reduced-motion por la regla global ya existente en reset.css
+                (Fase 1) — no hizo falta código nuevo para eso.
+              - Repartidas 24 mariposas (mezcla de ambas poses, volando y quietas,
+                8 colores de marca) entre las 10 páginas: varias en el hero y en
+                3 secciones intermedias de index.html, 2 en el hero de
+                quienes-somos.html y en su sección de principios y su banner, y 2 en
+                el pagina-hero (o pagina-404) de cada una de las otras 8 páginas.
+              - Agregada `.ola-divisoria` (SVG, curva orgánica en vez de corte recto)
+                entre el hero y la siguiente sección en index.html.
+              - js/core sin cambios; todo el trabajo fue CSS + HTML decorativo
+                (aria-hidden, sin impacto en datos ni lógica).
+              Verificación (Playwright, sitio servido por HTTP, fetch de Sheets
+              simulado):
+              - Confirmado por CSS computado: `.hero::before` tiene blur() real y
+                background-blend-mode incluye multiply.
+              - Contadas ≥9 mariposas en index.html, con mezcla real de "volando"
+                (con la clase) y "quietas" (sin ella).
+              - Confirmado que una mariposa "volando" cambia de posición al pasar el
+                tiempo (la animación corre de verdad) y que con
+                prefers-reduced-motion:reduce NO se mueve (misma posición antes/
+                después).
+              - El título del hero se verificó visible (no tapado por la acuarela).
+              - Regresión: filtros de proyectos.html siguen funcionando.
+              - Las 10 páginas: sin errores de consola, sin scroll horizontal.
+ARCHIVOS      css/layout.css              — fondo de .hero/.pagina-hero rediseñado
+                                            (blur+blend), .mariposa--vuela + keyframes,
+                                            .decoracion (contenedor genérico),
+                                            .ola-divisoria, z-index de seguridad en
+                                            .seccion__cabecera/.grid-tarjetas/
+                                            .banner-responsabilidad__grid/.seccion.
+              css/pages/index.css         — posiciones/colores de las mariposas del
+                                            hero (incluida la reposición de la que
+                                            quedaba tapada), z-index de
+                                            .seccion-quienes-somos.
+              css/pages/quienes-somos.css — z-index de .lista-principios.
+              css/pages/404.css           — z-index de contenido de .pagina-404.
+              Las 10 páginas .html          — símbolo "icono-mariposa-posada" agregado
+                                            (y luego rediseñado) en cada una; mariposas
+                                            repartidas en hero/pagina-hero y (en
+                                            index.html y quienes-somos.html) en
+                                            secciones intermedias; ola-divisoria y
+                                            mancha extra en index.html.
+DECISIONES    - Acuarela con CSS puro (radial-gradient + blur + background-blend-mode)
+                en vez de un filtro SVG feTurbulence: mismo efecto visual, mucho más
+                simple de mantener y sin diferencias de soporte entre navegadores.
+              - Los símbolos de mariposa se duplican en cada página (no hay un partial
+                compartido de defs SVG): <use href="#id"> solo resuelve dentro del
+                mismo documento, misma limitación ya documentada para el logo del
+                header en Fase 3.
+              - proyecto.html NO recibió mariposas: su contenido se inyecta
+                dinámicamente en #detalle-proyecto, y ese contenedor se vacía por
+                completo en cada carga (mostrarCargando → limpiarContenedor). Poner
+                decoración estática ahí adentro se borraría solo; hacerlo bien
+                requeriría sacar la decoración fuera del contenedor dinámico, y no se
+                justificaba el esfuerzo para esta página de detalle.
+PROBLEMAS     - La primera versión de "icono-mariposa-posada" (un solo path delgado)
+                se veía como una gota/coma abstracta a los tamaños usados (~1.9rem),
+                no como una mariposa. Se rediseñó dos veces: primero a 2 óvalos
+                (silueta de alas plegadas más ancha), y como aún se veía ambigua en un
+                recorte de pantalla, se le agregaron antenas y contorno, y se subió el
+                tamaño mínimo a ~2.5rem en todas las páginas.
+              - Una mariposa del hero de index.html (la "posada" teal) quedó
+                geométricamente detrás del párrafo del hero — visible en el DOM y en
+                el árbol de accesibilidad, pero tapada visualmente por el texto.
+                `document.elementFromPoint` NO sirvió para detectarlo porque
+                .hero__decoracion tiene `pointer-events:none` a propósito (para que
+                los clics atraviesen la decoración hacia el contenido real); ese
+                método de verificación respeta pointer-events, no el orden real de
+                pintado. Se detectó recortando una captura de pantalla exacta a las
+                coordenadas del elemento (ahí sí se vio el texto por debajo). Se
+                corrigió moviendo la mariposa a una posición vacía y se reverificó con
+                el mismo método de captura recortada. Queda como nota: para verificar
+                si un elemento decorativo con pointer-events:none está tapado
+                visualmente, hay que comparar píxeles/capturas, no elementFromPoint.
+              - Esa misma mariposa, ya reposicionada, quedó parcialmente tapada por la
+                nueva `.ola-divisoria` (que tiene z-index:1, por encima de la
+                decoración en z-index:0). Se subió su posición (bottom:2% → 11%) para
+                despejarla de la ola.
+PENDIENTE     Ver sección 9 (PENDIENTES) de docs/CONTEXTO.txt (sin cambios nuevos en
+              esta ronda).
+SIGUIENTE     Fase 7 — Formularios de contenido: docs/FORMULARIOS.md con un Google Form
+              por hoja (pregunta por pregunta, tipo de campo, opciones exactas,
+              obligatoriedad, texto de ayuda) y la guía paso a paso para crearlo,
+              vincularlo, publicarlo y obtener el SHEET_ID.
+--------------------------------------------------
+SESIÓN 1 (continuación 2) — 2026-09-12
+OBJETIVO      El cliente dio feedback puntual sobre la ronda anterior: (1) varias
+              mariposas "no se formaron bien" (no se veían como mariposa) — usar solo
+              el diseño que sí funciona; (2) quiere ver VARIAS manchas de acuarela por
+              sección, no una sola mezcla, "sin pasarse".
+HECHO         - Se retiró por completo la pose "posada" (icono-mariposa-posada, la
+                de alas plegadas) de las 10 páginas: se reemplazaron todos sus
+                `<use>` por la pose que sí se lee como mariposa (alas abiertas,
+                icono-mariposa-decorativa) y se borró la definición del symbol ya no
+                usado en cada página (con un script, no a mano, para garantizar que
+                las 9 páginas quedaran exactamente iguales). "Volando" vs "quieta"
+                ahora se distingue solo por la clase .mariposa--vuela (animación sí/
+                no), no por un dibujo distinto — así nunca se repite el problema de
+                una silueta ambigua.
+              - Rediseñada la "acuarela" de .hero/.pagina-hero (css/layout.css): antes
+                5 manchas con blur(70px) tendían a fundirse en una sola mezcla grande;
+                ahora 7 manchas más pequeñas (radios ~20-27% en vez de ~38-45%) con
+                blur(45px) — se ven como VARIAS manchas separadas que se tocan y
+                mezclan en los bordes, no una mancha única.
+              - Extendida la acuarela (versión más sutil: 3 manchas, blur(55px),
+                opacity 0.28) a `.seccion--alt`, que es la clase "cebra" ya usada en
+                varias secciones intermedias de index.html (¿quiénes somos?,
+                proyectos destacados, aliados) y quienes-somos.html (principios) —
+                así la acuarela aparece en varias secciones de la página, no solo en
+                el hero de arriba, sin ponerla en TODAS las secciones (las de fondo
+                blanco —cifras, testimonios— quedan limpias a propósito, para que no
+                sature).
+              - Agregada `.seccion--alt > .contenedor { position:relative; z-index:1 }`
+                (regla genérica, cubre las 5 secciones seccion--alt del sitio sin
+                tocarlas una por una).
+ARCHIVOS      *.html (las 10)          — <use> de mariposa "posada" reemplazados por
+                                        la pose que funciona; symbol sin uso borrado.
+              index.html               — comentario huérfano sobre la "segunda pose"
+                                        eliminado.
+              quienes-somos.html       — comentario del sprite actualizado (ya no
+                                        menciona "dos poses").
+              css/layout.css           — manchas de .hero/.pagina-hero rediseñadas
+                                        (más numerosas, más chicas, menos blur);
+                                        agregada la versión sutil para .seccion--alt
+                                        + su regla de z-index.
+DECISIONES    - Ante mariposas que no se ven bien, la solución fue REDUCIR a un solo
+                diseño confiable en vez de seguir puliendo una segunda pose: menos
+                variedad de dibujo, pero cero ambigüedad. La variedad "volando/
+                quieta" se sigue logrando con animación, no con la silueta.
+              - La acuarela de secciones intermedias es deliberadamente más sutil
+                (opacity 0.28 vs 0.46-0.55 del hero) y no está en todas las
+                secciones: el cliente pidió "varias, sin pasarse", así que se reservó
+                para las secciones que ya eran "cebra" (seccion--alt) en vez de
+                agregarla también a las de fondo blanco.
+PROBLEMAS     Ninguno nuevo; verificado con Playwright (28 aserciones: cero referencias
+              a la mariposa retirada en las 10 páginas, mezcla de volando/quieta
+              intacta, el hero tiene ≥6 manchas radiales distintas, seccion--alt tiene
+              sus propias manchas, títulos siguen legibles, sin errores de consola ni
+              scroll horizontal, regresión de filtros). Todas OK.
+PENDIENTE     Ver sección 9 (PENDIENTES) de docs/CONTEXTO.txt (sin cambios nuevos).
+SIGUIENTE     Fase 7 — Formularios de contenido: docs/FORMULARIOS.md con un Google Form
+              por hoja y la guía paso a paso para crearlo, vincularlo, publicarlo y
+              obtener el SHEET_ID.
+--------------------------------------------------

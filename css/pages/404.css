@@ -1,0 +1,28 @@
+/* Estilos específicos de 404.html. Compartidos: css/layout.css. */
+
+.pagina-404 {
+  text-align: center;
+  padding-block: var(--space-3xl);
+}
+
+.pagina-404 > *:not(.decoracion) {
+  position: relative;
+  z-index: 1;
+}
+
+.pagina-404__codigo {
+  font-family: var(--font-titulos);
+  font-size: clamp(4rem, 6vw + 2rem, 8rem);
+  font-weight: var(--fw-bold);
+  color: var(--color-gris-suave);
+  line-height: 1;
+  margin-bottom: var(--space-md);
+}
+
+.pagina-404 h1 {
+  margin-bottom: var(--space-sm);
+}
+
+.pagina-404 .boton {
+  margin-top: var(--space-lg);
+}

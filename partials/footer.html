@@ -1,0 +1,118 @@
+<footer class="pie" data-footer>
+  <div class="pie__superior contenedor">
+
+    <div class="pie__marca">
+      <a class="pie__logo" href="index.html" aria-label="Fundación Nakama Colombia — inicio">
+        <svg class="pie__mariposas" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+          <!-- Símbolo propio (no reutiliza el de header.html): cada partial se
+               inyecta por separado y no debe depender del otro para verse bien. -->
+          <symbol id="icono-mariposa-pie" viewBox="0 0 24 24">
+            <path d="M12 12c-1.5-4-6-7-9-5-2 1.3-1.8 5 1 6.5 2.7 1.5 6 .5 8-1.5z" />
+            <path d="M12 12c1.5-4 6-7 9-5 2 1.3 1.8 5-1 6.5-2.7 1.5-6 .5-8-1.5z" />
+            <path d="M12 12c-1.2 3.3-5 6-7.5 4.7C2.8 15.8 3 12.7 5.3 11.6c2.3-1 5.2 0 6.7.4z" />
+            <path d="M12 12c1.2 3.3 5 6 7.5 4.7 1.7-.9 1.5-4-.8-5.1-2.3-1-5.2 0-6.7.4z" />
+            <line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </symbol>
+          <use href="#icono-mariposa-pie" x="4" y="0" width="13" height="13" class="pie__mariposa pie__mariposa--rosa" />
+          <use href="#icono-mariposa-pie" x="0" y="12" width="18" height="18" class="pie__mariposa pie__mariposa--verde" />
+          <use href="#icono-mariposa-pie" x="16" y="6" width="10" height="10" class="pie__mariposa pie__mariposa--morado" />
+          <use href="#icono-mariposa-pie" x="2" y="28" width="12" height="12" class="pie__mariposa pie__mariposa--azul" />
+          <use href="#icono-mariposa-pie" x="16" y="26" width="10" height="10" class="pie__mariposa pie__mariposa--amarillo" />
+          <use href="#icono-mariposa-pie" x="26" y="20" width="11" height="11" class="pie__mariposa pie__mariposa--rojo" />
+        </svg>
+        <span class="pie__logo-texto">
+          <span class="pie__logo-linea pie__logo-linea--light">FUNDACIÓN</span>
+          <span class="pie__logo-linea pie__logo-linea--bold">NAKAMA COLOMBIA</span>
+        </span>
+      </a>
+      <p class="pie__tagline">Más oportunidades para más sonrisas</p>
+    </div>
+
+    <nav class="pie__nav" aria-label="Enlaces del sitio">
+      <h2 class="pie__titulo">Navegación</h2>
+      <ul class="pie__lista">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="quienes-somos.html">Quiénes somos</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="documentos.html">Documentos</a></li>
+        <li><a href="noticias.html">Noticias</a></li>
+        <li><a href="haz-parte.html">Haz parte</a></li>
+      </ul>
+    </nav>
+
+    <div class="pie__contacto">
+      <h2 class="pie__titulo">Contacto</h2>
+      <!--
+        Los valores de abajo (data-config="...") los llena en tiempo de carga
+        js/render/site-config-render.js (Fase 4/5) con los datos reales de la
+        hoja `config`. Mientras esa hoja no exista, se muestra el texto TODO
+        que ya está escrito aquí como respaldo visible.
+      -->
+      <ul class="pie__lista">
+        <li>
+          <a href="mailto:" data-config-href="email">
+            <span data-config="email">TODO: correo@nakamacolombia.org</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:" data-config-href="telefono">
+            <span data-config="telefono">TODO: teléfono</span>
+          </a>
+        </li>
+        <li>
+          <span data-config="direccion">TODO: dirección, ciudad</span>
+        </li>
+        <li>
+          <span data-config="horario_atencion">TODO: horario de atención</span>
+        </li>
+      </ul>
+      <a class="boton boton--secundario pie__cta" href="contacto.html">Contáctanos</a>
+    </div>
+
+    <div class="pie__redes">
+      <h2 class="pie__titulo solo-lectores">Redes sociales</h2>
+      <svg class="solo-lectores" aria-hidden="true">
+        <defs>
+          <symbol id="icono-facebook" viewBox="0 0 24 24">
+            <path d="M13.5 21v-7.2h2.4l.36-2.8h-2.76V9.1c0-.8.22-1.35 1.38-1.35h1.47V5.23A19.7 19.7 0 0 0 14.6 5c-2.15 0-3.62 1.31-3.62 3.72v2.28H8.6v2.8h2.38V21z" fill="currentColor" />
+          </symbol>
+          <symbol id="icono-instagram" viewBox="0 0 24 24">
+            <rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="16.6" cy="7.4" r="1" fill="currentColor" />
+          </symbol>
+          <symbol id="icono-youtube" viewBox="0 0 24 24">
+            <rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" />
+          </symbol>
+        </defs>
+      </svg>
+      <ul class="pie__lista-redes">
+        <li>
+          <a class="pie__red" href="#" data-config-href="facebook" aria-label="Facebook de Fundación Nakama Colombia" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false"><use href="#icono-facebook" /></svg>
+          </a>
+        </li>
+        <li>
+          <a class="pie__red" href="#" data-config-href="instagram" aria-label="Instagram de Fundación Nakama Colombia" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false"><use href="#icono-instagram" /></svg>
+          </a>
+        </li>
+        <li>
+          <a class="pie__red" href="#" data-config-href="youtube" aria-label="YouTube de Fundación Nakama Colombia" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" focusable="false"><use href="#icono-youtube" /></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="pie__inferior">
+    <p class="pie__legal contenedor">
+      &copy; <span data-anio-actual>2026</span> Fundación Nakama Colombia. Todos los
+      derechos reservados. NIT: <span data-config="nit">TODO</span>
+    </p>
+  </div>
+</footer>
