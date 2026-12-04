@@ -1,9 +1,0 @@
-/* Solo se carga dentro de un <noscript> (ver cada página): si el
-   navegador tiene JavaScript deshabilitado, js/ui/animaciones.js nunca se
-   ejecuta y no puede quitar los atributos data-aos, así que el CSS de AOS
-   dejaría ese contenido en opacity:0 para siempre. Esta hoja neutraliza
-   esa regla directamente por CSS, sin depender de JS. */
-[data-aos] {
-  opacity: 1 !important;
-  transform: none !important;
-}

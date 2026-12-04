@@ -60,6 +60,7 @@ function animarTitulo({ animate, stagger }) {
     duration: 1300,
     delay: stagger(140, { start: 150 }),
     ease: 'outExpo',
+    onComplete: () => titulo.classList.add('is-revelado'),
   });
 }
 
@@ -90,13 +91,14 @@ function revelarAlHacerScroll({ animate, stagger }) {
   document.querySelectorAll('[data-revelar], [data-grupo-revelar]').forEach((el) => observador.observe(el));
 }
 
-/** Mariposas que vagan sin rumbo fijo, como en vuelo real. */
+/** Mariposas que revolotean alrededor de su sitio, sin alejarse (así no
+ *  invaden el texto ni la planta). */
 function animarVuelos({ animate }) {
   document.querySelectorAll('[data-vuelo]').forEach((mariposa) => {
     const volar = () =>
       animate(mariposa, {
-        translateX: azar(-140, 140),
-        translateY: azar(-90, 90),
+        translateX: azar(-45, 45),
+        translateY: azar(-30, 30),
         rotate: azar(-28, 28),
         duration: azar(2600, 4600),
         ease: 'inOutSine',

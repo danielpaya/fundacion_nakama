@@ -8,49 +8,55 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------
-   Botón genérico (usado en header, footer y, más adelante, en páginas)
+   Botón genérico: píldora con rótulo en monoespaciada mayúscula.
    -------------------------------------------------------------------- */
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2xs);
-  padding: var(--space-2xs) var(--space-md);
+  padding: 0.85rem 1.5rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  font-family: var(--font-cuerpo);
-  font-weight: var(--fw-semibold);
+  font-family: var(--font-anotacion);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
   transition: background-color var(--transition-fast), color var(--transition-fast),
-    box-shadow var(--transition-fast), transform var(--transition-fast);
+    border-color var(--transition-fast);
 }
 
 .boton:hover {
   text-decoration: none;
-  transform: translateY(-1px);
 }
 
 .boton--primario {
-  background: linear-gradient(135deg, var(--color-verde) 0%, var(--color-verde-texto) 100%);
-  color: var(--color-texto-claro);
-  box-shadow: var(--shadow-sm);
+  background-color: var(--color-tinta);
+  border-color: var(--color-tinta);
+  color: var(--color-papel);
 }
 
 .boton--primario:hover {
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-verde-texto);
+  border-color: var(--color-verde-texto);
 }
 
 .boton--secundario {
   background-color: transparent;
-  color: var(--color-azul);
-  border: 1.5px solid var(--color-azul);
+  border-color: var(--color-tinta);
+  color: var(--color-tinta);
 }
 
 .boton--secundario:hover {
-  background-color: var(--color-azul);
-  color: var(--color-texto-claro);
+  background-color: var(--color-tinta);
+  color: var(--color-papel);
 }
+
+.boton__flecha { transition: transform var(--transition-base); }
+.boton:hover .boton__flecha { transform: translateX(4px); }
 
 /* ==========================================================================
    CABECERA (header.html)
@@ -59,8 +65,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background-color: var(--color-fondo);
-  box-shadow: var(--shadow-sm);
+  background-color: color-mix(in srgb, var(--color-papel) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-linea);
 }
 
 .cabecera__barra {
@@ -95,15 +102,16 @@
   display: flex;
   flex-direction: column;
   line-height: 1.1;
-  font-family: var(--font-titulos);
+  font-family: var(--font-logo);
 }
 
 .cabecera__logo-linea {
-  color: var(--color-texto-oscuro);
+  color: var(--color-tinta);
   letter-spacing: 0.04em;
 }
 
 .cabecera__logo-linea--light {
+  color: var(--color-tinta-suave);
   font-weight: var(--fw-light);
   font-size: var(--fs-sm);
 }
@@ -154,8 +162,8 @@
   flex-direction: column;
   gap: var(--space-sm);
   padding: var(--space-md) var(--container-padding);
-  background-color: var(--color-fondo);
-  box-shadow: var(--shadow-md);
+  background-color: var(--color-papel);
+  border-bottom: 1px solid var(--color-linea);
   max-height: 0;
   overflow: hidden;
   opacity: 0;
@@ -177,8 +185,11 @@
 .cabecera__enlace {
   display: block;
   padding: var(--space-3xs) 0;
-  color: var(--color-texto-oscuro);
-  font-weight: var(--fw-medium);
+  font-family: var(--font-anotacion);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-tinta);
 }
 
 .cabecera__enlace:hover,
@@ -187,8 +198,11 @@
   text-decoration: none;
 }
 
+/* Página actual: subrayado fino de tinta, como un rótulo marcado a mano */
 .cabecera__enlace.is-activo {
-  font-weight: var(--fw-bold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
 }
 
 .cabecera__cta {
@@ -196,7 +210,7 @@
 }
 
 .cabecera__cta.is-activo {
-  box-shadow: 0 0 0 2px var(--color-fondo), 0 0 0 4px var(--color-verde);
+  box-shadow: 0 0 0 2px var(--color-papel), 0 0 0 3px var(--color-tinta);
 }
 
 /* A partir de tablet grande (1024px): nav horizontal siempre visible */
@@ -212,7 +226,7 @@
     gap: var(--space-lg);
     padding: 0;
     background: none;
-    box-shadow: none;
+    border-bottom: 0;
     max-height: none;
     opacity: 1;
     overflow: visible;
@@ -228,13 +242,18 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* la mono en mayúsculas es más ancha: a 1024px el menú no cabía */
+  .cabecera__enlace { font-size: 0.68rem; letter-spacing: 0.01em; white-space: nowrap; }
+}
+
 /* ==========================================================================
    PIE DE PÁGINA (footer.html)
    ========================================================================== */
 .pie {
-  background-color: var(--color-fondo-oscuro);
-  color: var(--color-texto-claro-alt);
-  margin-top: var(--space-3xl);
+  background-color: var(--color-tinta);
+  color: var(--color-papel);
+  border-top: 6px double var(--color-papel-oscuro);
 }
 
 .pie__superior {
@@ -273,11 +292,11 @@
   display: flex;
   flex-direction: column;
   line-height: 1.1;
-  font-family: var(--font-titulos);
+  font-family: var(--font-logo);
 }
 
 .pie__logo-linea {
-  color: var(--color-texto-claro);
+  color: var(--color-papel);
   letter-spacing: 0.04em;
 }
 
@@ -294,15 +313,19 @@
 .pie__tagline {
   font-family: var(--font-titulos);
   font-style: italic;
-  color: var(--color-verde);
-  font-size: var(--fs-md);
+  color: var(--color-papel);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
   max-width: 20ch;
 }
 
 .pie__titulo {
-  color: var(--color-texto-claro);
-  font-size: var(--fs-base);
-  font-weight: var(--fw-semibold);
+  font-family: var(--font-anotacion);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-papel-oscuro);
   margin-bottom: var(--space-sm);
 }
 
@@ -312,13 +335,24 @@
   gap: var(--space-2xs);
 }
 
-.pie__lista a {
-  color: var(--color-texto-claro-alt);
+.pie__lista a,
+.pie__lista span {
+  color: var(--color-papel);
 }
 
 .pie__lista a:hover {
-  color: var(--color-texto-claro);
+  color: var(--color-amarillo);
   text-decoration: underline;
+}
+
+.pie .boton--secundario {
+  border-color: var(--color-papel);
+  color: var(--color-papel);
+}
+
+.pie .boton--secundario:hover {
+  background-color: var(--color-papel);
+  color: var(--color-tinta);
 }
 
 .pie__cta {
@@ -343,14 +377,14 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-circle);
-  background-color: rgba(255, 255, 255, 0.08);
-  color: var(--color-texto-claro);
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  border: 1px solid var(--color-linea-clara);
+  color: var(--color-papel);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 .pie__red:hover {
-  background-color: var(--color-verde);
-  transform: translateY(-2px);
+  background-color: var(--color-amarillo);
+  color: var(--color-tinta);
 }
 
 .pie__red svg {
@@ -359,13 +393,15 @@
 }
 
 .pie__inferior {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--color-linea-clara);
   padding-block: var(--space-sm);
 }
 
 .pie__legal {
+  font-family: var(--font-anotacion);
   font-size: var(--fs-xs);
-  color: var(--color-texto-claro-alt);
+  letter-spacing: 0.04em;
+  color: var(--color-papel-oscuro);
 }
 
 @media (min-width: 768px) {

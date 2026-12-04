@@ -1,28 +1,11 @@
 /* ==========================================================================
-   TEMA "EXPEDICIÓN NAKAMA" — propuesta de dirección de arte
-   Cuaderno de naturalista contemporáneo: papel de lámina, tinta, filetes
-   finos, anotaciones en monoespaciada y los 8 colores de marca como bloques
-   planos. Se activa con <body class="tema-expedicion">, así convive con el
-   resto del sitio mientras la propuesta se aprueba.
-   Ver referenia/inspiracion/DIRECCION-ARTE.md.
+   EXPEDICIÓN NAKAMA — piezas de lámina botánica
+   Las piezas gráficas del cuaderno de campo que usan todas las páginas:
+   rótulos en mono, marco de lámina, encabezados numerados, pies de figura,
+   barra de escala, mariposas y el revelado al hacer scroll. Papel, tinta y
+   tipografías viven en tokens.css / base.css; el resto de componentes en
+   components.css y layout.css. Ver referenia/inspiracion/DIRECCION-ARTE.md.
    ========================================================================== */
-
-.tema-expedicion {
-  background-color: var(--color-papel);
-  color: var(--color-tinta-suave);
-  /* grano de papel muy sutil (ruido SVG inline, sin archivos externos) */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .17 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.tema-expedicion h1,
-.tema-expedicion h2,
-.tema-expedicion h3 {
-  font-family: var(--font-display);
-  color: var(--color-tinta);
-  font-weight: 400;
-  font-variation-settings: 'opsz' 144, 'SOFT' 50;
-  letter-spacing: -0.015em;
-}
 
 /* --------------------------------------------------------------------
    Piezas comunes
@@ -39,11 +22,17 @@
 
 /* Fila de metadatos de lámina: "EXPEDICIÓN NAKAMA · LÁMINA I · COLOMBIA" */
 .lamina-meta {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   gap: var(--space-sm);
   padding-block: var(--space-xs);
   border-bottom: 1px solid var(--color-linea);
+}
+
+@media (max-width: 479px) {
+  .lamina-meta span:last-child { display: none; }
 }
 
 /* Marco doble de lámina con esquinas ornamentales */
@@ -94,10 +83,6 @@
   line-height: 1.02;
   margin: 0;
 }
-.titular__titulo em {
-  font-style: italic;
-  color: var(--color-verde-texto);
-}
 
 /* Pie de figura */
 .figura__pie {
@@ -107,7 +92,7 @@
   line-height: var(--lh-snug);
   color: var(--color-tinta-suave);
 }
-.figura__pie i { font-family: var(--font-display); font-size: 1.15em; letter-spacing: 0; }
+.figura__pie i { font-family: var(--font-titulos); font-size: 1.15em; letter-spacing: 0; }
 
 /* Barra de escala (detalle de lámina científica) */
 .escala {
@@ -139,104 +124,15 @@
   to { scale: 0.3 1; }
 }
 
-/* --------------------------------------------------------------------
-   Botones
-   -------------------------------------------------------------------- */
-.tema-expedicion .boton {
-  border-radius: var(--radius-pill);
-  font-family: var(--font-anotacion);
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 0.85rem 1.5rem;
-  gap: var(--space-2xs);
+/* Contenedor de una mariposa que vaga por la sección (js/ui/expedicion.js).
+   Vuela en un radio corto alrededor de su sitio y SIEMPRE por debajo del
+   texto (los bloques de texto llevan z-index: 2): nunca tapa una palabra. */
+.vuelo {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
 }
-.tema-expedicion .boton--primario {
-  background: var(--color-tinta);
-  border-color: var(--color-tinta);
-  color: var(--color-papel);
-}
-.tema-expedicion .boton--primario:hover {
-  background: var(--color-verde-texto);
-  border-color: var(--color-verde-texto);
-}
-.tema-expedicion .boton--secundario {
-  background: transparent;
-  border: 1px solid var(--color-tinta);
-  color: var(--color-tinta);
-}
-.tema-expedicion .boton--secundario:hover {
-  background: var(--color-tinta);
-  color: var(--color-papel);
-}
-.boton__flecha { transition: transform var(--transition-base); }
-.boton:hover .boton__flecha { transform: translateX(4px); }
-
-/* --------------------------------------------------------------------
-   Cabecera
-   -------------------------------------------------------------------- */
-.tema-expedicion .cabecera {
-  background: color-mix(in srgb, var(--color-papel) 92%, transparent);
-  backdrop-filter: blur(6px);
-  box-shadow: none;
-  border-bottom: 1px solid var(--color-linea);
-}
-.tema-expedicion .cabecera__enlace {
-  font-family: var(--font-anotacion);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-tinta);
-}
-@media (min-width: 1024px) and (max-width: 1279px) {
-  /* la mono en mayúsculas es más ancha: a 1024px el menú no cabía */
-  .tema-expedicion .cabecera__enlace { font-size: 0.68rem; letter-spacing: 0.01em; white-space: nowrap; }
-}
-.tema-expedicion .cabecera__enlace.is-activo,
-.tema-expedicion .cabecera__enlace:hover {
-  color: var(--color-verde-texto);
-}
-.tema-expedicion .cabecera__nav { background: var(--color-papel); }
-@media (min-width: 1024px) {
-  .tema-expedicion .cabecera__nav { background: transparent; }
-}
-.tema-expedicion .cabecera__logo-linea--light { color: var(--color-tinta-suave); }
-.tema-expedicion .cabecera__logo-linea--bold { color: var(--color-tinta); }
-
-/* --------------------------------------------------------------------
-   Pie
-   -------------------------------------------------------------------- */
-.tema-expedicion .pie {
-  background: var(--color-tinta);
-  color: var(--color-papel);
-  border-top: 6px double var(--color-papel-oscuro);
-}
-.tema-expedicion .pie__titulo {
-  font-family: var(--font-anotacion);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-papel-oscuro);
-}
-.tema-expedicion .pie__tagline {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-lg);
-  color: var(--color-papel);
-}
-.tema-expedicion .pie__lista a,
-.tema-expedicion .pie__lista span { color: var(--color-papel); }
-.tema-expedicion .pie__lista a:hover { color: var(--color-amarillo); }
-.tema-expedicion .pie__logo-linea { color: var(--color-papel); }
-.tema-expedicion .pie .boton--secundario {
-  border-color: var(--color-papel);
-  color: var(--color-papel);
-}
-.tema-expedicion .pie .boton--secundario:hover {
-  background: var(--color-papel);
-  color: var(--color-tinta);
-}
+.vuelo .mariposa { width: 100%; }
 
 /* --------------------------------------------------------------------
    Revelado al hacer scroll. Solo se oculta algo cuando el JS de animación
@@ -252,4 +148,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mariposa--aletea, .mariposa--simetrica { animation: none !important; }
+  .lamina-area:hover, .tarjeta-proyecto:hover { transform: none !important; }
 }

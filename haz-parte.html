@@ -16,14 +16,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-<noscript><link rel="stylesheet" href="css/sin-js.css" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;500;600;700&family=Poppins:wght@300;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/expedicion.css" />
 <link rel="stylesheet" href="css/pages/haz-parte.css" />
 </head>
 <body>
@@ -32,33 +31,37 @@
 <div data-partial="header"></div>
 
 <main id="contenido">
-  <svg class="solo-lectores" aria-hidden="true">
-    <defs>
-      <symbol id="icono-mariposa-decorativa" viewBox="0 0 24 24">
-        <path d="M12 12c-1.5-4-6-7-9-5-2 1.3-1.8 5 1 6.5 2.7 1.5 6 .5 8-1.5z" />
-        <path d="M12 12c1.5-4 6-7 9-5 2 1.3 1.8 5-1 6.5-2.7 1.5-6 .5-8-1.5z" />
-        <path d="M12 12c-1.2 3.3-5 6-7.5 4.7C2.8 15.8 3 12.7 5.3 11.6c2.3-1 5.2 0 6.7.4z" />
-        <path d="M12 12c1.2 3.3 5 6 7.5 4.7 1.7-.9 1.5-4-.8-5.1-2.3-1-5.2 0-6.7.4z" />
-        <line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-      </symbol>
-    </defs>
-  </svg>
 
-  <header class="pagina-hero">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa mariposa--vuela" style="top:10%; left:9%; width:2.2rem; height:2.2rem; color:var(--color-amarillo-texto); fill:var(--color-amarillo-texto); --duracion-vuelo:5.9s; --rotacion-base:-5deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa" style="top:18%; right:8%; width:2.5rem; height:2.5rem; color:var(--color-verde); fill:var(--color-verde);"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="contenedor" data-aos="fade-up">
-      <p class="seccion__etiqueta">Haz parte</p>
-      <h1 class="pagina-hero__titulo">Más oportunidades para más sonrisas, con tu ayuda</h1>
-      <p class="pagina-hero__subtitulo">Hay distintas formas de sumarte a nuestro trabajo con las comunidades.</p>
+  <header class="pagina-hero contenedor">
+    <div class="pagina-hero__lamina lamina-marco">
+      <div class="lamina-meta anotacion" aria-hidden="true">
+        <span>Expedición Nakama</span>
+        <span>Haz parte</span>
+        <span>Colombia</span>
+      </div>
+      <div class="pagina-hero__grid">
+        <div class="pagina-hero__texto">
+          <p class="titular__numero" data-revelar>Cuaderno de campo · Haz parte</p>
+          <h1 class="pagina-hero__titulo" data-revelar>Más oportunidades para más sonrisas, <em>con tu ayuda</em></h1>
+          <p class="pagina-hero__subtitulo" data-revelar>Hay distintas formas de sumarte a nuestro trabajo con las comunidades.</p>
+        </div>
+        <figure class="pagina-hero__figura pagina-hero__figura--recorte" data-revelar>
+          <div class="bloque-color" style="--bloque: var(--color-amarillo)" aria-hidden="true"></div>
+          <img src="assets/img/laminas/mutis-vaccinium.webp" width="415" height="550" alt="Lámina botánica de un Vaccinium andino con flores rosadas y frutos oscuros." />
+          <figcaption class="figura__pie">Fig. — <i>Vaccinium</i>. Real Expedición Botánica del Nuevo Reino de Granada (1783–1816).</figcaption>
+        </figure>
+      </div>
+      <div class="vuelo" aria-hidden="true" data-vuelo>
+        <img class="mariposa mariposa--aletea" src="assets/img/mariposas/cramer-papilio-b.webp" width="366" height="341" alt="" style="--aleteo: .3s;" />
+      </div>
     </div>
   </header>
 
   <section class="seccion contenedor">
-    <div class="tarjetas-vinculo">
-      <article class="tarjeta-vinculo" data-aos="fade-up">
+    <div class="tarjetas-vinculo" data-grupo-revelar>
+      <article class="tarjeta-vinculo">
+        <span class="tarjeta-vinculo__numero">Forma 01</span>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/lamina-amarilla.webp" width="291" height="192" alt="" loading="lazy" style="--giro: -8deg" />
         <h2>Dona</h2>
         <p>
           Tu aporte se convierte directamente en acciones para las comunidades
@@ -68,7 +71,9 @@
              bancaria, pasarela de pagos, PSE, etc.) para reemplazar este botón. -->
         <a class="boton boton--primario" href="contacto.html">Quiero donar</a>
       </article>
-      <article class="tarjeta-vinculo" data-aos="fade-up" data-aos-delay="100">
+      <article class="tarjeta-vinculo tarjeta-vinculo--rosa">
+        <span class="tarjeta-vinculo__numero">Forma 02</span>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/cramer-papilio-a.webp" width="730" height="462" alt="" loading="lazy" style="--giro: 6deg" />
         <h2>Sé voluntario</h2>
         <p>
           Súmate con tu tiempo y tus habilidades a las actividades de la Fundación en
@@ -78,7 +83,9 @@
              ahora se canaliza por el formulario de contacto. -->
         <a class="boton boton--primario" href="contacto.html">Quiero ser voluntario</a>
       </article>
-      <article class="tarjeta-vinculo" data-aos="fade-up" data-aos-delay="200">
+      <article class="tarjeta-vinculo tarjeta-vinculo--azul">
+        <span class="tarjeta-vinculo__numero">Forma 03</span>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/lamina-negra-gris.webp" width="329" height="221" alt="" loading="lazy" style="--giro: -4deg" />
         <h2>Sé aliado</h2>
         <p>
           Si representas una empresa u organización interesada en unir esfuerzos con
@@ -89,10 +96,13 @@
     </div>
   </section>
 
-  <section class="seccion seccion--alt">
-    <div class="contenedor" style="text-align: center;" data-aos="fade-up">
-      <h2>¿Tienes preguntas antes de sumarte?</h2>
-      <p class="seccion__descripcion" style="margin-inline: auto; margin-bottom: var(--space-lg);">
+  <section class="seccion seccion--alt cierre" aria-labelledby="titulo-preguntas">
+    <div class="contenedor" data-revelar>
+      <header class="titular">
+        <p class="titular__numero">Antes de sumarte</p>
+        <h2 class="titular__titulo" id="titulo-preguntas">¿Tienes <em>preguntas</em>?</h2>
+      </header>
+      <p class="seccion__descripcion">
         Escríbenos y con gusto te contamos cómo participar.
       </p>
       <a class="boton boton--secundario" href="contacto.html">Contáctanos</a>
@@ -102,9 +112,8 @@
 
 <div data-partial="footer"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script type="module" src="js/ui/header.js"></script>
-<script type="module" src="js/ui/animaciones.js"></script>
 <script type="module" src="js/render/site-config-render.js"></script>
+<script type="module" src="js/ui/expedicion.js"></script>
 </body>
 </html>

@@ -16,14 +16,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-<noscript><link rel="stylesheet" href="css/sin-js.css" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;500;600;700&family=Poppins:wght@300;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/expedicion.css" />
 <link rel="stylesheet" href="css/pages/quienes-somos.css" />
 </head>
 <body>
@@ -63,36 +62,40 @@
         <circle cx="12" cy="12" r="10" />
         <polyline points="16 9 10.5 15 8 12.5" />
       </symbol>
-      <!-- Recurso gráfico de marca (ver ESPECIFICACIONES.txt A.5): mariposa decorativa. -->
-      <symbol id="icono-mariposa-decorativa" viewBox="0 0 24 24">
-        <path d="M12 12c-1.5-4-6-7-9-5-2 1.3-1.8 5 1 6.5 2.7 1.5 6 .5 8-1.5z" />
-        <path d="M12 12c1.5-4 6-7 9-5 2 1.3 1.8 5-1 6.5-2.7 1.5-6 .5-8-1.5z" />
-        <path d="M12 12c-1.2 3.3-5 6-7.5 4.7C2.8 15.8 3 12.7 5.3 11.6c2.3-1 5.2 0 6.7.4z" />
-        <path d="M12 12c1.2 3.3 5 6 7.5 4.7 1.7-.9 1.5-4-.8-5.1-2.3-1-5.2 0-6.7.4z" />
-        <line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-      </symbol>
     </defs>
   </svg>
 
-  <header class="pagina-hero">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa mariposa--vuela" style="top:10%; left:8%; width:2.25rem; height:2.25rem; color:var(--color-morado); fill:var(--color-morado); --duracion-vuelo:6.4s; --rotacion-base:-5deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa" style="top:14%; right:10%; width:2.5rem; height:2.5rem; color:var(--color-rosa); fill:var(--color-rosa);"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="contenedor" data-aos="fade-up">
-      <p class="seccion__etiqueta">Quiénes somos</p>
-      <h1 class="pagina-hero__titulo">Fundación Nakama Colombia</h1>
-      <p class="pagina-hero__subtitulo">
-        Promovemos acciones orientadas a intervenir e impactar de manera positiva a
-        comunidades vulnerables, basados en el respeto y la tolerancia, con el ser
-        humano como centro de la Fundación.
-      </p>
+  <header class="pagina-hero contenedor">
+    <div class="pagina-hero__lamina lamina-marco">
+      <div class="lamina-meta anotacion" aria-hidden="true">
+        <span>Expedición Nakama</span>
+        <span>Quiénes somos</span>
+        <span>Colombia</span>
+      </div>
+      <div class="pagina-hero__grid">
+        <div class="pagina-hero__texto">
+          <p class="titular__numero" data-revelar>Cuaderno de campo · Quiénes somos</p>
+          <h1 class="pagina-hero__titulo" data-revelar>Fundación <em>Nakama</em> Colombia</h1>
+          <p class="pagina-hero__subtitulo" data-revelar>Promovemos acciones orientadas a intervenir e impactar de manera positiva a
+          comunidades vulnerables, basados en el respeto y la tolerancia, con el ser
+          humano como centro de la Fundación.</p>
+        </div>
+        <figure class="pagina-hero__figura pagina-hero__figura--montada" data-revelar>
+          <div class="bloque-color" style="--bloque: var(--color-verde)" aria-hidden="true"></div>
+          <img src="assets/img/laminas/mutis-cespedesia-lamina.webp" width="450" height="646" alt="Lámina botánica de una Cespedesia con un racimo de flores amarillas." />
+          <figcaption class="figura__pie">Fig. — <i>Cespedesia</i>. Real Expedición Botánica del Nuevo Reino de Granada (1783–1816).</figcaption>
+        </figure>
+      </div>
+      <div class="vuelo" aria-hidden="true" data-vuelo>
+        <img class="mariposa mariposa--aletea" src="assets/img/mariposas/lamina-naranja.webp" width="240" height="116" alt="" style="--aleteo: .3s;" />
+      </div>
     </div>
   </header>
 
   <section class="seccion contenedor">
-    <div class="tarjetas-institucionales">
-      <article class="tarjeta-institucional" data-aos="fade-up">
+    <div class="tarjetas-institucionales" data-grupo-revelar>
+      <article class="tarjeta-institucional">
+        <span class="tarjeta-institucional__numero">Ficha 01</span>
         <h2>Misión</h2>
         <p>
           Somos una organización que trabaja en la promoción de acciones orientadas a
@@ -102,7 +105,8 @@
           centro de la Fundación.
         </p>
       </article>
-      <article class="tarjeta-institucional tarjeta-institucional--morado" data-aos="fade-up" data-aos-delay="100">
+      <article class="tarjeta-institucional tarjeta-institucional--morado">
+        <span class="tarjeta-institucional__numero">Ficha 02</span>
         <h2>Visión</h2>
         <p>
           En el 2027 seremos una organización de referencia en la implementación de
@@ -110,7 +114,8 @@
           la efectividad, honestidad, transparencia y calidez humana.
         </p>
       </article>
-      <article class="tarjeta-institucional tarjeta-institucional--azul" data-aos="fade-up" data-aos-delay="200">
+      <article class="tarjeta-institucional tarjeta-institucional--azul">
+        <span class="tarjeta-institucional__numero">Ficha 03</span>
         <h2>Objetivo</h2>
         <p>
           Desarrollar acciones que optimicen la operatividad de la organización
@@ -121,17 +126,13 @@
     </div>
   </section>
 
-  <section class="seccion seccion--alt" aria-labelledby="titulo-principios">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa" style="top:6%; right:5%; width:2.5rem; height:2.5rem; color:var(--color-teal); fill:var(--color-teal);"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa mariposa--vuela" style="bottom:6%; left:5%; width:1.9rem; height:1.9rem; color:var(--color-amarillo-texto); fill:var(--color-amarillo-texto); --duracion-vuelo:5.4s; --rotacion-base:5deg;"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
+  <section class="seccion" aria-labelledby="titulo-principios">
     <div class="contenedor">
-      <div class="seccion__cabecera" data-aos="fade-up">
-        <p class="seccion__etiqueta">Principios y valores</p>
-        <h2 class="seccion__titulo" id="titulo-principios">Lo que nos guía</h2>
-      </div>
-      <ul class="lista-principios" data-aos="fade-up" data-aos-delay="100">
+      <header class="titular" data-revelar>
+        <p class="titular__numero">Principios y valores</p>
+        <h2 class="titular__titulo" id="titulo-principios">Lo que nos <em>guía</em></h2>
+      </header>
+      <ul class="lista-principios" data-grupo-revelar>
         <li class="principio">
           <svg class="principio__icono"><use href="#icono-entorno" /></svg>
           <div>
@@ -185,21 +186,19 @@
     </div>
   </section>
 
-  <section class="banner-responsabilidad">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa mariposa--vuela" style="top:14%; right:6%; width:2.4rem; height:2.4rem; color:var(--color-amarillo); fill:var(--color-amarillo); --duracion-vuelo:5.8s; --rotacion-base:6deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa" style="bottom:12%; left:6%; width:2.5rem; height:2.5rem; color:var(--color-rosa); fill:var(--color-rosa);"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="contenedor banner-responsabilidad__grid" data-aos="fade-up">
-      <div>
-        <p class="seccion__etiqueta">Responsabilidad social</p>
-        <h2>Por las comunidades, siempre</h2>
-      </div>
+  <section class="banner-responsabilidad" aria-labelledby="titulo-responsabilidad">
+    <div class="contenedor">
+     <div class="banner-responsabilidad__grid" data-revelar>
+      <header class="titular">
+        <p class="titular__numero">Responsabilidad social</p>
+        <h2 class="titular__titulo" id="titulo-responsabilidad">Por las comunidades, <em>siempre</em></h2>
+      </header>
       <p>
         La Fundación mantiene como finalidad ayudar y proteger a la población
         vulnerable, participando en actividades comunitarias que propendan por el bien
         común y demostrando un profundo respeto por las leyes e instituciones del país.
       </p>
+     </div>
     </div>
   </section>
 
@@ -207,9 +206,8 @@
 
 <div data-partial="footer"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script type="module" src="js/ui/header.js"></script>
-<script type="module" src="js/ui/animaciones.js"></script>
 <script type="module" src="js/render/site-config-render.js"></script>
+<script type="module" src="js/ui/expedicion.js"></script>
 </body>
 </html>

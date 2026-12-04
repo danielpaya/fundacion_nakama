@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <!-- CSS crítico mínimo (Fase 6, rendimiento): fondo papel y tipografía
-     antes de que carguen las hojas externas. Si cambia el tema en
-     css/expedicion.css o tokens.css, actualizar esto a mano. -->
+     antes de que carguen las hojas externas. Si cambian tokens.css o
+     base.css, actualizar esto a mano. -->
 <style>
   *,*::before,*::after{box-sizing:border-box}
   body{margin:0;font-family:'Mulish',system-ui,-apple-system,sans-serif;background:#F4EEDF;color:#4F584F}
@@ -25,7 +25,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;500;600;700&family=Poppins:wght@300;700&display=swap" rel="stylesheet" />
-<noscript><link rel="stylesheet" href="css/sin-js.css" /></noscript>
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
@@ -58,7 +57,7 @@
 }
 </script>
 </head>
-<body class="tema-expedicion">
+<body>
 <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
 
 <div data-partial="header"></div>
@@ -129,7 +128,7 @@
 
         <figure class="portada__figura" data-revelar>
           <div class="portada__planta-marco">
-            <div class="portada__bloque" aria-hidden="true"></div>
+            <div class="bloque-color" aria-hidden="true"></div>
             <img class="portada__planta" src="assets/img/laminas/mutis-passiflora.webp" width="514" height="691"
                  alt="Lámina botánica de una badea (Passiflora quadrangularis) con su flor, hojas, zarcillos y fruto." />
           </div>
@@ -222,7 +221,7 @@
   <section class="seccion-lamina contenedor" aria-labelledby="titulo-quienes-somos">
     <div class="quienes">
       <figure class="quienes__figura" data-revelar>
-        <div class="portada__bloque" aria-hidden="true"></div>
+        <div class="bloque-color" style="--bloque: var(--color-rosa)" aria-hidden="true"></div>
         <img src="assets/img/laminas/mutis-vaccinium.webp" width="415" height="550" loading="lazy"
              alt="Lámina botánica de un Vaccinium andino con flores rosadas, frutos oscuros y hojas verdes." />
         <figcaption class="figura__pie">Fig. 2 — <i>Vaccinium</i>. Real Expedición Botánica del Nuevo Reino de Granada.</figcaption>

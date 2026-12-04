@@ -16,14 +16,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-<noscript><link rel="stylesheet" href="css/sin-js.css" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;500;600;700&family=Poppins:wght@300;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/expedicion.css" />
 <link rel="stylesheet" href="css/pages/galeria.css" />
 </head>
 <body>
@@ -32,27 +31,29 @@
 <div data-partial="header"></div>
 
 <main id="contenido">
-  <svg class="solo-lectores" aria-hidden="true">
-    <defs>
-      <symbol id="icono-mariposa-decorativa" viewBox="0 0 24 24">
-        <path d="M12 12c-1.5-4-6-7-9-5-2 1.3-1.8 5 1 6.5 2.7 1.5 6 .5 8-1.5z" />
-        <path d="M12 12c1.5-4 6-7 9-5 2 1.3 1.8 5-1 6.5-2.7 1.5-6 .5-8-1.5z" />
-        <path d="M12 12c-1.2 3.3-5 6-7.5 4.7C2.8 15.8 3 12.7 5.3 11.6c2.3-1 5.2 0 6.7.4z" />
-        <path d="M12 12c1.2 3.3 5 6 7.5 4.7 1.7-.9 1.5-4-.8-5.1-2.3-1-5.2 0-6.7.4z" />
-        <line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-      </symbol>
-    </defs>
-  </svg>
 
-  <header class="pagina-hero">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa mariposa--vuela" style="top:10%; right:8%; width:2.2rem; height:2.2rem; color:var(--color-morado); fill:var(--color-morado); --duracion-vuelo:6.1s; --rotacion-base:5deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa" style="bottom:10%; left:6%; width:2.6rem; height:2.6rem; color:var(--color-teal); fill:var(--color-teal);"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="contenedor" data-aos="fade-up">
-      <p class="seccion__etiqueta">Galería</p>
-      <h1 class="pagina-hero__titulo">Momentos que contamos con orgullo</h1>
-      <p class="pagina-hero__subtitulo">Haz clic en cualquier foto para verla ampliada.</p>
+  <header class="pagina-hero contenedor">
+    <div class="pagina-hero__lamina lamina-marco">
+      <div class="lamina-meta anotacion" aria-hidden="true">
+        <span>Expedición Nakama</span>
+        <span>Galería</span>
+        <span>Colombia</span>
+      </div>
+      <div class="pagina-hero__grid">
+        <div class="pagina-hero__texto">
+          <p class="titular__numero" data-revelar>Cuaderno de campo · Galería</p>
+          <h1 class="pagina-hero__titulo" data-revelar>Momentos que contamos <em>con orgullo</em></h1>
+          <p class="pagina-hero__subtitulo" data-revelar>Haz clic en cualquier foto para verla ampliada.</p>
+        </div>
+        <figure class="pagina-hero__figura pagina-hero__figura--montada" data-revelar>
+          <div class="bloque-color" style="--bloque: var(--color-rosa)" aria-hidden="true"></div>
+          <img src="assets/img/laminas/merian-tulipa-lamina.webp" width="806" height="1024" alt="Grabado coloreado de un tulipán rojo con una oruga, una mosca y una mariposa." />
+          <figcaption class="figura__pie">Fig. — <i>Tulipa</i>. Maria Sibylla Merian, <i>Neues Blumenbuch</i> (1680).</figcaption>
+        </figure>
+      </div>
+      <div class="vuelo" aria-hidden="true" data-vuelo>
+        <img class="mariposa mariposa--aletea" src="assets/img/mariposas/lamina-amarilla.webp" width="291" height="192" alt="" style="--aleteo: .32s;" />
+      </div>
     </div>
   </header>
 
@@ -64,11 +65,10 @@
 
 <div data-partial="footer"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script type="module" src="js/ui/header.js"></script>
-<script type="module" src="js/ui/animaciones.js"></script>
 <script type="module" src="js/render/site-config-render.js"></script>
 <script type="module" src="js/ui/lightbox.js"></script>
 <script type="module" src="js/pages/galeria.js"></script>
+<script type="module" src="js/ui/expedicion.js"></script>
 </body>
 </html>

@@ -1,22 +1,24 @@
 /* Estilos específicos de 404.html. Compartidos: css/layout.css. */
 
 .pagina-404 {
+  position: relative;
   text-align: center;
   padding-block: var(--space-3xl);
 }
 
-.pagina-404 > *:not(.decoracion) {
-  position: relative;
-  z-index: 1;
+.pagina-404 .mariposa {
+  width: 7rem;
+  margin: 0 auto var(--space-md);
+  transform: rotate(-10deg);
 }
 
 .pagina-404__codigo {
-  font-family: var(--font-titulos);
-  font-size: clamp(4rem, 6vw + 2rem, 8rem);
-  font-weight: var(--fw-bold);
-  color: var(--color-gris-suave);
-  line-height: 1;
-  margin-bottom: var(--space-md);
+  font-family: var(--font-anotacion);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+  margin: 0 auto var(--space-sm);
 }
 
 .pagina-404 h1 {

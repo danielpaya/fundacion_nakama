@@ -602,3 +602,32 @@ PROBLEMAS     Ninguno nuevo. Los 404 de consola son los de siempre (SHEET_ID vac
 PENDIENTE     Aprobación del cliente → extender el tema a las otras 9 páginas. Láminas de
               Mutis en alta resolución desde el Real Jardín Botánico.
 --------------------------------------------------
+
+------------------------------------------------------------------------------
+SESIÓN 2 (cont.) — 2026-12-04 — "Expedición Nakama" en todo el sitio
+------------------------------------------------------------------------------
+Pedido del usuario: (1) la «j» de "juntos" se cortaba, (2) la planta tapaba el
+titular, (3) solo se había adaptado el inicio, (4) depurar la estética vieja.
+
+- (1) La animación del titular recortaba cada línea con overflow:hidden y
+  letter-spacing negativo: la cola de la «j» quedaba fuera. Ahora el recorte
+  solo existe mientras sube la línea (con holgura) y el JS lo quita al
+  terminar (.is-revelado). Sin JS no hay recorte.
+- (2) La figura de portada tenía margin-left:-8rem para montarse sobre el
+  titular (idea del póster HOPE). Se quitó. Además las mariposas en vuelo
+  (que también tapaban letras) ahora revolotean en ±45px alrededor de huecos
+  de la lámina y siempre con z-index por debajo del texto.
+- (3) El tema dejó de ser una clase (.tema-expedicion): papel/tinta/Fraunces
+  son ahora los valores base de tokens.css. Las 9 páginas interiores tienen un
+  encabezado-lámina con su propia ilustración de dominio público (Cespedesia,
+  Echites, Tulipa, Morpho, Passiflora, Vaccinium, Papilio). Fichas de
+  proyecto/noticia, filas de documento numeradas, galería como especímenes
+  montados, filtros en mono, ficha de contacto, misión/visión/objetivo y
+  principios numerados.
+- (4) Eliminados: AOS (CSS+JS por CDN), js/ui/animaciones.js, css/sin-js.css,
+  las manchas de acuarela, las mariposas SVG decorativas, la ola divisoria,
+  los subrayados en degradado, sombras difusas y radios grandes, y la lámina
+  merian-polilla (recorte de muy baja calidad, sin uso).
+- El respaldo de config tenía "TODO: subtexto del hero" y pisaba el texto
+  real del HTML; ahora trae el texto real.
+

@@ -1,29 +1,91 @@
 /* Estilos específicos de haz-parte.html. Compartidos: css/layout.css. */
 
+/* Tres formas de sumarse: láminas de color plano con su mariposa */
 .tarjetas-vinculo {
   display: grid;
   gap: var(--space-lg);
 }
 
 .tarjeta-vinculo {
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-fondo);
-  box-shadow: var(--shadow-sm);
-  text-align: center;
+  --fondo: var(--color-verde);
+  --tinta: var(--color-tinta);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background: var(--fondo);
+  color: var(--tinta);
+  overflow: hidden;
+}
+
+.tarjeta-vinculo::before {
+  /* filete interior, como el borde de una lámina impresa */
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid currentColor;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.tarjeta-vinculo--rosa { --fondo: var(--color-rosa); }
+.tarjeta-vinculo--azul { --fondo: var(--color-azul); --tinta: var(--color-texto-claro); }
+
+.tarjeta-vinculo__numero {
+  font-family: var(--font-anotacion);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tarjeta-vinculo .mariposa {
+  width: 7rem;
+  margin: var(--space-md) auto;
+  transform: rotate(var(--giro, -8deg));
 }
 
 .tarjeta-vinculo h2 {
-  margin-bottom: var(--space-sm);
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  color: inherit;
+  margin-bottom: var(--space-xs);
 }
 
 .tarjeta-vinculo p {
-  color: var(--color-texto);
+  color: inherit;
+  flex: 1;
   margin-bottom: var(--space-md);
+}
+
+.tarjeta-vinculo .boton {
+  position: relative;
+  background: var(--color-papel);
+  border-color: var(--color-tinta);
+  color: var(--color-tinta);
+}
+
+.tarjeta-vinculo .boton:hover {
+  background: var(--color-tinta);
+  color: var(--color-papel);
 }
 
 @media (min-width: 1024px) {
   .tarjetas-vinculo {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+/* Cierre: pregunta centrada */
+.cierre {
+  text-align: center;
+}
+
+.cierre .titular {
+  margin-inline: auto;
+  justify-items: center;
+}
+
+.cierre .seccion__descripcion {
+  margin: 0 auto var(--space-lg);
 }

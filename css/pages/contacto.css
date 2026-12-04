@@ -3,32 +3,49 @@
 .grid-contacto {
   display: grid;
   gap: var(--space-xl);
+  align-items: start;
 }
 
+/* Datos de contacto: ficha de clasificación */
 .lista-contacto {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-papel-claro);
+  border: 1px solid var(--color-tinta);
+  outline: 1px solid var(--color-tinta);
+  outline-offset: 3px;
 }
 
 .lista-contacto li {
-  padding-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--color-gris-suave);
+  display: grid;
+  gap: var(--space-3xs);
+  padding-block: var(--space-sm);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.lista-contacto li:last-child {
+  border-bottom: 0;
 }
 
 .lista-contacto__etiqueta {
-  display: block;
-  font-size: var(--fs-xs);
+  font-family: var(--font-anotacion);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-verde-texto);
-  font-weight: var(--fw-semibold);
-  margin-bottom: var(--space-3xs);
+  color: var(--color-tinta-suave);
+}
+
+.lista-contacto li > a,
+.lista-contacto li > span:last-child {
+  font-family: var(--font-titulos);
+  font-size: var(--fs-lg);
+  color: var(--color-tinta);
 }
 
 .tarjeta-mapa {
-  min-height: 16rem;
-  border-radius: var(--radius-lg);
+  min-height: 20rem;
+  border: 1px solid var(--color-linea);
 }
 
 @media (min-width: 1024px) {
