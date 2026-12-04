@@ -73,8 +73,9 @@ export const FALLBACK_CONFIG = {
   facebook: '',
   instagram: '',
   youtube: '',
-  texto_hero: 'Construyendo un mejor mañana juntos',
-  subtexto_hero: 'TODO: subtexto del hero',
+  texto_hero: 'Más oportunidades para más sonrisas',
+  subtexto_hero:
+    'En Fundación Nakama Colombia trabajamos por el bienestar de las comunidades vulnerables, creando oportunidades y generando un impacto positivo y sostenible.',
   nit: 'TODO: NIT',
   horario_atencion: 'TODO: horario de atención',
 };

@@ -31,13 +31,22 @@
   line-height: 0.92;
   margin: var(--space-sm) 0 var(--space-md);
 }
-.portada__titulo .linea { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.portada__titulo .linea { display: block; }
+/* Mientras sube cada línea se recorta su caja; con holgura generosa (y
+   margen negativo que la compensa) para no mochar la cola de la «j» ni las
+   cursivas. Al terminar, el JS quita el recorte (.is-revelado). */
+.anim-lista .portada__titulo .linea {
+  overflow: hidden;
+  padding: 0 0.2em 0.28em;
+  margin: 0 -0.2em -0.28em;
+}
+.anim-lista .portada__titulo.is-revelado .linea { overflow: visible; }
 .portada__titulo em {
   font-style: italic;
   font-weight: 300;
   color: var(--color-verde-texto);
 }
-/* "juntos": la palabra que la flor atraviesa (ref. póster HOPE) */
+/* "juntos": la palabra protagonista */
 .portada__titulo .linea--grande {
   font-size: 1.35em;
   font-weight: 600;
@@ -58,6 +67,7 @@
 /* Figura con anotaciones: planta | columna de notas */
 .portada__figura {
   position: relative;
+  z-index: 2;
   margin: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -68,9 +78,6 @@
   .portada__figura {
     grid-template-columns: minmax(0, 1fr) 9.5rem;
     column-gap: var(--space-lg);
-    width: calc(100% + 8rem);
-    margin-left: -8rem; /* la flor se mete sobre el titular (ref. póster HOPE) */
-    z-index: 3;
   }
 }
 .portada__planta-marco { position: relative; }
@@ -78,16 +85,8 @@
   position: relative;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 24px rgba(30, 43, 35, 0.12));
+  filter: drop-shadow(var(--shadow-planta));
 }
-/* bloque de color de marca detrás de la planta (ref. lámina de la abeja) */
-.portada__bloque {
-  position: absolute;
-  inset: 16% 14% 12% 26%;
-  background: var(--color-amarillo);
-  clip-path: polygon(2% 4%, 98% 0, 100% 96%, 0 100%);
-}
-
 .portada__trazos {
   position: absolute;
   inset: 0;
@@ -136,6 +135,8 @@
 .portada__figura .figura__pie { grid-column: 1 / -1; }
 
 .portada__pie {
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -146,15 +147,14 @@
 }
 
 /* Mariposas que vuelan por la portada */
-.vuelo {
-  position: absolute;
-  z-index: 4;
-  pointer-events: none;
+/* En los huecos de la lámina: sobre la fila de metadatos, en la franja de
+   la escala y en la esquina superior derecha. */
+.vuelo--1 { top: 0.6rem; left: 38%; width: 3.6rem; }
+.vuelo--2 { bottom: 0.8rem; left: 42%; width: 3.4rem; }
+.vuelo--3 { top: 4.5rem; right: 4%; width: 4rem; }
+@media (max-width: 1023px) {
+  .vuelo--1, .vuelo--2 { display: none; }
 }
-.vuelo .mariposa { width: 100%; }
-.vuelo--1 { top: 16%; left: 46%; width: 5rem; }
-.vuelo--2 { top: 62%; left: 6%; width: 4rem; }
-.vuelo--3 { top: 8%; right: 6%; width: 4.4rem; }
 
 /* --------------------------------------------------------------------
    2. Áreas de impacto: ocho láminas de color
@@ -172,15 +172,14 @@
 @media (min-width: 768px) { .laminas-areas { grid-template-columns: repeat(4, 1fr); } }
 
 .lamina-area {
-  --tinta-lamina: var(--color-tinta);
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   aspect-ratio: 4 / 5;
   padding: var(--space-sm);
-  background: var(--fondo-lamina);
-  color: var(--tinta-lamina);
+  background: var(--color-area);
+  color: var(--tinta-area);
   overflow: hidden;
   transition: transform var(--transition-slow), box-shadow var(--transition-slow);
 }
@@ -198,15 +197,6 @@
   box-shadow: 0 22px 34px -18px rgba(30, 43, 35, 0.45);
 }
 .lamina-area:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
-
-.lamina-area[data-area='Salud']      { --fondo-lamina: var(--color-verde); }
-.lamina-area[data-area='Social']     { --fondo-lamina: var(--color-morado); --tinta-lamina: #FFFFFF; }
-.lamina-area[data-area='Familiar']   { --fondo-lamina: var(--color-rosa); }
-.lamina-area[data-area='Económica']  { --fondo-lamina: var(--color-azul); --tinta-lamina: #FFFFFF; }
-.lamina-area[data-area='Productiva'] { --fondo-lamina: var(--color-amarillo); }
-.lamina-area[data-area='Deportiva']  { --fondo-lamina: var(--color-rojo); --tinta-lamina: #FFFFFF; }
-.lamina-area[data-area='Cultural']   { --fondo-lamina: var(--color-lila); }
-.lamina-area[data-area='Recreativa'] { --fondo-lamina: var(--color-teal); }
 
 .lamina-area__cabecera {
   display: flex;
@@ -237,8 +227,7 @@
 .lamina-area:focus-within .mariposa--simetrica {
   animation: aleteo 0.3s ease-in-out 4 alternate;
 }
-.tema-expedicion .lamina-area__nombre {
-  font-family: var(--font-display);
+.lamina-area__nombre {
   font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem);
   line-height: 1;
   color: inherit;
@@ -265,7 +254,7 @@
 
 .quienes__figura { margin: 0; position: relative; }
 .quienes__figura img { position: relative; width: min(100%, 26rem); height: auto; margin-inline: auto; }
-.quienes__figura .portada__bloque { background: var(--color-rosa); inset: 18% 16% 14% 6%; }
+.quienes__figura .bloque-color { inset: 18% 16% 14% 6%; }
 
 .quienes__texto p { font-size: var(--fs-md); line-height: var(--lh-relaxed); max-width: 38rem; }
 
@@ -281,7 +270,7 @@
 .ficha__titulo {
   margin: 0 0 var(--space-xs);
   text-align: center;
-  font-family: var(--font-display);
+  font-family: var(--font-titulos);
   font-size: var(--fs-md);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -297,7 +286,7 @@
   padding-top: 0.15rem;
 }
 .ficha dd { margin: 0; font-size: var(--fs-sm); }
-.ficha dd i { font-family: var(--font-display); font-size: 1.1em; color: var(--color-tinta); }
+.ficha dd i { font-family: var(--font-titulos); font-size: 1.1em; color: var(--color-tinta); }
 
 /* --------------------------------------------------------------------
    4. Cifras: gabinete oscuro
@@ -311,91 +300,30 @@
 }
 .gabinete .titular__titulo,
 .gabinete .titular__numero { color: var(--color-papel); }
-.gabinete .titular__numero::before { background: rgba(244, 238, 223, 0.35); }
+.gabinete .titular__numero::before { background: var(--color-linea-clara); }
 .gabinete .titular__titulo em { color: var(--color-amarillo); }
 .gabinete__marco {
-  border: 1px solid rgba(244, 238, 223, 0.3);
-  outline: 1px solid rgba(244, 238, 223, 0.3);
+  border: 1px solid var(--color-linea-clara);
+  outline: 1px solid var(--color-linea-clara);
   outline-offset: 6px;
   padding: clamp(1.5rem, 4vw, 3.5rem);
 }
 
 .gabinete .grid-tarjetas { gap: 0; }
-.gabinete .tarjeta-cifra {
-  background: transparent;
-  border: 0;
-  border-left: 1px solid rgba(244, 238, 223, 0.25);
-  border-radius: 0;
-  box-shadow: none;
-  padding: var(--space-md);
-  text-align: left;
-}
-.gabinete .tarjeta-cifra__valor {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(3rem, 2rem + 3vw, 5rem);
-  line-height: 1;
-  color: var(--color-papel);
-  font-variant-numeric: lining-nums;
-}
+.gabinete .tarjeta-cifra { border-left-color: var(--color-linea-clara); }
 .gabinete .tarjeta-cifra:nth-child(4n+1) .tarjeta-cifra__valor { color: var(--color-verde); }
 .gabinete .tarjeta-cifra:nth-child(4n+2) .tarjeta-cifra__valor { color: var(--color-rosa); }
 .gabinete .tarjeta-cifra:nth-child(4n+3) .tarjeta-cifra__valor { color: var(--color-amarillo); }
 .gabinete .tarjeta-cifra:nth-child(4n+4) .tarjeta-cifra__valor { color: var(--color-lila); }
-.gabinete .tarjeta-cifra__metrica {
-  font-family: var(--font-anotacion);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-papel-oscuro);
-}
+.gabinete .tarjeta-cifra__metrica { color: var(--color-papel-oscuro); }
 .gabinete .estado-vacio,
-.gabinete .estado-error__mensaje { color: var(--color-papel); }
-.gabinete .vuelo--gabinete { top: 10%; right: 6%; width: 4.4rem; }
+.gabinete .estado-error__mensaje { color: var(--color-papel); border-color: var(--color-linea-clara); }
+.gabinete .vuelo--gabinete { top: 1.5rem; right: 6%; width: 3.6rem; }
+.gabinete > .contenedor { position: relative; z-index: 2; }
 
 /* --------------------------------------------------------------------
-   5. Proyectos: fichas de campo numeradas
+   5. Proyectos destacados (las fichas son globales, ver layout.css)
    -------------------------------------------------------------------- */
-.cuaderno { counter-reset: ficha; }
-.cuaderno .tarjeta-proyecto {
-  counter-increment: ficha;
-  position: relative;
-  background: var(--color-papel);
-  border: 1px solid var(--color-tinta);
-  border-radius: 0;
-  box-shadow: 6px 6px 0 var(--color-papel-oscuro);
-  padding: var(--space-sm);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-.cuaderno .tarjeta-proyecto:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0 var(--color-area, var(--color-verde));
-}
-.cuaderno .tarjeta-proyecto::before {
-  content: 'N.º ' counter(ficha, decimal-leading-zero);
-  display: block;
-  margin-bottom: var(--space-xs);
-  font-family: var(--font-anotacion);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--color-tinta-suave);
-}
-.cuaderno .tarjeta-proyecto__imagen {
-  border-radius: 0;
-  filter: saturate(0.9) contrast(1.02);
-}
-.cuaderno .tarjeta-proyecto__cuerpo { padding: var(--space-sm) 0 0; }
-.cuaderno .tarjeta-proyecto__nombre {
-  font-family: var(--font-display);
-  font-size: var(--fs-lg);
-  line-height: 1.1;
-}
-.cuaderno .insignia-area {
-  font-family: var(--font-anotacion);
-  border-radius: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
 .cuaderno__pie { margin-top: var(--space-xl); }
 
 /* --------------------------------------------------------------------
@@ -416,42 +344,12 @@
 }
 .voces .grid-tarjetas { grid-template-columns: 1fr; gap: var(--space-lg); }
 @media (min-width: 768px) { .voces .grid-tarjetas { grid-template-columns: 1fr 1fr; } }
-.voces .tarjeta-testimonio {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--color-tinta);
-  border-radius: 0;
-  box-shadow: none;
-  padding: var(--space-md) 0 0;
-  text-align: left;
-  align-items: flex-start;
-}
-.voces .tarjeta-testimonio__foto { margin-inline: 0; }
-.voces .tarjeta-testimonio__texto {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: var(--fs-lg);
-  line-height: 1.35;
-  color: var(--color-tinta);
-}
-.voces .tarjeta-testimonio__nombre { font-family: var(--font-anotacion); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-xs); }
 
 /* --------------------------------------------------------------------
    7. Aliados: cajas de colección
    -------------------------------------------------------------------- */
 .coleccion .grid-tarjetas { gap: 0; border-top: 1px solid var(--color-linea); border-left: 1px solid var(--color-linea); }
-.coleccion .tarjeta-aliado {
-  border: 0;
-  border-right: 1px solid var(--color-linea);
-  border-bottom: 1px solid var(--color-linea);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  filter: grayscale(1) contrast(1.1);
-  mix-blend-mode: multiply;
-  transition: filter var(--transition-base);
-}
-.coleccion .tarjeta-aliado:hover { filter: none; }
+.coleccion .tarjeta-aliado { border-width: 0 1px 1px 0; }
 
 /* --------------------------------------------------------------------
    8. Responsabilidad social: azul de marca + lirio de Merian
@@ -459,7 +357,7 @@
 .compromiso {
   display: grid;
   background: var(--color-azul);
-  color: #FFFFFF;
+  color: var(--color-texto-claro);
 }
 @media (min-width: 1024px) { .compromiso { grid-template-columns: 1fr 1.2fr; } }
 .compromiso__figura {
@@ -476,7 +374,7 @@
   align-self: center;
 }
 .compromiso__texto .titular__numero,
-.compromiso__texto .titular__titulo { color: #FFFFFF; }
+.compromiso__texto .titular__titulo { color: var(--color-texto-claro); }
 .compromiso__texto .titular__numero::before { background: rgba(255, 255, 255, 0.5); }
 .compromiso__texto .titular__titulo em { color: var(--color-amarillo); }
 .compromiso__texto p { font-size: var(--fs-md); line-height: var(--lh-relaxed); max-width: 36rem; }

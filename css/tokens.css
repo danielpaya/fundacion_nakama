@@ -30,33 +30,34 @@
      (ver docs/ESPECIFICACIONES.txt A.2) — usar siempre estas variantes
      cuando el color vaya sobre texto, nunca el color base. Morado, azul,
      rojo y gris-texto sí cumplen en su tono base y no necesitan variante. */
-  --color-verde-texto:    #2E7D4F; /* ~5.0:1 sobre blanco */
+  --color-verde-texto:    #276B44; /* ~5.3:1 sobre el papel */
   --color-rosa-texto:     #8B3A73; /* ~7.1:1 sobre blanco */
   --color-amarillo-texto: #7A6600; /* ~5.3:1 sobre blanco — dorado oscuro, no "amarillo" puro */
   --color-lila-texto:     #7A4A96; /* ~6.5:1 sobre blanco */
   --color-teal-texto:     #1F7A70; /* ~5.2:1 sobre blanco */
 
-  /* Neutrales */
-  --color-texto:          #575757; /* texto de cuerpo, 7.2:1 sobre blanco */
-  --color-texto-oscuro:   #2C2C2C; /* titulares, mayor jerarquía */
-  --color-gris-suave:     #DDE3DE; /* bordes, divisores */
-  --color-gris-claro:     #EFF2EF; /* fondos de tarjetas neutras, disabled */
-
-  /* Fondos */
-  --color-fondo:          #FFFFFF;
-  --color-fondo-alt:      #F7F9F7; /* franjas "cebra" */
-  --color-fondo-oscuro:   #23303A; /* footer y bloques oscuros (responsabilidad social) */
-  --color-texto-claro:    #FFFFFF; /* texto sobre fondo oscuro */
-  --color-texto-claro-alt:#C6CDD3; /* texto secundario sobre fondo oscuro */
-
-  /* Tema "Expedición Nakama" (propuesta, ver referenia/inspiracion/DIRECCION-ARTE.md).
-     No son colores de marca nuevos: son el papel y la tinta de las láminas
-     botánicas, los neutrales sobre los que se apoyan los 8 colores de marca. */
-  --color-papel:          #F4EEDF; /* papel de lámina (fondo principal del tema) */
-  --color-papel-oscuro:   #E8DEC6; /* papel envejecido: fichas, bordes de lámina */
+  /* Neutrales: papel y tinta de lámina botánica (dirección de arte
+     "Expedición Nakama", ver referenia/inspiracion/DIRECCION-ARTE.md).
+     No son colores de marca nuevos: son el soporte sobre el que se apoyan
+     los 8 colores de marca, que siempre van planos y enteros. */
+  --color-papel:          #F4EEDF; /* fondo principal */
+  --color-papel-claro:    #FAF6EC; /* tarjetas y fichas sobre el papel */
+  --color-papel-oscuro:   #E8DEC6; /* papel envejecido: franjas, bordes */
   --color-tinta:          #1E2B23; /* tinta verde-negra: titulares y fondos oscuros, 13:1 sobre papel */
-  --color-tinta-suave:    #4F584F; /* texto secundario, 6.6:1 sobre papel */
+  --color-tinta-suave:    #4F584F; /* texto de cuerpo, 6.6:1 sobre papel */
   --color-linea:          rgba(30, 43, 35, 0.32); /* filetes finos de lámina */
+  --color-linea-clara:    rgba(244, 238, 223, 0.3); /* filetes sobre fondo oscuro */
+
+  /* Alias semánticos (los usa todo el sitio) */
+  --color-texto:          var(--color-tinta-suave);
+  --color-texto-oscuro:   var(--color-tinta);
+  --color-gris-suave:     #D6CCB4; /* bordes sólidos sobre papel */
+  --color-gris-claro:     var(--color-papel-oscuro); /* placeholders de imagen */
+  --color-fondo:          var(--color-papel);
+  --color-fondo-alt:      var(--color-papel-oscuro);
+  --color-fondo-oscuro:   var(--color-tinta);
+  --color-texto-claro:    #FFFFFF;
+  --color-texto-claro-alt:var(--color-papel-oscuro);
 
   /* Estado / feedback (reutilizan la paleta de marca, no colores nuevos) */
   --color-exito:   var(--color-verde-texto);
@@ -65,21 +66,16 @@
 
   /* --------------------------------------------------------------------
      2. TIPOGRAFÍA
-     Poppins (titulares): geométrica, cálida, con pesos Light/Bold que
-     replican el contraste "FUNDACIÓN" (light) / "NAKAMA COLOMBIA" (bold)
-     del logo — coherencia visual directa con la marca existente.
-     Mulish (cuerpo): humanista, muy legible en tamaños pequeños, terminales
-     redondeadas que mantienen la calidez sin sacrificar lectura larga.
-     Se cargan vía Google Fonts (<link> en el <head> de cada página, ver
-     README.md). Fallback a fuentes de sistema si la carga falla o tarda.
+     Fraunces (titulares): serif de lámina antigua, cursiva para la palabra
+     clave. IBM Plex Mono (rótulos y anotaciones tipo guía de campo, en
+     mayúsculas). Mulish (cuerpo): humanista y muy legible. Poppins solo en
+     el logotipo, que replica el lockup FUNDACIÓN (light) / NAKAMA (bold).
+     Se cargan vía Google Fonts (<link> en el <head> de cada página).
      -------------------------------------------------------------------- */
-  --font-titulos: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-cuerpo:  'Mulish', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  /* Tema "Expedición Nakama": serif de lámina para titulares grandes y
-     monoespaciada para anotaciones tipo guía de campo. Poppins queda solo
-     para el logotipo. */
-  --font-display:   'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-titulos:   'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-cuerpo:    'Mulish', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-anotacion: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-logo:      'Poppins', 'Segoe UI', system-ui, sans-serif;
 
   --fw-light:     300;
   --fw-regular:   400;
@@ -118,23 +114,19 @@
   --space-4xl: 8rem;     /* 128px */
 
   /* --------------------------------------------------------------------
-     4. RADIOS
+     4. RADIOS — la lámina es de esquinas rectas; solo los botones y las
+     insignias son píldoras, y los avatares círculos.
      -------------------------------------------------------------------- */
-  --radius-sm:     0.375rem; /* 6px  — inputs, chips pequeños */
-  --radius-md:     0.75rem;  /* 12px — tarjetas, botones */
-  --radius-lg:     1.25rem;  /* 20px — bloques grandes, imágenes destacadas */
-  --radius-xl:     2rem;     /* 32px — secciones tipo "mancha" */
-  --radius-pill:   999px;    /* botones/badges en píldora */
-  --radius-circle: 50%;      /* avatares, iconos circulares */
+  --radius-sm:     2px;
+  --radius-pill:   999px;
+  --radius-circle: 50%;
 
   /* --------------------------------------------------------------------
-     5. SOMBRAS — tono cálido (no negro puro), para mantener la sensación
-     luminosa pedida por el cliente.
+     5. SOMBRAS — sombra "de imprenta": desplazada y plana, sin difuminar.
      -------------------------------------------------------------------- */
-  --shadow-sm: 0 1px 3px rgba(35, 48, 39, 0.08), 0 1px 2px rgba(35, 48, 39, 0.05);
-  --shadow-md: 0 4px 12px rgba(35, 48, 39, 0.10), 0 2px 4px rgba(35, 48, 39, 0.06);
-  --shadow-lg: 0 12px 28px rgba(35, 48, 39, 0.14), 0 4px 8px rgba(35, 48, 39, 0.08);
-  --shadow-focus: 0 0 0 3px rgba(10, 76, 161, 0.35); /* anillo de foco, azul */
+  --shadow-ficha:  6px 6px 0 var(--color-papel-oscuro);
+  --shadow-planta: 0 18px 24px rgba(30, 43, 35, 0.12);
+  --shadow-focus:  0 0 0 3px rgba(10, 76, 161, 0.35); /* anillo de foco, azul */
 
   /* --------------------------------------------------------------------
      6. LAYOUT

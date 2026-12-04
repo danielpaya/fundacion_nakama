@@ -1,26 +1,45 @@
 /* Estilos específicos de quienes-somos.html. Compartidos: css/layout.css. */
 
+/* Misión, visión, objetivo: tres láminas con su franja de color de marca */
 .tarjetas-institucionales {
   display: grid;
   gap: var(--space-lg);
 }
 
 .tarjeta-institucional {
-  padding: var(--space-lg);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-fondo-alt);
-  border-top: 4px solid var(--color-verde);
+  --franja: var(--color-verde);
+  position: relative;
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  background-color: var(--color-papel-claro);
+  border: 1px solid var(--color-tinta);
+  box-shadow: var(--shadow-ficha);
 }
 
-.tarjeta-institucional--morado {
-  border-top-color: var(--color-morado);
+.tarjeta-institucional::before {
+  /* franja de color plano arriba, como el lomo de una carpeta */
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.6rem;
+  background: var(--franja);
+  border-bottom: 1px solid var(--color-tinta);
 }
 
-.tarjeta-institucional--azul {
-  border-top-color: var(--color-azul);
+.tarjeta-institucional--morado { --franja: var(--color-morado); }
+.tarjeta-institucional--azul { --franja: var(--color-azul); }
+
+.tarjeta-institucional__numero {
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-anotacion);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
 }
 
 .tarjeta-institucional h2 {
+  font-size: var(--fs-xl);
   margin-bottom: var(--space-sm);
 }
 
@@ -34,32 +53,53 @@
   }
 }
 
+/* Principios: lista numerada de guía de campo */
 .lista-principios {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: var(--space-lg);
+  counter-reset: principio;
+  border-top: 1px solid var(--color-tinta);
 }
 
 .principio {
-  display: flex;
-  gap: var(--space-sm);
-  align-items: flex-start;
+  counter-increment: principio;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-xs) var(--space-sm);
+  align-items: start;
+  padding: var(--space-md) var(--space-sm) var(--space-md) 0;
+  border-bottom: 1px solid var(--color-linea);
 }
 
 .principio__icono {
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: var(--space-2xs);
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.55rem;
+  border: 1px solid var(--color-tinta);
   border-radius: var(--radius-circle);
-  background-color: var(--color-verde);
-  color: var(--color-texto-claro);
+  color: var(--color-tinta);
+  background-color: var(--color-papel-claro);
 }
 
+.principio:nth-child(4n+1) .principio__icono { background-color: var(--color-verde); }
+.principio:nth-child(4n+2) .principio__icono { background-color: var(--color-rosa); }
+.principio:nth-child(4n+3) .principio__icono { background-color: var(--color-amarillo); }
+.principio:nth-child(4n+4) .principio__icono { background-color: var(--color-lila); }
+
 .principio h3 {
-  font-size: var(--fs-base);
+  font-size: var(--fs-lg);
+  line-height: 1.1;
   margin-bottom: var(--space-3xs);
+}
+
+.principio h3::before {
+  content: counter(principio, upper-roman) '. ';
+  font-family: var(--font-anotacion);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-tinta-suave);
+  vertical-align: 0.3em;
 }
 
 .principio p {
@@ -70,6 +110,7 @@
 @media (min-width: 768px) {
   .lista-principios {
     grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-lg);
   }
 }
 

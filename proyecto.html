@@ -16,14 +16,13 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
-<noscript><link rel="stylesheet" href="css/sin-js.css" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;500;600;700&family=Poppins:wght@300;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/expedicion.css" />
 <link rel="stylesheet" href="css/pages/proyecto.css" />
 </head>
 <body>
@@ -32,20 +31,19 @@
 <div data-partial="header"></div>
 
 <main id="contenido">
-  <section class="seccion contenedor contenedor--angosto" id="detalle-proyecto" aria-live="polite">
+  <section class="seccion contenedor contenedor--angosto detalle-proyecto" id="detalle-proyecto" aria-live="polite">
     <!-- Contenido inyectado por js/pages/proyecto.js -->
   </section>
-  <div class="contenedor contenedor--angosto">
+  <div class="contenedor contenedor--angosto detalle-proyecto__volver">
     <a class="boton boton--secundario" href="proyectos.html">← Volver a proyectos</a>
   </div>
 </main>
 
 <div data-partial="footer"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script type="module" src="js/ui/header.js"></script>
-<script type="module" src="js/ui/animaciones.js"></script>
 <script type="module" src="js/render/site-config-render.js"></script>
 <script type="module" src="js/pages/proyecto.js"></script>
+<script type="module" src="js/ui/expedicion.js"></script>
 </body>
 </html>
