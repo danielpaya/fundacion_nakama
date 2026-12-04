@@ -1,123 +1,491 @@
-/* Estilos específicos de index.html. Compartidos: css/layout.css. */
+/* ==========================================================================
+   INICIO — propuesta "Expedición Nakama"
+   Cada sección es una lámina del cuaderno de la Fundación. Depende de
+   css/expedicion.css (piezas del tema) y de los tokens de tokens.css.
+   ========================================================================== */
 
-/* Decoración del hero: mancha de pincel + mariposas (ver ESPECIFICACIONES.txt A.5) */
-.hero__mancha--1 {
-  bottom: -3rem;
-  left: -3rem;
-  width: 17rem;
-  fill: var(--color-verde);
-  opacity: 0.16;
-  transform: rotate(-8deg);
+/* --------------------------------------------------------------------
+   1. Portada (Lámina I)
+   -------------------------------------------------------------------- */
+.portada {
+  padding-block: var(--space-lg) var(--space-3xl);
+  overflow: hidden;
+}
+.portada__lamina {
+  padding: var(--space-sm) clamp(1rem, 3vw, 2.5rem) var(--space-lg);
+}
+.portada__grid {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+  padding-top: var(--space-xl);
+}
+@media (min-width: 1024px) {
+  .portada__grid { grid-template-columns: 1fr 1.15fr; }
 }
 
-.hero__mancha--2 {
-  top: -2.5rem;
-  right: -3.5rem;
-  width: 14rem;
-  fill: var(--color-amarillo);
-  opacity: 0.22;
-  transform: rotate(12deg);
+.portada__texto { position: relative; z-index: 2; }
+
+.portada__titulo {
+  font-size: clamp(3.2rem, 1.6rem + 6.4vw, 7.6rem);
+  line-height: 0.92;
+  margin: var(--space-sm) 0 var(--space-md);
+}
+.portada__titulo .linea { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.portada__titulo em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--color-verde-texto);
+}
+/* "juntos": la palabra que la flor atraviesa (ref. póster HOPE) */
+.portada__titulo .linea--grande {
+  font-size: 1.35em;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.portada__subtitulo {
+  max-width: 34rem;
+  font-size: var(--fs-md);
+  line-height: var(--lh-relaxed);
+}
+.portada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
 }
 
-.hero__mariposa--1 {
-  top: 6%;
-  right: 6%;
-  color: var(--color-rosa);
-  fill: var(--color-rosa);
+/* Figura con anotaciones: planta | columna de notas */
+.portada__figura {
+  position: relative;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-self: center;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .portada__figura {
+    grid-template-columns: minmax(0, 1fr) 9.5rem;
+    column-gap: var(--space-lg);
+    width: calc(100% + 8rem);
+    margin-left: -8rem; /* la flor se mete sobre el titular (ref. póster HOPE) */
+    z-index: 3;
+  }
+}
+.portada__planta-marco { position: relative; }
+.portada__planta {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgba(30, 43, 35, 0.12));
+}
+/* bloque de color de marca detrás de la planta (ref. lámina de la abeja) */
+.portada__bloque {
+  position: absolute;
+  inset: 16% 14% 12% 26%;
+  background: var(--color-amarillo);
+  clip-path: polygon(2% 4%, 98% 0, 100% 96%, 0 100%);
 }
 
-.hero__mariposa--2 {
-  top: 24%;
-  right: 22%;
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--color-morado);
-  fill: var(--color-morado);
+.portada__trazos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.portada__trazos path {
+  fill: none;
+  stroke: var(--color-tinta);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.portada__trazos circle { fill: var(--color-tinta); transform-box: fill-box; transform-origin: center; }
+
+.portada__notas { position: relative; }
+.nota {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-snug);
+  color: var(--color-tinta-suave);
+}
+.nota strong {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-anotacion);
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-tinta);
+}
+@media (min-width: 1024px) {
+  .nota { position: absolute; left: 0; right: 0; top: calc(var(--y) * 1%); }
+}
+@media (max-width: 1023px) {
+  .portada__trazos { display: none; }
+  .portada__notas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+  }
+}
+.portada__figura .figura__pie { grid-column: 1 / -1; }
+
+.portada__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--color-linea);
 }
 
-.hero__mariposa--3 {
-  bottom: 10%;
-  left: 4%;
-  color: var(--color-azul);
-  fill: var(--color-azul);
+/* Mariposas que vuelan por la portada */
+.vuelo {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
 }
+.vuelo .mariposa { width: 100%; }
+.vuelo--1 { top: 16%; left: 46%; width: 5rem; }
+.vuelo--2 { top: 62%; left: 6%; width: 4rem; }
+.vuelo--3 { top: 8%; right: 6%; width: 4.4rem; }
 
-.hero__mariposa--4 {
-  bottom: 11%;
-  left: 44%;
-  width: 2.6rem;
-  height: 2.6rem;
-  color: var(--color-teal);
-  fill: var(--color-teal);
-}
+/* --------------------------------------------------------------------
+   2. Áreas de impacto: ocho láminas de color
+   -------------------------------------------------------------------- */
+.seccion-lamina { padding-block: var(--space-3xl); }
 
-.hero__mariposa--5 {
-  top: 4%;
-  left: 38%;
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--color-amarillo-texto);
-  fill: var(--color-amarillo-texto);
-}
-
-.areas-impacto {
+.laminas-areas {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-md);
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
+@media (min-width: 768px) { .laminas-areas { grid-template-columns: repeat(4, 1fr); } }
 
-.area-impacto {
+.lamina-area {
+  --tinta-lamina: var(--color-tinta);
+  position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 4 / 5;
+  padding: var(--space-sm);
+  background: var(--fondo-lamina);
+  color: var(--tinta-lamina);
+  overflow: hidden;
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+}
+.lamina-area::before {
+  /* filete interior, como el borde de una lámina impresa */
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid currentColor;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.lamina-area:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 22px 34px -18px rgba(30, 43, 35, 0.45);
+}
+.lamina-area:nth-child(even):hover { transform: translateY(-6px) rotate(1deg); }
+
+.lamina-area[data-area='Salud']      { --fondo-lamina: var(--color-verde); }
+.lamina-area[data-area='Social']     { --fondo-lamina: var(--color-morado); --tinta-lamina: #FFFFFF; }
+.lamina-area[data-area='Familiar']   { --fondo-lamina: var(--color-rosa); }
+.lamina-area[data-area='Económica']  { --fondo-lamina: var(--color-azul); --tinta-lamina: #FFFFFF; }
+.lamina-area[data-area='Productiva'] { --fondo-lamina: var(--color-amarillo); }
+.lamina-area[data-area='Deportiva']  { --fondo-lamina: var(--color-rojo); --tinta-lamina: #FFFFFF; }
+.lamina-area[data-area='Cultural']   { --fondo-lamina: var(--color-lila); }
+.lamina-area[data-area='Recreativa'] { --fondo-lamina: var(--color-teal); }
+
+.lamina-area__cabecera {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: var(--space-2xs);
-  text-align: center;
-  padding: var(--space-md);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-fondo);
-  border-top: 4px solid var(--color-area, var(--color-verde));
-  box-shadow: var(--shadow-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-texto-oscuro);
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
-}
-
-.area-impacto:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
-.area-impacto__icono {
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: var(--space-2xs);
-  border-radius: var(--radius-circle);
-  color: var(--color-texto-claro);
-  background-color: var(--color-area, var(--color-verde));
-}
-
-@media (min-width: 768px) {
-  .areas-impacto {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.seccion-quienes-somos {
+  font-family: var(--font-anotacion);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   position: relative;
-  z-index: 1;
+}
+.lamina-area__icono { width: 1.1rem; height: 1.1rem; }
+
+.lamina-area .mariposa {
+  width: 78%;
+  max-height: 58%;
+  object-fit: contain;
+  margin: auto;
+  position: relative;
+  transform: rotate(var(--giro, -8deg));
+  transition: transform var(--transition-slow);
+}
+.lamina-area:nth-child(3n+2) .mariposa { --giro: 9deg; }
+.lamina-area:nth-child(3n) .mariposa { --giro: -3deg; }
+.lamina-area:hover .mariposa { transform: rotate(0deg) translateY(-6px) scale(1.1); }
+/* las vistas de frente aletean al pasar el mouse */
+.lamina-area:hover .mariposa--simetrica,
+.lamina-area:focus-within .mariposa--simetrica {
+  animation: aleteo 0.3s ease-in-out 4 alternate;
+}
+.tema-expedicion .lamina-area__nombre {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem);
+  line-height: 1;
+  color: inherit;
+  position: relative;
+}
+.lamina-area__nombre small {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-anotacion);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------
+   3. Quiénes somos: figura + ficha de clasificación
+   -------------------------------------------------------------------- */
+.quienes {
   display: grid;
-  gap: var(--space-xl);
+  gap: var(--space-2xl);
   align-items: center;
 }
+@media (min-width: 1024px) { .quienes { grid-template-columns: 0.9fr 1.1fr; } }
 
-.seccion-quienes-somos__imagen {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-xl);
+.quienes__figura { margin: 0; position: relative; }
+.quienes__figura img { position: relative; width: min(100%, 26rem); height: auto; margin-inline: auto; }
+.quienes__figura .portada__bloque { background: var(--color-rosa); inset: 18% 16% 14% 6%; }
+
+.quienes__texto p { font-size: var(--fs-md); line-height: var(--lh-relaxed); max-width: 38rem; }
+
+.ficha {
+  margin: var(--space-lg) 0;
+  max-width: 26rem;
+  border: 1px solid var(--color-tinta);
+  outline: 1px solid var(--color-tinta);
+  outline-offset: 3px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-papel);
+}
+.ficha__titulo {
+  margin: 0 0 var(--space-xs);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-tinta);
+}
+.ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem var(--space-sm); margin: 0; }
+.ficha dt {
+  font-family: var(--font-anotacion);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-tinta);
+  padding-top: 0.15rem;
+}
+.ficha dd { margin: 0; font-size: var(--fs-sm); }
+.ficha dd i { font-family: var(--font-display); font-size: 1.1em; color: var(--color-tinta); }
+
+/* --------------------------------------------------------------------
+   4. Cifras: gabinete oscuro
+   -------------------------------------------------------------------- */
+.gabinete {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+  padding-block: var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+}
+.gabinete .titular__titulo,
+.gabinete .titular__numero { color: var(--color-papel); }
+.gabinete .titular__numero::before { background: rgba(244, 238, 223, 0.35); }
+.gabinete .titular__titulo em { color: var(--color-amarillo); }
+.gabinete__marco {
+  border: 1px solid rgba(244, 238, 223, 0.3);
+  outline: 1px solid rgba(244, 238, 223, 0.3);
+  outline-offset: 6px;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-@media (min-width: 1024px) {
-  .seccion-quienes-somos {
-    grid-template-columns: 1fr 1.2fr;
-  }
+.gabinete .grid-tarjetas { gap: 0; }
+.gabinete .tarjeta-cifra {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid rgba(244, 238, 223, 0.25);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-md);
+  text-align: left;
 }
+.gabinete .tarjeta-cifra__valor {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 2rem + 3vw, 5rem);
+  line-height: 1;
+  color: var(--color-papel);
+  font-variant-numeric: lining-nums;
+}
+.gabinete .tarjeta-cifra:nth-child(4n+1) .tarjeta-cifra__valor { color: var(--color-verde); }
+.gabinete .tarjeta-cifra:nth-child(4n+2) .tarjeta-cifra__valor { color: var(--color-rosa); }
+.gabinete .tarjeta-cifra:nth-child(4n+3) .tarjeta-cifra__valor { color: var(--color-amarillo); }
+.gabinete .tarjeta-cifra:nth-child(4n+4) .tarjeta-cifra__valor { color: var(--color-lila); }
+.gabinete .tarjeta-cifra__metrica {
+  font-family: var(--font-anotacion);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-papel-oscuro);
+}
+.gabinete .estado-vacio,
+.gabinete .estado-error__mensaje { color: var(--color-papel); }
+.gabinete .vuelo--gabinete { top: 10%; right: 6%; width: 4.4rem; }
 
+/* --------------------------------------------------------------------
+   5. Proyectos: fichas de campo numeradas
+   -------------------------------------------------------------------- */
+.cuaderno { counter-reset: ficha; }
+.cuaderno .tarjeta-proyecto {
+  counter-increment: ficha;
+  position: relative;
+  background: var(--color-papel);
+  border: 1px solid var(--color-tinta);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 var(--color-papel-oscuro);
+  padding: var(--space-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+.cuaderno .tarjeta-proyecto:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--color-area, var(--color-verde));
+}
+.cuaderno .tarjeta-proyecto::before {
+  content: 'N.º ' counter(ficha, decimal-leading-zero);
+  display: block;
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-anotacion);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-tinta-suave);
+}
+.cuaderno .tarjeta-proyecto__imagen {
+  border-radius: 0;
+  filter: saturate(0.9) contrast(1.02);
+}
+.cuaderno .tarjeta-proyecto__cuerpo { padding: var(--space-sm) 0 0; }
+.cuaderno .tarjeta-proyecto__nombre {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.1;
+}
+.cuaderno .insignia-area {
+  font-family: var(--font-anotacion);
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cuaderno__pie { margin-top: var(--space-xl); }
+
+/* --------------------------------------------------------------------
+   6. Testimonios: voces junto a la Aristolochia (hoja-corazón)
+   -------------------------------------------------------------------- */
+.voces {
+  display: grid;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+@media (min-width: 1024px) { .voces { grid-template-columns: 18rem 1fr; } }
+.voces__figura { margin: 0; }
+.voces__figura img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 1px 0 var(--color-linea), 0 20px 30px -20px rgba(30, 43, 35, 0.5);
+  transform: rotate(-2deg);
+}
+.voces .grid-tarjetas { grid-template-columns: 1fr; gap: var(--space-lg); }
+@media (min-width: 768px) { .voces .grid-tarjetas { grid-template-columns: 1fr 1fr; } }
+.voces .tarjeta-testimonio {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--color-tinta);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-md) 0 0;
+  text-align: left;
+  align-items: flex-start;
+}
+.voces .tarjeta-testimonio__foto { margin-inline: 0; }
+.voces .tarjeta-testimonio__texto {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-lg);
+  line-height: 1.35;
+  color: var(--color-tinta);
+}
+.voces .tarjeta-testimonio__nombre { font-family: var(--font-anotacion); text-transform: uppercase; letter-spacing: 0.06em; font-size: var(--fs-xs); }
+
+/* --------------------------------------------------------------------
+   7. Aliados: cajas de colección
+   -------------------------------------------------------------------- */
+.coleccion .grid-tarjetas { gap: 0; border-top: 1px solid var(--color-linea); border-left: 1px solid var(--color-linea); }
+.coleccion .tarjeta-aliado {
+  border: 0;
+  border-right: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+  transition: filter var(--transition-base);
+}
+.coleccion .tarjeta-aliado:hover { filter: none; }
+
+/* --------------------------------------------------------------------
+   8. Responsabilidad social: azul de marca + lirio de Merian
+   -------------------------------------------------------------------- */
+.compromiso {
+  display: grid;
+  background: var(--color-azul);
+  color: #FFFFFF;
+}
+@media (min-width: 1024px) { .compromiso { grid-template-columns: 1fr 1.2fr; } }
+.compromiso__figura {
+  margin: 0;
+  background: var(--color-papel);
+  display: grid;
+  place-items: center;
+  padding: var(--space-xl) var(--space-lg);
+  position: relative;
+}
+.compromiso__figura img { width: min(100%, 22rem); height: auto; }
+.compromiso__texto {
+  padding: clamp(2rem, 6vw, 5rem);
+  align-self: center;
+}
+.compromiso__texto .titular__numero,
+.compromiso__texto .titular__titulo { color: #FFFFFF; }
+.compromiso__texto .titular__numero::before { background: rgba(255, 255, 255, 0.5); }
+.compromiso__texto .titular__titulo em { color: var(--color-amarillo); }
+.compromiso__texto p { font-size: var(--fs-md); line-height: var(--lh-relaxed); max-width: 36rem; }
+
+/* --------------------------------------------------------------------
+   9. Créditos de las láminas
+   -------------------------------------------------------------------- */
+.creditos {
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--color-linea);
+}
+.creditos p { margin: 0; max-width: 60rem; }

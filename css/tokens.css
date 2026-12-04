@@ -49,6 +49,15 @@
   --color-texto-claro:    #FFFFFF; /* texto sobre fondo oscuro */
   --color-texto-claro-alt:#C6CDD3; /* texto secundario sobre fondo oscuro */
 
+  /* Tema "Expedición Nakama" (propuesta, ver referenia/inspiracion/DIRECCION-ARTE.md).
+     No son colores de marca nuevos: son el papel y la tinta de las láminas
+     botánicas, los neutrales sobre los que se apoyan los 8 colores de marca. */
+  --color-papel:          #F4EEDF; /* papel de lámina (fondo principal del tema) */
+  --color-papel-oscuro:   #E8DEC6; /* papel envejecido: fichas, bordes de lámina */
+  --color-tinta:          #1E2B23; /* tinta verde-negra: titulares y fondos oscuros, 13:1 sobre papel */
+  --color-tinta-suave:    #4F584F; /* texto secundario, 6.6:1 sobre papel */
+  --color-linea:          rgba(30, 43, 35, 0.32); /* filetes finos de lámina */
+
   /* Estado / feedback (reutilizan la paleta de marca, no colores nuevos) */
   --color-exito:   var(--color-verde-texto);
   --color-error:   var(--color-rojo);
@@ -66,6 +75,11 @@
      -------------------------------------------------------------------- */
   --font-titulos: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-cuerpo:  'Mulish', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Tema "Expedición Nakama": serif de lámina para titulares grandes y
+     monoespaciada para anotaciones tipo guía de campo. Poppins queda solo
+     para el logotipo. */
+  --font-display:   'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-anotacion: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --fw-light:     300;
   --fw-regular:   400;
