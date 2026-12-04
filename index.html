@@ -3,17 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- CSS crítico del hero: evita el parpadeo antes de que carguen las hojas
-     externas (Fase 6, rendimiento). Si el layout del hero cambia en
-     css/layout.css/tokens.css, hay que actualizar esto también a mano —
-     es un resumen mínimo, no la fuente de verdad. -->
+<!-- CSS crítico mínimo (Fase 6, rendimiento): fondo papel y tipografía
+     antes de que carguen las hojas externas. Si cambia el tema en
+     css/expedicion.css o tokens.css, actualizar esto a mano. -->
 <style>
   *,*::before,*::after{box-sizing:border-box}
-  body{margin:0;font-family:'Mulish',system-ui,-apple-system,sans-serif;background:#FFFFFF;color:#575757}
-  .hero{position:relative;overflow:hidden;padding-block:3rem 4rem}
-  .hero__grid{display:grid;gap:2rem;align-items:center}
-  .hero__titulo{font-family:'Poppins',system-ui,sans-serif;font-weight:700;color:#2C2C2C;line-height:1.15;font-size:clamp(2.75rem,2.1rem+2.8vw,4rem);margin:0 0 1rem}
-  @media (min-width:1024px){.hero__grid{grid-template-columns:1fr 1fr}}
+  body{margin:0;font-family:'Mulish',system-ui,-apple-system,sans-serif;background:#F4EEDF;color:#4F584F}
+  .portada__titulo{font-family:'Fraunces',Georgia,serif;font-weight:400;color:#1E2B23;line-height:.92;font-size:clamp(3.2rem,1.6rem + 6.4vw,7.6rem)}
 </style>
 <title>Fundación Nakama Colombia | Más oportunidades para más sonrisas</title>
 <meta name="description" content="Fundación Nakama Colombia promueve acciones que impactan positivamente a comunidades vulnerables desde la salud, lo social, familiar, económico, productivo, deportivo, cultural y recreativo." />
@@ -28,14 +24,14 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=IBM+Plex+Mono:wght@400;500&family=Mulish:wght@400;500;600;700&family=Poppins:wght@300;700&display=swap" rel="stylesheet" />
 <noscript><link rel="stylesheet" href="css/sin-js.css" /></noscript>
 <link rel="stylesheet" href="css/reset.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
 <link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/expedicion.css" />
 <link rel="stylesheet" href="css/pages/index.css" />
 <!-- TODO: reemplazar url/logo/sameAs con los datos reales (dominio, logo en
      vector/transparente, redes sociales) cuando existan. -->
@@ -62,194 +58,279 @@
 }
 </script>
 </head>
-<body>
+<body class="tema-expedicion">
 <a class="saltar-al-contenido" href="#contenido">Saltar al contenido</a>
 
 <div data-partial="header"></div>
 
 <main id="contenido">
 
-  <!-- Sprite de iconos de las 8 áreas de impacto (Feather Icons, MIT) -->
-  <svg class="solo-lectores" aria-hidden="true">
+  <!-- Sprite de iconos de las 8 áreas de impacto (Feather Icons, MIT).
+       Las mariposas son recortes de láminas antiguas de dominio público
+       (assets/img/mariposas/, ver referenia/inspiracion/DIRECCION-ARTE.md). -->
+  <svg class="solo-lectores" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="icono-salud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 1 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
       </symbol>
       <symbol id="icono-social" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="7" r="4" />
-        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        <path d="M1 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+        <circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M1 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
       </symbol>
       <symbol id="icono-familiar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <path d="M9 22V12h6v10" />
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" />
       </symbol>
       <symbol id="icono-economica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-        <polyline points="17 6 23 6 23 12" />
+        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" /><polyline points="17 6 23 6 23 12" />
       </symbol>
       <symbol id="icono-productiva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
       </symbol>
       <symbol id="icono-deportiva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="8" r="7" />
-        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+        <circle cx="12" cy="8" r="7" /><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
       </symbol>
       <symbol id="icono-cultural" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
       </symbol>
       <symbol id="icono-recreativa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-        <line x1="9" y1="9" x2="9.01" y2="9" />
-        <line x1="15" y1="9" x2="15.01" y2="9" />
+        <circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2" /><line x1="9" y1="9" x2="9.01" y2="9" /><line x1="15" y1="9" x2="15.01" y2="9" />
       </symbol>
-      <!-- Recurso gráfico de marca (ver docs/ESPECIFICACIONES.txt A.5): mancha
-           de pincel y mariposa decorativas, reutilizadas como fondo en el hero. -->
-      <symbol id="mancha-pincel" viewBox="0 0 200 100">
-        <path d="M8,55 C15,20 55,8 100,10 C150,12 185,25 192,50 C185,75 150,90 100,92 C55,94 15,88 8,55 Z" />
-      </symbol>
-      <symbol id="icono-mariposa-decorativa" viewBox="0 0 24 24">
-        <path d="M12 12c-1.5-4-6-7-9-5-2 1.3-1.8 5 1 6.5 2.7 1.5 6 .5 8-1.5z" />
-        <path d="M12 12c1.5-4 6-7 9-5 2 1.3 1.8 5-1 6.5-2.7 1.5-6 .5-8-1.5z" />
-        <path d="M12 12c-1.2 3.3-5 6-7.5 4.7C2.8 15.8 3 12.7 5.3 11.6c2.3-1 5.2 0 6.7.4z" />
-        <path d="M12 12c1.2 3.3 5 6 7.5 4.7 1.7-.9 1.5-4-.8-5.1-2.3-1-5.2 0-6.7.4z" />
-        <line x1="12" y1="7" x2="12" y2="17" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-      </symbol>
+
     </defs>
   </svg>
 
-  <!-- Hero -->
-  <section class="hero contenedor">
-    <div class="hero__decoracion" aria-hidden="true">
-      <svg class="hero__mancha hero__mancha--1" viewBox="0 0 200 100"><use href="#mancha-pincel" /></svg>
-      <svg class="hero__mancha hero__mancha--2" viewBox="0 0 200 100"><use href="#mancha-pincel" /></svg>
-      <svg class="hero__mariposa mariposa--vuela hero__mariposa--1" style="--duracion-vuelo:5.5s; --rotacion-base:-6deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="hero__mariposa hero__mariposa--2"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="hero__mariposa mariposa--vuela hero__mariposa--3" style="--duracion-vuelo:7s; --rotacion-base:4deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="hero__mariposa hero__mariposa--4"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="hero__mariposa mariposa--vuela hero__mariposa--5" style="--duracion-vuelo:4.5s; --rotacion-base:-4deg;"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <svg class="ola-divisoria" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M0,32 C240,60 480,4 720,20 C960,36 1200,58 1440,26 L1440,60 L0,60 Z" />
-    </svg>
-    <div class="hero__grid">
-      <div class="hero__texto" data-aos="fade-right">
-        <p class="seccion__etiqueta" data-config="texto_hero">Más oportunidades para más sonrisas</p>
-        <h1 class="hero__titulo">Construyendo <em>un mejor mañana</em> juntos</h1>
-        <p class="hero__subtitulo" data-config="subtexto_hero">
-          En Fundación Nakama Colombia trabajamos por el bienestar de las comunidades
-          vulnerables, creando oportunidades y generando un impacto positivo y sostenible.
-        </p>
-        <div class="hero__acciones">
-          <a class="boton boton--primario" href="quienes-somos.html">Conoce más</a>
-          <a class="boton boton--secundario" href="haz-parte.html">Haz parte</a>
-        </div>
+  <!-- ============================================================
+       LÁMINA I — Portada
+       ============================================================ -->
+  <section class="portada contenedor" aria-labelledby="titulo-portada">
+    <div class="portada__lamina lamina-marco">
+      <div class="lamina-meta anotacion" aria-hidden="true">
+        <span>Expedición Nakama</span>
+        <span>Lámina I</span>
+        <span>Colombia</span>
       </div>
-      <div class="hero__imagen-envoltura" data-aos="fade-left" data-aos-delay="150">
-        <!-- TODO: reemplazar por una fotografía real de la Fundación cuando la entreguen. -->
-        <div class="hero__imagen imagen-placeholder" aria-hidden="true"></div>
+
+      <div class="portada__grid">
+        <div class="portada__texto">
+          <p class="anotacion" data-config="texto_hero" data-revelar>Más oportunidades para más sonrisas</p>
+          <h1 class="portada__titulo" id="titulo-portada" data-titulo-animado>
+            <span class="linea">Construyendo</span>
+            <span class="linea"><em>un mejor mañana</em></span>
+            <span class="linea linea--grande">juntos</span>
+          </h1>
+          <p class="portada__subtitulo" data-config="subtexto_hero" data-revelar>
+            En Fundación Nakama Colombia trabajamos por el bienestar de las comunidades
+            vulnerables, creando oportunidades y generando un impacto positivo y sostenible.
+          </p>
+          <div class="portada__acciones" data-revelar>
+            <a class="boton boton--primario" href="quienes-somos.html">Conoce más <span class="boton__flecha" aria-hidden="true">→</span></a>
+            <a class="boton boton--secundario" href="haz-parte.html">Haz parte</a>
+          </div>
+        </div>
+
+        <figure class="portada__figura" data-revelar>
+          <div class="portada__planta-marco">
+            <div class="portada__bloque" aria-hidden="true"></div>
+            <img class="portada__planta" src="assets/img/laminas/mutis-passiflora.webp" width="514" height="691"
+                 alt="Lámina botánica de una badea (Passiflora quadrangularis) con su flor, hojas, zarcillos y fruto." />
+          </div>
+          <div class="portada__notas">
+            <p class="nota" style="--y: 4" data-objetivo="16,9"><strong>A. Zarcillo</strong>Colaboración con la sociedad.</p>
+            <p class="nota" style="--y: 30" data-objetivo="47,50"><strong>B. Flor</strong>Las personas, en el centro de todo.</p>
+            <p class="nota" style="--y: 56" data-objetivo="22,60"><strong>C. Hoja</strong>Conocimiento del entorno.</p>
+            <p class="nota" style="--y: 80" data-objetivo="74,86"><strong>D. Fruto</strong>Un impacto positivo y sostenible.</p>
+          </div>
+          <svg class="portada__trazos" aria-hidden="true" focusable="false"></svg>
+          <figcaption class="figura__pie">
+            Fig. 1 — <i>Passiflora quadrangularis</i>, badea. Real Expedición Botánica
+            del Nuevo Reino de Granada (1783–1816).
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="portada__pie" aria-hidden="true">
+        <span class="escala"><span>0</span><span>5</span><span>10 cm</span></span>
+        <span class="anotacion">Lámina dibujada del natural</span>
+      </div>
+
+      <div class="vuelo vuelo--1" aria-hidden="true" data-vuelo>
+        <img class="mariposa mariposa--aletea" src="assets/img/mariposas/lamina-amarilla.webp" width="291" height="192" alt="" style="--aleteo: .3s;" />
+      </div>
+      <div class="vuelo vuelo--2" aria-hidden="true" data-vuelo>
+        <img class="mariposa mariposa--aletea" src="assets/img/mariposas/cramer-papilio-a.webp" width="730" height="462" alt="" style="--aleteo: .26s;" />
+      </div>
+      <div class="vuelo vuelo--3" aria-hidden="true" data-vuelo>
+        <img class="mariposa mariposa--aletea" src="assets/img/mariposas/lamina-negra-cola.webp" width="331" height="230" alt="" style="--aleteo: .38s;" />
       </div>
     </div>
   </section>
 
-  <!-- Áreas de impacto -->
-  <section class="seccion contenedor" aria-labelledby="titulo-areas">
-    <div class="seccion__cabecera" data-aos="fade-up">
-      <p class="seccion__etiqueta">Nuestras áreas de impacto</p>
-      <h2 class="seccion__titulo" id="titulo-areas">Trabajamos por el desarrollo integral</h2>
-    </div>
-    <ul class="areas-impacto" data-aos="fade-up" data-aos-delay="100">
-      <li class="area-impacto" data-area="Salud"><svg class="area-impacto__icono"><use href="#icono-salud" /></svg><span>Salud</span></li>
-      <li class="area-impacto" data-area="Social"><svg class="area-impacto__icono"><use href="#icono-social" /></svg><span>Social</span></li>
-      <li class="area-impacto" data-area="Familiar"><svg class="area-impacto__icono"><use href="#icono-familiar" /></svg><span>Familiar</span></li>
-      <li class="area-impacto" data-area="Económica"><svg class="area-impacto__icono"><use href="#icono-economica" /></svg><span>Económica</span></li>
-      <li class="area-impacto" data-area="Productiva"><svg class="area-impacto__icono"><use href="#icono-productiva" /></svg><span>Productiva</span></li>
-      <li class="area-impacto" data-area="Deportiva"><svg class="area-impacto__icono"><use href="#icono-deportiva" /></svg><span>Deportiva</span></li>
-      <li class="area-impacto" data-area="Cultural"><svg class="area-impacto__icono"><use href="#icono-cultural" /></svg><span>Cultural</span></li>
-      <li class="area-impacto" data-area="Recreativa"><svg class="area-impacto__icono"><use href="#icono-recreativa" /></svg><span>Recreativa</span></li>
+  <!-- ============================================================
+       LÁMINA II — Áreas de impacto
+       ============================================================ -->
+  <section class="seccion-lamina contenedor" aria-labelledby="titulo-areas">
+    <header class="titular" data-revelar>
+      <p class="titular__numero">Lámina II · Nuestras áreas de impacto</p>
+      <h2 class="titular__titulo" id="titulo-areas">Trabajamos por el desarrollo <em>integral</em></h2>
+    </header>
+    <ul class="laminas-areas" data-grupo-revelar>
+      <li class="lamina-area" data-area="Salud">
+        <div class="lamina-area__cabecera"><span>Lám. 01</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-salud" /></svg></div>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/lamina-amarilla.webp" width="291" height="192" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Salud</h3>
+      </li>
+      <li class="lamina-area" data-area="Social">
+        <div class="lamina-area__cabecera"><span>Lám. 02</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-social" /></svg></div>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/lamina-naranja.webp" width="240" height="116" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Social</h3>
+      </li>
+      <li class="lamina-area" data-area="Familiar">
+        <div class="lamina-area__cabecera"><span>Lám. 03</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-familiar" /></svg></div>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/cramer-papilio-a.webp" width="730" height="462" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Familiar</h3>
+      </li>
+      <li class="lamina-area" data-area="Económica">
+        <div class="lamina-area__cabecera"><span>Lám. 04</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-economica" /></svg></div>
+        <img class="mariposa" src="assets/img/mariposas/cramer-papilio-e.webp" width="376" height="357" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Económica</h3>
+      </li>
+      <li class="lamina-area" data-area="Productiva">
+        <div class="lamina-area__cabecera"><span>Lám. 05</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-productiva" /></svg></div>
+        <img class="mariposa" src="assets/img/mariposas/merian-morpho.webp" width="665" height="504" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Productiva</h3>
+      </li>
+      <li class="lamina-area" data-area="Deportiva">
+        <div class="lamina-area__cabecera"><span>Lám. 06</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-deportiva" /></svg></div>
+        <img class="mariposa mariposa--simetrica" src="assets/img/mariposas/lamina-negra-gris.webp" width="329" height="221" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Deportiva</h3>
+      </li>
+      <li class="lamina-area" data-area="Cultural">
+        <div class="lamina-area__cabecera"><span>Lám. 07</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-cultural" /></svg></div>
+        <img class="mariposa" src="assets/img/mariposas/cramer-papilio-d.webp" width="334" height="362" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Cultural</h3>
+      </li>
+      <li class="lamina-area" data-area="Recreativa">
+        <div class="lamina-area__cabecera"><span>Lám. 08</span><svg class="lamina-area__icono" aria-hidden="true"><use href="#icono-recreativa" /></svg></div>
+        <img class="mariposa" src="assets/img/mariposas/cramer-papilio-b.webp" width="366" height="341" alt="" loading="lazy" />
+        <h3 class="lamina-area__nombre">Recreativa</h3>
+      </li>
     </ul>
   </section>
 
-  <!-- ¿Quiénes somos? (resumen) -->
-  <section class="seccion seccion--alt" aria-labelledby="titulo-quienes-somos">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa" style="top:10%; right:8%; width:2.25rem; height:2.25rem; color:var(--color-rosa); fill:var(--color-rosa);"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa mariposa--vuela" style="bottom:8%; left:4%; width:2rem; height:2rem; color:var(--color-verde); fill:var(--color-verde); --duracion-vuelo:6.2s; --rotacion-base:5deg;"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="contenedor seccion-quienes-somos">
-      <div class="imagen-placeholder seccion-quienes-somos__imagen" aria-hidden="true" data-aos="fade-up"></div>
-      <div data-aos="fade-up" data-aos-delay="100">
-        <p class="seccion__etiqueta">¿Quiénes somos?</p>
-        <h2 class="seccion__titulo" id="titulo-quienes-somos">Fundación Nakama Colombia</h2>
-        <p class="seccion__descripcion">
+  <!-- ============================================================
+       LÁMINA III — ¿Quiénes somos?
+       ============================================================ -->
+  <section class="seccion-lamina contenedor" aria-labelledby="titulo-quienes-somos">
+    <div class="quienes">
+      <figure class="quienes__figura" data-revelar>
+        <div class="portada__bloque" aria-hidden="true"></div>
+        <img src="assets/img/laminas/mutis-vaccinium.webp" width="415" height="550" loading="lazy"
+             alt="Lámina botánica de un Vaccinium andino con flores rosadas, frutos oscuros y hojas verdes." />
+        <figcaption class="figura__pie">Fig. 2 — <i>Vaccinium</i>. Real Expedición Botánica del Nuevo Reino de Granada.</figcaption>
+      </figure>
+      <div class="quienes__texto" data-revelar>
+        <header class="titular">
+          <p class="titular__numero">Lámina III · ¿Quiénes somos?</p>
+          <h2 class="titular__titulo" id="titulo-quienes-somos">Fundación <em>Nakama</em> Colombia</h2>
+        </header>
+        <p>
           Somos una organización que trabaja en la promoción de acciones orientadas a
           intervenir e impactar de manera positiva a comunidades vulnerables, basados en
           el respeto y la tolerancia, con el ser humano como centro de la Fundación.
         </p>
-        <a class="boton boton--primario" href="quienes-somos.html" style="margin-top: var(--space-md);">
-          Conoce nuestra misión, visión y valores
+        <div class="ficha">
+          <p class="ficha__titulo">Ficha</p>
+          <dl>
+            <dt>Nombre</dt><dd><i>Fundación Nakama Colombia</i></dd>
+            <dt>Hábitat</dt><dd>Comunidades vulnerables de Colombia</dd>
+            <dt>Raíces</dt><dd>El respeto y la tolerancia</dd>
+            <dt>Centro</dt><dd>El ser humano</dd>
+            <dt>Áreas</dt><dd>Ocho dimensiones del desarrollo</dd>
+          </dl>
+        </div>
+        <a class="boton boton--primario" href="quienes-somos.html">
+          Misión, visión y valores <span class="boton__flecha" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Cifras -->
-  <section class="seccion contenedor" aria-labelledby="titulo-cifras">
-    <h2 class="solo-lectores" id="titulo-cifras">Nuestro impacto en cifras</h2>
-    <div class="grid-tarjetas grid-tarjetas--4" id="lista-cifras" aria-live="polite"></div>
-  </section>
-
-  <!-- Proyectos destacados -->
-  <section class="seccion seccion--alt" aria-labelledby="titulo-proyectos-destacados">
+  <!-- ============================================================
+       LÁMINA IV — Cifras (gabinete oscuro)
+       ============================================================ -->
+  <section class="gabinete" aria-labelledby="titulo-cifras">
+    <div class="vuelo vuelo--gabinete" aria-hidden="true" data-vuelo>
+      <img class="mariposa mariposa--aletea" src="assets/img/mariposas/lamina-amarilla.webp" width="291" height="192" alt="" style="--aleteo: .34s;" />
+    </div>
     <div class="contenedor">
-      <div class="seccion__cabecera" data-aos="fade-up">
-        <p class="seccion__etiqueta">Proyectos</p>
-        <h2 class="seccion__titulo" id="titulo-proyectos-destacados">Proyectos destacados</h2>
+      <div class="gabinete__marco">
+        <header class="titular" data-revelar>
+          <p class="titular__numero">Lámina IV · Registro de campo</p>
+          <h2 class="titular__titulo" id="titulo-cifras">Nuestro impacto <em>en cifras</em></h2>
+        </header>
+        <div class="grid-tarjetas grid-tarjetas--4" id="lista-cifras" aria-live="polite"></div>
       </div>
-      <div class="grid-tarjetas grid-tarjetas--3" id="lista-proyectos-destacados" aria-live="polite"></div>
-      <a class="boton boton--secundario" href="proyectos.html" style="margin-top: var(--space-lg);">Ver todos los proyectos</a>
     </div>
   </section>
 
-  <!-- Testimonios -->
-  <section class="seccion contenedor" aria-labelledby="titulo-testimonios">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa mariposa--vuela" style="top:2%; right:10%; width:2.5rem; height:2.5rem; color:var(--color-morado); fill:var(--color-morado); --duracion-vuelo:6s; --rotacion-base:-5deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa" style="bottom:4%; left:8%; width:2.6rem; height:2.6rem; color:var(--color-amarillo-texto); fill:var(--color-amarillo-texto);"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="seccion__cabecera" data-aos="fade-up">
-      <p class="seccion__etiqueta">Testimonios</p>
-      <h2 class="seccion__titulo" id="titulo-testimonios">Voces de nuestras comunidades</h2>
-    </div>
-    <div class="grid-tarjetas grid-tarjetas--3" id="lista-testimonios" aria-live="polite"></div>
-  </section>
-
-  <!-- Aliados -->
-  <section class="seccion seccion--alt" aria-labelledby="titulo-aliados">
-    <div class="contenedor">
-      <div class="seccion__cabecera" data-aos="fade-up">
-        <p class="seccion__etiqueta">Aliados</p>
-        <h2 class="seccion__titulo" id="titulo-aliados">Organizaciones que caminan con nosotros</h2>
-      </div>
-      <div class="grid-tarjetas grid-tarjetas--4" id="lista-aliados" aria-live="polite"></div>
+  <!-- ============================================================
+       LÁMINA V — Proyectos destacados (cuaderno de campo)
+       ============================================================ -->
+  <section class="seccion-lamina contenedor cuaderno" aria-labelledby="titulo-proyectos-destacados">
+    <header class="titular" data-revelar>
+      <p class="titular__numero">Lámina V · Cuaderno de campo</p>
+      <h2 class="titular__titulo" id="titulo-proyectos-destacados">Proyectos <em>destacados</em></h2>
+    </header>
+    <div class="grid-tarjetas grid-tarjetas--3" id="lista-proyectos-destacados" aria-live="polite"></div>
+    <div class="cuaderno__pie">
+      <a class="boton boton--secundario" href="proyectos.html">Ver todos los proyectos <span class="boton__flecha" aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <!-- Responsabilidad social -->
-  <section class="banner-responsabilidad">
-    <div class="decoracion" aria-hidden="true">
-      <svg class="decoracion__mariposa mariposa--vuela" style="top:14%; right:6%; width:2.4rem; height:2.4rem; color:var(--color-amarillo); fill:var(--color-amarillo); --duracion-vuelo:5.8s; --rotacion-base:6deg;"><use href="#icono-mariposa-decorativa" /></svg>
-      <svg class="decoracion__mariposa" style="bottom:12%; left:6%; width:2.5rem; height:2.5rem; color:var(--color-rosa); fill:var(--color-rosa);"><use href="#icono-mariposa-decorativa" /></svg>
-    </div>
-    <div class="contenedor banner-responsabilidad__grid" data-aos="fade-up">
+  <!-- ============================================================
+       LÁMINA VI — Testimonios
+       ============================================================ -->
+  <section class="seccion-lamina contenedor" aria-labelledby="titulo-testimonios">
+    <div class="voces">
+      <figure class="voces__figura" data-revelar>
+        <img src="assets/img/laminas/mutis-aristolochia-lamina.webp" width="450" height="646" loading="lazy"
+             alt="Lámina botánica de una Aristolochia: una gran flor rosada con forma de corazón." />
+        <figcaption class="figura__pie">Fig. 3 — <i>Aristolochia</i>. La flor-corazón.</figcaption>
+      </figure>
       <div>
-        <p class="seccion__etiqueta">Responsabilidad social</p>
-        <h2>Por las comunidades, siempre</h2>
+        <header class="titular" data-revelar>
+          <p class="titular__numero">Lámina VI · Testimonios</p>
+          <h2 class="titular__titulo" id="titulo-testimonios">Voces de nuestras <em>comunidades</em></h2>
+        </header>
+        <div class="grid-tarjetas" id="lista-testimonios" aria-live="polite"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LÁMINA VII — Aliados (colección)
+       ============================================================ -->
+  <section class="seccion-lamina contenedor coleccion" aria-labelledby="titulo-aliados">
+    <header class="titular" data-revelar>
+      <p class="titular__numero">Lámina VII · Aliados</p>
+      <h2 class="titular__titulo" id="titulo-aliados">Organizaciones que <em>caminan</em> con nosotros</h2>
+    </header>
+    <div class="grid-tarjetas grid-tarjetas--4" id="lista-aliados" aria-live="polite"></div>
+  </section>
+
+  <!-- ============================================================
+       LÁMINA VIII — Responsabilidad social
+       ============================================================ -->
+  <section class="compromiso" aria-labelledby="titulo-compromiso">
+    <figure class="compromiso__figura" data-revelar>
+      <img src="assets/img/laminas/merian-iris.webp" width="1106" height="1610" loading="lazy"
+           alt="Grabado coloreado de un lirio azul, un narciso y flores rosadas." />
+      <figcaption class="figura__pie">Fig. 4 — <i>Iris</i>. Maria Sibylla Merian, <i>Neues Blumenbuch</i> (1680).</figcaption>
+    </figure>
+    <div class="compromiso__texto" data-revelar>
+      <header class="titular">
+        <p class="titular__numero">Lámina VIII · Responsabilidad social</p>
+        <h2 class="titular__titulo" id="titulo-compromiso">Por las comunidades, <em>siempre</em></h2>
+      </header>
       <p>
         Mantenemos como finalidad ayudar y proteger a la población vulnerable,
         participando en actividades comunitarias que propendan por el bien común y
@@ -258,14 +339,22 @@
     </div>
   </section>
 
+  <div class="creditos contenedor">
+    <p class="anotacion">
+      Ilustraciones: Real Expedición Botánica del Nuevo Reino de Granada (José Celestino Mutis,
+      1783–1816), Real Jardín Botánico–CSIC; Maria Sibylla Merian, <i>Neues Blumenbuch</i> (1680) y
+      <i>Metamorphosis insectorum Surinamensium</i> (1705); Pieter Cramer, <i>Papillons exotiques</i>
+      (1779–1782) y láminas entomológicas del siglo XVIII. Obras de dominio público.
+    </p>
+  </div>
+
 </main>
 
 <div data-partial="footer"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 <script type="module" src="js/ui/header.js"></script>
-<script type="module" src="js/ui/animaciones.js"></script>
 <script type="module" src="js/render/site-config-render.js"></script>
 <script type="module" src="js/pages/index.js"></script>
+<script type="module" src="js/ui/expedicion.js"></script>
 </body>
 </html>

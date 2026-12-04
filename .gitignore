@@ -3,3 +3,11 @@
 Thumbs.db
 .vscode/
 *.log
+
+# Moodboard de inspiración con imágenes de terceros: no se publica (ver referenia/inspiracion/DIRECCION-ARTE.md)
+referenia/inspiracion/originales/
+referenia/inspiracion/recortes/
+referenia/inspiracion/seleccion/
+
+# Config local de Claude Code
+.claude/

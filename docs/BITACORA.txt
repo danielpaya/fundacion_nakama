@@ -568,3 +568,37 @@ SIGUIENTE     Fase 7 — Formularios de contenido: docs/FORMULARIOS.md con un Go
               por hoja y la guía paso a paso para crearlo, vincularlo, publicarlo y
               obtener el SHEET_ID.
 --------------------------------------------------
+SESIÓN 2 — 2026-12-04
+QUÉ           Propuesta de rediseño visual "Expedición Nakama" (el cliente sentía el sitio
+              aburrido). Solo la home, en la rama `propuesta/expedicion-nakama`.
+              Dirección de arte documentada en referenia/inspiracion/DIRECCION-ARTE.md.
+ARCHIVOS      index.html               — nueva estructura en 8 "láminas"; mismos ids de
+                                        contenedores dinámicos (lista-cifras, -proyectos-
+                                        destacados, -testimonios, -aliados) y mismos
+                                        data-config: la capa de datos no cambió.
+              css/expedicion.css       — NUEVO. Tema (body.tema-expedicion): papel, tinta,
+                                        marcos de lámina, botones, cabecera y pie.
+              css/pages/index.css      — reescrito para la propuesta.
+              css/tokens.css           — tokens papel/tinta/línea + --font-display (Fraunces)
+                                        y --font-anotacion (IBM Plex Mono).
+              js/ui/expedicion.js      — NUEVO. Animaciones con anime.js v4 por CDN.
+              assets/img/laminas/      — NUEVO. Láminas de dominio público (Mutis, Merian).
+              .claude/launch.json      — servidor local para la vista previa.
+DECISIONES    - La home ya no carga AOS: usa anime.js. Igual que con AOS, nada se oculta
+                hasta que anime.js cargó (clase .anim-lista en <html>); si no carga, todo
+                se ve sin animación. Con prefers-reduced-motion no se anima nada.
+              - Solo se publican imágenes de dominio público; el resto de referencias del
+                usuario quedan como moodboard (ver tabla de derechos en DIRECCION-ARTE.md).
+              - La mariposa de lámina es un SVG propio (<symbol> + <use>); el aleteo se
+                controla con la variable --aleteo-nombre porque los selectores no entran
+                al árbol del <use>.
+PROBLEMAS     Ninguno nuevo. Los 404 de consola son los de siempre (SHEET_ID vacío).
+              - (ajuste) A pedido del usuario, la mariposa SVG se reemplazó por mariposas
+                reales recortadas de láminas de dominio público (Merian 1705, Cramer
+                1779-82): assets/img/mariposas/. El aleteo ahora usa la propiedad CSS
+                `scale` (no pisa el giro de cada tarjeta) y solo en las vistas de frente.
+              - (bug corregido) Los nombres de área sobre morado/azul/rojo salían en tinta
+                oscura: `.tema-expedicion h3` le ganaba a `.lamina-area__nombre`.
+PENDIENTE     Aprobación del cliente → extender el tema a las otras 9 páginas. Láminas de
+              Mutis en alta resolución desde el Real Jardín Botánico.
+--------------------------------------------------
